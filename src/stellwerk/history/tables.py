@@ -31,6 +31,7 @@ STOP_COLUMNS = {
     "station_name",
     "train_type",
     "train_number",
+    "line_number",
     "train_line_station_num",
     "arrival_planned_time",
     "arrival_change_time",
@@ -109,7 +110,11 @@ def stage(con: duckdb.DuckDBPyConnection, raw_dir: Path, months: Iterable[str]) 
         f"""
         CREATE OR REPLACE TABLE stops AS
         SELECT DISTINCT ON (id)
-            id, eva, station_name, train_type, train_number,
+            id, eva, station_name, train_type, train_number, line_number,
+            -- Private operators report their brand (HLB, ODEG, NX, ...) as train_type; the
+            -- product (RB90, RE1, S6) is in the line number (FAIL-014).
+            coalesce(nullif(train_category(train_type), 'other'),
+                     train_category(line_number), 'other') AS category,
             regexp_replace(id, '-[0-9]+$', '') AS ride_key,
             train_line_station_num AS seq,
             arrival_planned_time AS pa, arrival_change_time AS fa,

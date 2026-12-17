@@ -106,7 +106,8 @@ def test_embargo_and_splits(built: tuple[pl.DataFrame, object]) -> None:
     assert set(df["split"].to_list()) == {"train", "val", "test"}
     assert report.counts["rows_test"] == 1  # type: ignore[attr-defined]
     assert row(df, "666-2611160800-1", "08:00")["category"] == "ICE"
-    assert row(df, "777-2611230800-1", "08:00")["category"] == "S"
+    # Operator brand "HLB" with line "RB90" is a regional train, not "other" (FAIL-014).
+    assert row(df, "777-2611230800-1", "08:00")["category"] == "RB"
 
 
 def test_features_present(built: tuple[pl.DataFrame, object]) -> None:

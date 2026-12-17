@@ -16,7 +16,9 @@ R3 ``333-2611100700`` station F planned 08:00, snapshot 08:05 still predicts 08:
 R4 ``444-2611102300`` station G planned 00:10, snapshot 23:07 predicts +1426 min: an implausible
     rollover value that must be excluded (FAIL-004).
 R5 ``555-2611100800`` station H, arrival cancelled: excluded.
-R6 ``666-2611160800`` val day, R7 ``777-2611230800`` test day: one example each.
+R6 ``666-2611160800`` val day, R7 ``777-2611230800`` test day: one example each. R7 is run by a
+    private operator whose brand ("HLB") is in ``train_type``; its category must come from the
+    line number "RB90" (FAIL-014).
 R8 ``888-2611140800`` train day whose label is only observed on 2026-11-15 (val start): embargo.
 """
 
@@ -55,13 +57,14 @@ def _stop(
     fd: str | None = None,
     train_type: str = "RE",
     cancelled: bool = False,
+    line_number: str | None = "RE1",
 ) -> dict[str, Any]:
     return {
         "station_name": name,
         "xml_station_name": name,
         "eva": eva,
         "train_number": "4711",
-        "line_number": "RE1",
+        "line_number": line_number,
         "final_destination_station": "D",
         "delay_in_min": 0,
         "time": ts(fd or fa or "2026-11-10 00:00"),
@@ -144,7 +147,8 @@ def stops() -> list[dict[str, Any]]:
             1,
             "2026-11-23 08:30",
             "2026-11-23 08:40",
-            train_type="S",
+            train_type="HLB",  # private operator brand; product is in the line number
+            line_number="RB90",
         ),
         _stop("888-2611140800-1", "D", "Dburg", 1, "2026-11-14 23:30", "2026-11-14 23:35"),
     ]

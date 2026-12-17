@@ -185,7 +185,7 @@ def build(
         CREATE OR REPLACE TEMP TABLE fc AS
         SELECT c.id, s.ride_key, c.ts AS t, s.eva AS station, s.station_name,
                coalesce(s.train_type, 'unknown') AS train_type,
-               train_category(s.train_type) AS category,
+               s.category,
                s.seq, s.pa, s.pd, c.ca, c.cd,
                s.replacement_train, s.additional_stop,
                (epoch(s.pa) - epoch(c.ts)) / 60.0 AS horizon_min,
@@ -219,7 +219,7 @@ def build(
         CREATE OR REPLACE TEMP TABLE station_info AS
         SELECT eva AS station,
                count(*) / count(DISTINCT CAST(pa AS DATE)) AS station_daily_stops,
-               sum((train_category(train_type) IN ('ICE', 'IC', 'EC'))::INT)
+               sum((category IN ('ICE', 'IC', 'EC'))::INT)
                    / count(DISTINCT CAST(pa AS DATE)) AS station_daily_long_distance
         FROM stops WHERE pa IS NOT NULL GROUP BY eva
         """

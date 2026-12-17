@@ -2,7 +2,9 @@
 
 The same mapping is applied to GTFS ``route_short_name`` values (``"RE2"``, ``"ICE 23"``) and to
 DB Timetables ``train_type`` values (``"ICE"``, ``"MEX"``), so live and historical data share one
-slice definition (docs/EVAL_PROTOCOL.md, section "Slices").
+slice definition (docs/EVAL_PROTOCOL.md, section "Slices"). For DB data, private operators put
+their brand into ``train_type`` (``"HLB"``, ``"NX"``); staging then falls back to the line number
+(``"RB90"``), see ``stellwerk.history.tables`` and FAIL-014.
 """
 
 from __future__ import annotations
