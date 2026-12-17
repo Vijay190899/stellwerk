@@ -1,0 +1,42 @@
+# Stellwerk live collector: polls gtfs.de GTFS-RT every 30 s and archives rail updates to
+# hourly Parquet. Install steps and alerts: docs/runbooks/collector.md.
+[Unit]
+Description=Stellwerk GTFS-RT rail collector
+Documentation=https://github.com/Vijay190899/stellwerk/blob/main/docs/runbooks/collector.md
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=simple
+User=stellwerk
+Group=stellwerk
+WorkingDirectory=/opt/stellwerk
+ExecStart=/opt/stellwerk/.venv/bin/stellwerk collect \
+    --out /var/lib/stellwerk/live \
+    --static-dir /var/lib/stellwerk/static \
+    --interval 30 \
+    --metrics-addr 127.0.0.1 --metrics-port 9108
+# SIGTERM triggers a graceful stop: finish the poll, flush buffered rows, write the run summary.
+KillSignal=SIGTERM
+TimeoutStopSec=90
+Restart=always
+RestartSec=15
+# Measured RSS during a 30-minute run was about 50 MB; the cap leaves room for feed spikes.
+MemoryMax=512M
+# Hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+LockPersonality=true
+ReadWritePaths=/var/lib/stellwerk
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

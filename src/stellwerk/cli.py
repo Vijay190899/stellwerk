@@ -1,0 +1,199 @@
+"""Command-line entry point: ``stellwerk <command>``.
+
+Each command configures JSON logging with a fresh ``run_id`` and maps project errors to a
+non-zero exit code with the error kind in the last log line.
+"""
+
+from __future__ import annotations
+
+import argparse
+import logging
+import sys
+import threading
+from collections.abc import Callable, Sequence
+from pathlib import Path
+
+from stellwerk import log as slog
+from stellwerk.errors import StellwerkError
+
+log = logging.getLogger("stellwerk.cli")
+
+Handler = Callable[[argparse.Namespace, str], int]
+
+
+def _cmd_collect(args: argparse.Namespace, run_id: str) -> int:
+    import httpx
+
+    from stellwerk.collector.feed import USER_AGENT, FeedClient, RetryPolicy
+    from stellwerk.collector.metrics import CollectorMetrics
+    from stellwerk.collector.records import LIVE_SCHEMA
+    from stellwerk.collector.service import Collector, CollectorConfig, install_signal_handlers
+    from stellwerk.collector.sink import HourlyParquetSink
+    from stellwerk.collector.static_gtfs import RailTripIndex, ensure_static
+
+    out_dir: Path = args.out
+    metrics = CollectorMetrics()
+    if args.metrics_port:
+        metrics.serve(args.metrics_port, args.metrics_addr)
+    timeout = httpx.Timeout(args.http_timeout, connect=10.0)
+    with httpx.Client(timeout=timeout, headers={"User-Agent": USER_AGENT}) as http:
+        zips = ensure_static(args.static_dir, http)
+        index = RailTripIndex.from_zips(zips)
+
+        def on_write(_path: Path, rows: int) -> None:
+            metrics.rows_written.inc(rows)
+            metrics.files_written.inc()
+
+        sink = HourlyParquetSink(
+            out_dir / "stop_time_updates",
+            LIVE_SCHEMA,
+            run_id,
+            flush_interval_s=args.flush_interval,
+            on_write=on_write,
+        )
+        config = CollectorConfig(
+            out_dir=out_dir,
+            poll_interval_s=args.interval,
+            max_feed_age_s=args.max_feed_age,
+            duration_s=args.duration,
+        )
+        collector = Collector(
+            config,
+            FeedClient(http, url=args.url, retry=RetryPolicy(max_attempts=args.max_attempts)),
+            index,
+            sink,
+            metrics,
+            run_id,
+        )
+        stop = threading.Event()
+        install_signal_handlers(stop)
+        log.info("collector starting", extra={"config": vars(args), "rail_trips": len(index)})
+        summary = collector.run(stop)
+    log.info("collector summary", extra=summary.to_json())
+    return 0
+
+
+def _cmd_backfill(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.history.backfill import backfill
+
+    records = backfill(args.months, args.out, revision=args.revision)
+    log.info("backfill done", extra={"files": len(records), "run_id": run_id})
+    return 0
+
+
+def _command_line() -> str:
+    return "stellwerk " + " ".join(sys.argv[1:])
+
+
+def _cmd_inspect(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.dataset.pipeline import run_inspect
+
+    path = run_inspect(args.raw, args.months, args.work, args.results, _command_line())
+    log.info("inspection written", extra={"path": str(path), "run_id": run_id})
+    return 0
+
+
+def _cmd_build(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.dataset.pipeline import run_build
+
+    path = run_build(args.raw, args.months, args.work, args.results, _command_line())
+    log.info("dataset written", extra={"path": str(path), "run_id": run_id})
+    return 0
+
+
+def _cmd_exp001(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp001
+
+    exp001.run(
+        args.dataset,
+        args.results,
+        n_boot=args.n_boot,
+        command=_command_line(),
+        track=not args.no_mlflow,
+    )
+    log.info("EXP-001 done", extra={"run_id": run_id})
+    return 0
+
+
+def _cmd_exp002(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp002
+
+    exp002.run(
+        args.dataset,
+        args.results,
+        n_boot=args.n_boot,
+        command=_command_line(),
+        track=not args.no_mlflow,
+    )
+    log.info("EXP-002 done", extra={"run_id": run_id})
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    from stellwerk.collector.feed import FEED_URL
+    from stellwerk.history.backfill import DEFAULT_REVISION
+
+    parser = argparse.ArgumentParser(prog="stellwerk", description=__doc__)
+    parser.add_argument("--log-level", default="INFO")
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    c = sub.add_parser("collect", help="poll the gtfs.de GTFS-RT feed and archive rail updates")
+    c.add_argument("--out", type=Path, default=Path("data/live"))
+    c.add_argument("--static-dir", type=Path, default=Path("data/raw/gtfs_static"))
+    c.add_argument("--url", default=FEED_URL)
+    c.add_argument("--interval", type=float, default=30.0, help="seconds between polls (>= 10)")
+    c.add_argument("--duration", type=float, default=None, help="stop after N seconds")
+    c.add_argument("--max-feed-age", type=float, default=300.0)
+    c.add_argument("--flush-interval", type=float, default=300.0)
+    c.add_argument("--max-attempts", type=int, default=5)
+    c.add_argument("--http-timeout", type=float, default=60.0)
+    c.add_argument("--metrics-port", type=int, default=9108, help="0 disables /metrics")
+    c.add_argument("--metrics-addr", default="127.0.0.1")
+    c.set_defaults(handler=_cmd_collect)
+
+    b = sub.add_parser("backfill", help="download monthly history from Hugging Face")
+    b.add_argument("--months", nargs="+", required=True, help="YYYY-MM ...")
+    b.add_argument("--out", type=Path, default=Path("data/raw/piebro"))
+    b.add_argument("--revision", default=DEFAULT_REVISION)
+    b.set_defaults(handler=_cmd_backfill)
+
+    for name, handler, text in (
+        ("inspect", _cmd_inspect, "check the snapshot semantics of the history (ADR-0005)"),
+        ("build-dataset", _cmd_build, "build the leakage-safe forecast-snapshot dataset"),
+    ):
+        p = sub.add_parser(name, help=text)
+        p.add_argument("--months", nargs="+", required=True)
+        p.add_argument("--raw", type=Path, default=Path("data/raw/piebro"))
+        p.add_argument("--work", type=Path, default=Path("data/work"))
+        p.add_argument("--results", type=Path, default=Path("results"))
+        p.set_defaults(handler=handler)
+
+    for name, handler, text in (
+        ("exp001", _cmd_exp001, "EXP-001: how good is DB's own forecast?"),
+        ("exp002", _cmd_exp002, "EXP-002: can a tabular model beat it?"),
+    ):
+        p = sub.add_parser(name, help=text)
+        p.add_argument("--dataset", type=Path, default=Path("data/work/snapshots-2026-11.parquet"))
+        p.add_argument("--results", type=Path, default=Path("results"))
+        p.add_argument("--n-boot", type=int, default=1000)
+        p.add_argument("--no-mlflow", action="store_true")
+        p.set_defaults(handler=handler)
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if getattr(args, "interval", 30.0) < 10:
+        parser.error("--interval must be at least 10 s (the feed refreshes every 10 s)")
+    run_id = slog.configure(component=f"stellwerk.{args.command}", level=args.log_level)
+    handler: Handler = args.handler
+    try:
+        return handler(args, run_id)
+    except StellwerkError as exc:
+        log.error("command failed", extra={"kind": exc.kind, "error": str(exc)})
+        return 2
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())
