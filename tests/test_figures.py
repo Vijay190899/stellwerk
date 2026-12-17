@@ -21,7 +21,10 @@ def fake_results(tmp_path: Path) -> Path:
             "value": b,
             "n_rows": 1000 + i,
             "n_rides": 100,
-            "metrics": {s.key: _metric(1.0 + i + j) for j, s in enumerate(figures.SERIES)},
+            "metrics": {
+                s.key: _metric(30.0 if b == "overdue" else 1.0 + i + j)
+                for j, s in enumerate(figures.SERIES)
+            },
         }
         for i, b in enumerate(("0-15", "60-120", "overdue"))
     ]
@@ -42,6 +45,7 @@ def test_render_is_valid_deterministic_svg(tmp_path: Path) -> None:
     text = first[0].read_text()
     assert "Deutsche Bahn forecast" in text and "overdue" in text and "n = 3,003" in text
     assert text.index("overdue") < text.index("0–15 min")  # fixed bucket order
+    assert "↑ 30.0" in text  # off-scale overdue values are clipped and labelled
 
 
 def test_render_skips_missing_results_and_cli(tmp_path: Path) -> None:
@@ -50,10 +54,19 @@ def test_render_skips_missing_results_and_cli(tmp_path: Path) -> None:
     assert figures.main(["--results", str(results), "--out", str(tmp_path / "o")]) == 0
 
 
+def test_nice_step() -> None:
+    assert figures._nice_step(0) == 1.0
+    assert figures._nice_step(1.2) == 2.0
+    assert figures._nice_step(0.9) == 1.0
+    assert figures._nice_step(6.0) == 10.0
+
+
 def test_nice_max() -> None:
     assert figures._nice_max(0) == 1.0
     assert figures._nice_max(4.3) == 5
-    assert figures._nice_max(11) == 20
+    assert figures._nice_max(5.9) == 6
+    assert figures._nice_max(11) == 15
+    assert figures._nice_max(95) == 100
 
 
 def test_write_results_rounds_floats(tmp_path: Path) -> None:

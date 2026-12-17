@@ -53,8 +53,19 @@ def _nice_max(value: float) -> float:
     if value <= 0:
         return 1.0
     exp = 10.0 ** math.floor(math.log10(value))
-    for step in (1.0, 2.0, 2.5, 5.0):
+    for step in (1.0, 1.5, 2.0, 2.5, 3.0, 4.0, 5.0, 6.0, 8.0):
         if value <= step * exp:
+            return step * exp
+    return 10.0 * exp
+
+
+def _nice_step(raw: float) -> float:
+    """Round a raw tick step up to 1, 2, 2.5 or 5 times a power of ten."""
+    if raw <= 0:
+        return 1.0
+    exp = 10.0 ** math.floor(math.log10(raw))
+    for step in (1.0, 2.0, 2.5, 5.0):
+        if raw <= step * exp:
             return step * exp
     return 10.0 * exp
 
@@ -88,13 +99,16 @@ def horizon_chart(
     by_bucket = {s["value"]: s for s in slices if s["slice"] == "horizon_bucket" and s["metrics"]}
     buckets = [b for b in BUCKETS if b in by_bucket]
     present = [s for s in series if any(s.key in by_bucket[b]["metrics"] for b in buckets)]
+    # The overdue bucket's timetable error (about 20 min) would flatten every other bucket, so
+    # the axis is scaled to the remaining buckets and larger values are clipped and labelled.
+    scale_buckets = [b for b in buckets if b != "overdue"] or buckets
     top = max(
-        (by_bucket[b]["metrics"][s.key]["mae"]["hi"] for b in buckets for s in present
+        (by_bucket[b]["metrics"][s.key]["mae"]["hi"] for b in scale_buckets for s in present
          if s.key in by_bucket[b]["metrics"]),
         default=1.0,
     )  # fmt: skip
     y_max = _nice_max(top * 1.05)
-    left, right, plot_top, bottom = 64, 24, 118, 64
+    left, right, plot_top, bottom = 64, 24, 128, 64
     pw, ph = width - left - right, height - plot_top - bottom
 
     def y(v: float) -> float:
@@ -119,10 +133,11 @@ def horizon_chart(
             f'<text x="{lx + 18}" y="88.5" fill="{TEXT}" font-size="13">{escape(s.label)}</text>'
         )
         lx += 30 + 7.2 * len(s.label)
-    # Grid and y axis.
-    n_ticks = 5
+    # Grid and y axis: a round step (1, 2, 2.5 or 5 times a power of ten), about five ticks.
+    step = _nice_step(y_max / 5)
+    n_ticks = round(y_max / step)
     for i in range(n_ticks + 1):
-        v = y_max * i / n_ticks
+        v = step * i
         yy = y(v)
         out.append(
             f'<line x1="{left}" x2="{width - right}" y1="{yy:.1f}" y2="{yy:.1f}" '
@@ -151,21 +166,30 @@ def horizon_chart(
             f'<text x="{cx:.1f}" y="{plot_top + ph + 40}" fill="{TEXT_2}" font-size="11" '
             f'text-anchor="middle">n = {entry["n_rows"]:,}</text>'
         )
+        n_clipped = 0
         for j, s in enumerate(present):
             m = entry["metrics"].get(s.key)
             if m is None:
                 continue
             x = cx - spread / 2 + spread * (j + 0.5) / len(present)
             mae = m["mae"]
+            clipped = mae["value"] > y_max
+            lo, hi = min(mae["lo"], y_max), min(mae["hi"], y_max)
             out.append(
-                f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y(mae["lo"]):.1f}" y2="{y(mae["hi"]):.1f}" '
+                f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{y(lo):.1f}" y2="{y(hi):.1f}" '
                 f'stroke="{s.color}" stroke-width="2" stroke-linecap="round"/>'
             )
+            if clipped:
+                out.append(
+                    f'<text x="{x:.1f}" y="{plot_top - 6 - 13 * n_clipped}" fill="{TEXT}" '
+                    f'font-size="11" text-anchor="middle">↑ {mae["value"]:.1f}</text>'
+                )
+                n_clipped += 1
             tip = (
                 f"{s.label}, horizon {BUCKET_LABELS[b]}: MAE {mae['value']:.2f} min "
                 f"(95% CI {mae['lo']:.2f}–{mae['hi']:.2f}), n = {entry['n_rows']:,}"
             )
-            out.append(_marker(s.shape, x, y(mae["value"]), s.color, tip))
+            out.append(_marker(s.shape, x, y(min(mae["value"], y_max)), s.color, tip))
     out.append(
         f'<text x="{left + pw / 2:.1f}" y="{height - 8}" fill="{TEXT_2}" font-size="12" '
         'text-anchor="middle">Forecast horizon: planned arrival minus snapshot time</text>'
