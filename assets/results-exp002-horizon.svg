@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="440" viewBox="0 0 960 440" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Arrival-delay error by forecast horizon, test weeks (22–30 Nov 2026)</title>
+<desc id="d">Mean absolute error; whiskers are 95% cluster-bootstrap CIs over train rides. n = 203,019 forecasts from 25,573 rides.</desc>
+<rect width="960" height="440" rx="12" fill="#101b22"/>
+<text x="24" y="34" fill="#e8eef2" font-size="18" font-weight="600">Arrival-delay error by forecast horizon, test weeks (22–30 Nov 2026)</text>
+<text x="24" y="56" fill="#9fb0bb" font-size="13">Mean absolute error; whiskers are 95% cluster-bootstrap CIs over train rides. n = 203,019 forecasts from 25,573 rides.</text>
+<circle cx="30.0" cy="84.0" r="5.5" fill="#338ced" stroke="#101b22" stroke-width="2"><title>Timetable (zero delay)</title></circle>
+<text x="42" y="88.5" fill="#e8eef2" font-size="13">Timetable (zero delay)</text>
+<rect x="213.4" y="79.0" width="10" height="10" rx="1.5" fill="#e76624" stroke="#101b22" stroke-width="2"><title>Persistence (last observed delay)</title></rect>
+<text x="230.4" y="88.5" fill="#e8eef2" font-size="13">Persistence (last observed delay)</text>
+<polygon points="486.0,77.0 493.0,84.0 486.0,91.0 479.0,84.0" fill="#00a888" stroke="#101b22" stroke-width="2"><title>Deutsche Bahn forecast</title></polygon>
+<text x="498.0" y="88.5" fill="#e8eef2" font-size="13">Deutsche Bahn forecast</text>
+<polygon points="674.4,77.0 680.9,89.0 667.9,89.0" fill="#d28e05" stroke="#101b22" stroke-width="2"><title>LightGBM (seed 0)</title></polygon>
+<text x="686.4" y="88.5" fill="#e8eef2" font-size="13">LightGBM (seed 0)</text>
+<line x1="64" x2="936" y1="376.0" y2="376.0" stroke="#24323b" stroke-width="1"/>
+<text x="54" y="380.0" fill="#9fb0bb" font-size="12" text-anchor="end">0</text>
+<line x1="64" x2="936" y1="293.3" y2="293.3" stroke="#24323b" stroke-width="1"/>
+<text x="54" y="297.3" fill="#9fb0bb" font-size="12" text-anchor="end">2</text>
+<line x1="64" x2="936" y1="210.7" y2="210.7" stroke="#24323b" stroke-width="1"/>
+<text x="54" y="214.7" fill="#9fb0bb" font-size="12" text-anchor="end">4</text>
+<line x1="64" x2="936" y1="128.0" y2="128.0" stroke="#24323b" stroke-width="1"/>
+<text x="54" y="132.0" fill="#9fb0bb" font-size="12" text-anchor="end">6</text>
+<text x="16" y="252.0" fill="#9fb0bb" font-size="12" transform="rotate(-90 16 252.0)" text-anchor="middle">MAE (minutes)</text>
+<text x="136.7" y="398" fill="#e8eef2" font-size="13" text-anchor="middle">overdue</text>
+<text x="136.7" y="416" fill="#9fb0bb" font-size="11" text-anchor="middle">n = 7,625</text>
+<line x1="104.0" x2="104.0" y1="128.0" y2="128.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<text x="104.0" y="122" fill="#e8eef2" font-size="11" text-anchor="middle">↑ 23.0</text>
+<circle cx="104.0" cy="128.0" r="5.5" fill="#338ced" stroke="#101b22" stroke-width="2"><title>Timetable (zero delay), horizon overdue: MAE 22.96 min (95% CI 21.63–24.41), n = 7,625</title></circle>
+<line x1="125.8" x2="125.8" y1="128.0" y2="128.0" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<text x="125.8" y="109" fill="#e8eef2" font-size="11" text-anchor="middle">↑ 10.7</text>
+<rect x="120.8" y="123.0" width="10" height="10" rx="1.5" fill="#e76624" stroke="#101b22" stroke-width="2"><title>Persistence (last observed delay), horizon overdue: MAE 10.68 min (95% CI 9.68–11.77), n = 7,625</title></rect>
+<line x1="147.6" x2="147.6" y1="372.0" y2="362.8" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<polygon points="147.6,360.8 154.6,367.8 147.6,374.8 140.6,367.8" fill="#00a888" stroke="#101b22" stroke-width="2"><title>Deutsche Bahn forecast, horizon overdue: MAE 0.20 min (95% CI 0.10–0.32), n = 7,625</title></polygon>
+<line x1="169.4" x2="169.4" y1="370.4" y2="361.4" stroke="#d28e05" stroke-width="2" stroke-linecap="round"/>
+<polygon points="169.4,359.3 175.9,371.3 162.9,371.3" fill="#d28e05" stroke="#101b22" stroke-width="2"><title>LightGBM (seed 0), horizon overdue: MAE 0.23 min (95% CI 0.14–0.35), n = 7,625</title></polygon>
+<text x="282.0" y="398" fill="#e8eef2" font-size="13" text-anchor="middle">0–15 min</text>
+<text x="282.0" y="416" fill="#9fb0bb" font-size="11" text-anchor="middle">n = 30,378</text>
+<line x1="249.3" x2="249.3" y1="250.9" y2="240.0" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="249.3" cy="245.9" r="5.5" fill="#338ced" stroke="#101b22" stroke-width="2"><title>Timetable (zero delay), horizon 0–15 min: MAE 3.15 min (95% CI 3.03–3.29), n = 30,378</title></circle>
+<line x1="271.1" x2="271.1" y1="290.6" y2="281.6" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<rect x="266.1" y="281.4" width="10" height="10" rx="1.5" fill="#e76624" stroke="#101b22" stroke-width="2"><title>Persistence (last observed delay), horizon 0–15 min: MAE 2.17 min (95% CI 2.07–2.28), n = 30,378</title></rect>
+<line x1="292.9" x2="292.9" y1="375.1" y2="371.9" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<polygon points="292.9,366.7 299.9,373.7 292.9,380.7 285.9,373.7" fill="#00a888" stroke="#101b22" stroke-width="2"><title>Deutsche Bahn forecast, horizon 0–15 min: MAE 0.06 min (95% CI 0.02–0.10), n = 30,378</title></polygon>
+<line x1="314.7" x2="314.7" y1="374.4" y2="371.3" stroke="#d28e05" stroke-width="2" stroke-linecap="round"/>
+<polygon points="314.7,366.1 321.2,378.1 308.2,378.1" fill="#d28e05" stroke="#101b22" stroke-width="2"><title>LightGBM (seed 0), horizon 0–15 min: MAE 0.07 min (95% CI 0.04–0.11), n = 30,378</title></polygon>
+<text x="427.3" y="398" fill="#e8eef2" font-size="13" text-anchor="middle">15–30</text>
+<text x="427.3" y="416" fill="#9fb0bb" font-size="11" text-anchor="middle">n = 28,254</text>
+<line x1="394.6" x2="394.6" y1="267.7" y2="258.9" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="394.6" cy="263.4" r="5.5" fill="#338ced" stroke="#101b22" stroke-width="2"><title>Timetable (zero delay), horizon 15–30: MAE 2.73 min (95% CI 2.62–2.83), n = 28,254</title></circle>
+<line x1="416.4" x2="416.4" y1="285.3" y2="277.3" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<rect x="411.4" y="276.5" width="10" height="10" rx="1.5" fill="#e76624" stroke="#101b22" stroke-width="2"><title>Persistence (last observed delay), horizon 15–30: MAE 2.29 min (95% CI 2.19–2.39), n = 28,254</title></rect>
+<line x1="438.2" x2="438.2" y1="375.1" y2="373.1" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<polygon points="438.2,367.3 445.2,374.3 438.2,381.3 431.2,374.3" fill="#00a888" stroke="#101b22" stroke-width="2"><title>Deutsche Bahn forecast, horizon 15–30: MAE 0.04 min (95% CI 0.02–0.07), n = 28,254</title></polygon>
+<line x1="460.0" x2="460.0" y1="374.2" y2="372.3" stroke="#d28e05" stroke-width="2" stroke-linecap="round"/>
+<polygon points="460.0,366.4 466.5,378.4 453.5,378.4" fill="#d28e05" stroke="#101b22" stroke-width="2"><title>LightGBM (seed 0), horizon 15–30: MAE 0.06 min (95% CI 0.04–0.09), n = 28,254</title></polygon>
+<text x="572.7" y="398" fill="#e8eef2" font-size="13" text-anchor="middle">30–60</text>
+<text x="572.7" y="416" fill="#9fb0bb" font-size="11" text-anchor="middle">n = 33,752</text>
+<line x1="540.0" x2="540.0" y1="272.2" y2="260.4" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="540.0" cy="266.5" r="5.5" fill="#338ced" stroke="#101b22" stroke-width="2"><title>Timetable (zero delay), horizon 30–60: MAE 2.65 min (95% CI 2.51–2.80), n = 33,752</title></circle>
+<line x1="561.8" x2="561.8" y1="281.0" y2="271.1" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<rect x="556.8" y="271.1" width="10" height="10" rx="1.5" fill="#e76624" stroke="#101b22" stroke-width="2"><title>Persistence (last observed delay), horizon 30–60: MAE 2.42 min (95% CI 2.30–2.54), n = 33,752</title></rect>
+<line x1="583.6" x2="583.6" y1="368.1" y2="364.4" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<polygon points="583.6,359.4 590.6,366.4 583.6,373.4 576.6,366.4" fill="#00a888" stroke="#101b22" stroke-width="2"><title>Deutsche Bahn forecast, horizon 30–60: MAE 0.23 min (95% CI 0.19–0.28), n = 33,752</title></polygon>
+<line x1="605.4" x2="605.4" y1="367.0" y2="363.5" stroke="#d28e05" stroke-width="2" stroke-linecap="round"/>
+<polygon points="605.4,358.4 611.9,370.4 598.9,370.4" fill="#d28e05" stroke="#101b22" stroke-width="2"><title>LightGBM (seed 0), horizon 30–60: MAE 0.26 min (95% CI 0.22–0.30), n = 33,752</title></polygon>
+<text x="718.0" y="398" fill="#e8eef2" font-size="13" text-anchor="middle">60–120</text>
+<text x="718.0" y="416" fill="#9fb0bb" font-size="11" text-anchor="middle">n = 40,393</text>
+<line x1="685.3" x2="685.3" y1="240.1" y2="223.3" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="685.3" cy="231.7" r="5.5" fill="#338ced" stroke="#101b22" stroke-width="2"><title>Timetable (zero delay), horizon 60–120: MAE 3.49 min (95% CI 3.29–3.70), n = 40,393</title></circle>
+<line x1="707.1" x2="707.1" y1="246.8" y2="230.5" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<rect x="702.1" y="233.7" width="10" height="10" rx="1.5" fill="#e76624" stroke="#101b22" stroke-width="2"><title>Persistence (last observed delay), horizon 60–120: MAE 3.32 min (95% CI 3.12–3.52), n = 40,393</title></rect>
+<line x1="728.9" x2="728.9" y1="290.5" y2="280.2" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<polygon points="728.9,278.5 735.9,285.5 728.9,292.5 721.9,285.5" fill="#00a888" stroke="#101b22" stroke-width="2"><title>Deutsche Bahn forecast, horizon 60–120: MAE 2.19 min (95% CI 2.07–2.32), n = 40,393</title></polygon>
+<line x1="750.7" x2="750.7" y1="295.8" y2="286.4" stroke="#d28e05" stroke-width="2" stroke-linecap="round"/>
+<polygon points="750.7,284.2 757.2,296.2 744.2,296.2" fill="#d28e05" stroke="#101b22" stroke-width="2"><title>LightGBM (seed 0), horizon 60–120: MAE 2.05 min (95% CI 1.94–2.17), n = 40,393</title></polygon>
+<text x="863.3" y="398" fill="#e8eef2" font-size="13" text-anchor="middle">120–240</text>
+<text x="863.3" y="416" fill="#9fb0bb" font-size="11" text-anchor="middle">n = 62,617</text>
+<line x1="830.6" x2="830.6" y1="164.2" y2="143.7" stroke="#338ced" stroke-width="2" stroke-linecap="round"/>
+<circle cx="830.6" cy="153.9" r="5.5" fill="#338ced" stroke="#101b22" stroke-width="2"><title>Timetable (zero delay), horizon 120–240: MAE 5.37 min (95% CI 5.12–5.62), n = 62,617</title></circle>
+<line x1="852.4" x2="852.4" y1="169.6" y2="149.6" stroke="#e76624" stroke-width="2" stroke-linecap="round"/>
+<rect x="847.4" y="154.5" width="10" height="10" rx="1.5" fill="#e76624" stroke="#101b22" stroke-width="2"><title>Persistence (last observed delay), horizon 120–240: MAE 5.24 min (95% CI 4.99–5.48), n = 62,617</title></rect>
+<line x1="874.2" x2="874.2" y1="186.7" y2="168.3" stroke="#00a888" stroke-width="2" stroke-linecap="round"/>
+<polygon points="874.2,170.6 881.2,177.6 874.2,184.6 867.2,177.6" fill="#00a888" stroke="#101b22" stroke-width="2"><title>Deutsche Bahn forecast, horizon 120–240: MAE 4.80 min (95% CI 4.58–5.02), n = 62,617</title></polygon>
+<line x1="896.0" x2="896.0" y1="211.4" y2="194.9" stroke="#d28e05" stroke-width="2" stroke-linecap="round"/>
+<polygon points="896.0,196.2 902.5,208.2 889.5,208.2" fill="#d28e05" stroke="#101b22" stroke-width="2"><title>LightGBM (seed 0), horizon 120–240: MAE 4.18 min (95% CI 3.98–4.38), n = 62,617</title></polygon>
+<text x="500.0" y="432" fill="#9fb0bb" font-size="12" text-anchor="middle">Forecast horizon: planned arrival minus snapshot time</text>
+</svg>
