@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="534" viewBox="0 0 960 534" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">Station, horizon and train type carry most of the model's gain</title>
+<desc id="d">Horizontal bars of gain share in percent for the most important LightGBM features, sorted, from zero, with values at the bar ends.</desc>
+<rect x="0" y="0" width="960" height="534" rx="12" fill="#101b22"/>
+<text x="32.0" y="52.0" font-size="20" fill="#e8eef2" font-weight="700">Station, horizon and train type carry most of the model's gain</text>
+<text x="32.0" y="78.0" font-size="14" fill="#9fb0bb">Top 12 of 23 features of LightGBM (seed 0) by share of total split gain.</text>
+<text x="32.0" y="98.0" font-size="14" fill="#9fb0bb">Gain share is not causal; station is a categorical with 500 levels and collects gain easily.</text>
+<line x1="330.0" y1="118.0" x2="330.0" y2="434.0" stroke="#8fa1ab" stroke-width="1.5"/>
+<text x="330.0" y="452.0" font-size="13" fill="#9fb0bb" text-anchor="middle">0 %</text>
+<line x1="457.5" y1="118.0" x2="457.5" y2="434.0" stroke="#243540" stroke-width="1"/>
+<text x="457.5" y="452.0" font-size="13" fill="#9fb0bb" text-anchor="middle">10 %</text>
+<line x1="585.0" y1="118.0" x2="585.0" y2="434.0" stroke="#243540" stroke-width="1"/>
+<text x="585.0" y="452.0" font-size="13" fill="#9fb0bb" text-anchor="middle">20 %</text>
+<line x1="712.5" y1="118.0" x2="712.5" y2="434.0" stroke="#243540" stroke-width="1"/>
+<text x="712.5" y="452.0" font-size="13" fill="#9fb0bb" text-anchor="middle">30 %</text>
+<line x1="840.0" y1="118.0" x2="840.0" y2="434.0" stroke="#243540" stroke-width="1"/>
+<text x="840.0" y="452.0" font-size="13" fill="#9fb0bb" text-anchor="middle">40 %</text>
+<text x="32.0" y="139.5" font-size="13" fill="#e8eef2">Station (500 most frequent)</text>
+<rect x="330.0" y="124.0" width="407.4" height="22.0" rx="2" fill="#d28e05"><title>Station (500 most frequent): 32.0 %</title></rect>
+<text x="743.4" y="139.5" font-size="13" fill="#e8eef2">32.0 %</text>
+<text x="32.0" y="165.5" font-size="13" fill="#e8eef2">Horizon</text>
+<rect x="330.0" y="150.0" width="162.2" height="22.0" rx="2" fill="#d28e05"><title>Horizon: 12.7 %</title></rect>
+<text x="498.2" y="165.5" font-size="13" fill="#e8eef2">12.7 %</text>
+<text x="32.0" y="191.5" font-size="13" fill="#e8eef2">Train type</text>
+<rect x="330.0" y="176.0" width="128.5" height="22.0" rx="2" fill="#d28e05"><title>Train type: 10.1 %</title></rect>
+<text x="464.5" y="191.5" font-size="13" fill="#e8eef2">10.1 %</text>
+<text x="32.0" y="217.5" font-size="13" fill="#e8eef2">Planned time from last observed stop</text>
+<rect x="330.0" y="202.0" width="86.1" height="22.0" rx="2" fill="#d28e05"><title>Planned time from last observed stop: 6.8 %</title></rect>
+<text x="422.1" y="217.5" font-size="13" fill="#e8eef2">6.8 %</text>
+<text x="32.0" y="243.5" font-size="13" fill="#e8eef2">Time since planned origin departure</text>
+<rect x="330.0" y="228.0" width="72.5" height="22.0" rx="2" fill="#d28e05"><title>Time since planned origin departure: 5.7 %</title></rect>
+<text x="408.5" y="243.5" font-size="13" fill="#e8eef2">5.7 %</text>
+<text x="32.0" y="269.5" font-size="13" fill="#e8eef2">Station volume</text>
+<rect x="330.0" y="254.0" width="56.9" height="22.0" rx="2" fill="#d28e05"><title>Station volume: 4.5 %</title></rect>
+<text x="392.9" y="269.5" font-size="13" fill="#e8eef2">4.5 %</text>
+<text x="32.0" y="295.5" font-size="13" fill="#e8eef2">DB's mean predicted delay at station</text>
+<rect x="330.0" y="280.0" width="50.2" height="22.0" rx="2" fill="#d28e05"><title>DB's mean predicted delay at station: 3.9 %</title></rect>
+<text x="386.2" y="295.5" font-size="13" fill="#e8eef2">3.9 %</text>
+<text x="32.0" y="321.5" font-size="13" fill="#e8eef2">Ride length</text>
+<rect x="330.0" y="306.0" width="42.1" height="22.0" rx="2" fill="#d28e05"><title>Ride length: 3.3 %</title></rect>
+<text x="378.1" y="321.5" font-size="13" fill="#e8eef2">3.3 %</text>
+<text x="32.0" y="347.5" font-size="13" fill="#e8eef2">Position in ride</text>
+<rect x="330.0" y="332.0" width="39.9" height="22.0" rx="2" fill="#d28e05"><title>Position in ride: 3.1 %</title></rect>
+<text x="375.9" y="347.5" font-size="13" fill="#e8eef2">3.1 %</text>
+<text x="32.0" y="373.5" font-size="13" fill="#e8eef2">Stops since last observation</text>
+<rect x="330.0" y="358.0" width="31.6" height="22.0" rx="2" fill="#d28e05"><title>Stops since last observation: 2.5 %</title></rect>
+<text x="367.6" y="373.5" font-size="13" fill="#e8eef2">2.5 %</text>
+<text x="32.0" y="399.5" font-size="13" fill="#e8eef2">Pending trains at station</text>
+<rect x="330.0" y="384.0" width="30.2" height="22.0" rx="2" fill="#d28e05"><title>Pending trains at station: 2.4 %</title></rect>
+<text x="366.2" y="399.5" font-size="13" fill="#e8eef2">2.4 %</text>
+<text x="32.0" y="425.5" font-size="13" fill="#e8eef2">Hour of day</text>
+<rect x="330.0" y="410.0" width="25.6" height="22.0" rx="2" fill="#d28e05"><title>Hour of day: 2.0 %</title></rect>
+<text x="361.6" y="425.5" font-size="13" fill="#e8eef2">2.0 %</text>
+<text x="585.0" y="474.0" font-size="13" fill="#9fb0bb" text-anchor="middle">Share of total split gain (%)</text>
+<text x="32.0" y="504.0" font-size="12" fill="#9fb0bb">Source: results/EXP-002.json · code 72c8ddb · 2026-11 data</text>
+</svg>

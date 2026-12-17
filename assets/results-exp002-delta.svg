@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="754" viewBox="0 0 960 754" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">LightGBM beats DB beyond one hour and loses slightly within it</title>
+<desc id="d">Forest plot of the paired MAE difference in minutes with 95 % confidence intervals by horizon (in horizon order) and by train category (smallest gain first), with a zero line and the pooled difference last. Negative values favour LightGBM.</desc>
+<rect x="0" y="0" width="960" height="754" rx="12" fill="#101b22"/>
+<text x="32.0" y="52.0" font-size="20" fill="#e8eef2" font-weight="700">LightGBM beats DB beyond one hour and loses slightly within it</text>
+<text x="32.0" y="78.0" font-size="14" fill="#9fb0bb">Paired MAE difference, LightGBM (seed 0) minus DB's forecast, on identical forecasts; n = 203,019.</text>
+<text x="32.0" y="98.0" font-size="14" fill="#9fb0bb">95 % cluster-bootstrap CIs over rides; intervals narrower than the marker are hidden.</text>
+<text x="664.0" y="130.0" font-size="13" fill="#9fb0bb">Δ MAE [95 % CI]</text>
+<text x="928.0" y="130.0" font-size="13" fill="#9fb0bb" text-anchor="end">Rides</text>
+<text x="550.0" y="130.0" font-size="12" fill="#9fb0bb" text-anchor="middle">no difference</text>
+<text x="32.0" y="165.0" font-size="13" fill="#e8eef2" font-weight="700">By forecast horizon</text>
+<text x="32.0" y="367.0" font-size="13" fill="#e8eef2" font-weight="700">By train category</text>
+<line x1="32.0" y1="580.0" x2="928.0" y2="580.0" stroke="#243540" stroke-width="1"/>
+<line x1="280.0" y1="140.0" x2="280.0" y2="616.0" stroke="#243540" stroke-width="1"/>
+<line x1="370.0" y1="140.0" x2="370.0" y2="616.0" stroke="#243540" stroke-width="1"/>
+<line x1="460.0" y1="140.0" x2="460.0" y2="616.0" stroke="#243540" stroke-width="1"/>
+<line x1="550.0" y1="140.0" x2="550.0" y2="616.0" stroke="#243540" stroke-width="1"/>
+<line x1="640.0" y1="140.0" x2="640.0" y2="616.0" stroke="#243540" stroke-width="1"/>
+<line x1="550.0" y1="140.0" x2="550.0" y2="616.0" stroke="#8fa1ab" stroke-width="1.5"/>
+<text x="262.0" y="192.5" font-size="13" fill="#e8eef2" text-anchor="end">Overdue</text>
+<polygon points="556.4,182.0 562.4,192.5 550.4,192.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>Overdue: +0.04 [+0.03, +0.04], 4,002 rides</title></polygon>
+<text x="664.0" y="192.5" font-size="13" fill="#9fb0bb">+0.04 [+0.03, +0.04]</text>
+<text x="928.0" y="192.5" font-size="12" fill="#9fb0bb" text-anchor="end">4,002</text>
+<text x="262.0" y="220.5" font-size="13" fill="#e8eef2" text-anchor="end">0–15 min</text>
+<polygon points="552.8,210.0 558.8,220.5 546.8,220.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>0–15 min: +0.02 [+0.01, +0.02], 10,644 rides</title></polygon>
+<text x="664.0" y="220.5" font-size="13" fill="#9fb0bb">+0.02 [+0.01, +0.02]</text>
+<text x="928.0" y="220.5" font-size="12" fill="#9fb0bb" text-anchor="end">10,644</text>
+<text x="262.0" y="248.5" font-size="13" fill="#e8eef2" text-anchor="end">15–30 min</text>
+<polygon points="553.7,238.0 559.7,248.5 547.7,248.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>15–30 min: +0.02 [+0.02, +0.02], 9,860 rides</title></polygon>
+<text x="664.0" y="248.5" font-size="13" fill="#9fb0bb">+0.02 [+0.02, +0.02]</text>
+<text x="928.0" y="248.5" font-size="12" fill="#9fb0bb" text-anchor="end">9,860</text>
+<text x="262.0" y="276.5" font-size="13" fill="#e8eef2" text-anchor="end">30–60 min</text>
+<polygon points="554.4,266.0 560.4,276.5 548.4,276.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>30–60 min: +0.02 [+0.02, +0.03], 9,594 rides</title></polygon>
+<text x="664.0" y="276.5" font-size="13" fill="#9fb0bb">+0.02 [+0.02, +0.03]</text>
+<text x="928.0" y="276.5" font-size="12" fill="#9fb0bb" text-anchor="end">9,594</text>
+<text x="262.0" y="304.5" font-size="13" fill="#e8eef2" text-anchor="end">60–120 min</text>
+<polygon points="525.1,294.0 531.1,304.5 519.1,304.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>60–120 min: −0.14 [−0.17, −0.11], 6,254 rides</title></polygon>
+<text x="664.0" y="304.5" font-size="13" fill="#9fb0bb">−0.14 [−0.17, −0.11]</text>
+<text x="928.0" y="304.5" font-size="12" fill="#9fb0bb" text-anchor="end">6,254</text>
+<text x="262.0" y="332.5" font-size="13" fill="#e8eef2" text-anchor="end">120–240 min</text>
+<line x1="429.2" y1="328.0" x2="448.4" y2="328.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="429.2" y1="325.0" x2="429.2" y2="331.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="448.4" y1="325.0" x2="448.4" y2="331.0" stroke="#d28e05" stroke-width="2"/>
+<polygon points="438.5,322.0 444.5,332.5 432.5,332.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>120–240 min: −0.62 [−0.67, −0.56], 9,393 rides</title></polygon>
+<text x="664.0" y="332.5" font-size="13" fill="#e8eef2" font-weight="700">−0.62 [−0.67, −0.56]</text>
+<text x="928.0" y="332.5" font-size="12" fill="#9fb0bb" text-anchor="end">9,393</text>
+<text x="262.0" y="394.5" font-size="13" fill="#e8eef2" text-anchor="end">S</text>
+<polygon points="537.0,384.0 543.0,394.5 531.0,394.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>S: −0.07 [−0.09, −0.06], 7,820 rides</title></polygon>
+<text x="664.0" y="394.5" font-size="13" fill="#9fb0bb">−0.07 [−0.09, −0.06]</text>
+<text x="928.0" y="394.5" font-size="12" fill="#9fb0bb" text-anchor="end">7,820</text>
+<text x="262.0" y="422.5" font-size="13" fill="#e8eef2" text-anchor="end">RB</text>
+<polygon points="517.7,412.0 523.7,422.5 511.7,422.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>RB: −0.18 [−0.21, −0.15], 9,323 rides</title></polygon>
+<text x="664.0" y="422.5" font-size="13" fill="#9fb0bb">−0.18 [−0.21, −0.15]</text>
+<text x="928.0" y="422.5" font-size="12" fill="#9fb0bb" text-anchor="end">9,323</text>
+<text x="262.0" y="450.5" font-size="13" fill="#e8eef2" text-anchor="end">EC</text>
+<line x1="357.0" y1="446.0" x2="639.7" y2="446.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="357.0" y1="443.0" x2="357.0" y2="449.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="639.7" y1="443.0" x2="639.7" y2="449.0" stroke="#d28e05" stroke-width="2"/>
+<polygon points="494.4,440.0 500.4,450.5 488.4,450.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>EC: −0.31 [−1.07, +0.50], 57 rides</title></polygon>
+<text x="664.0" y="450.5" font-size="13" fill="#9fb0bb">−0.31 [−1.07, +0.50]</text>
+<text x="928.0" y="450.5" font-size="12" fill="#9fb0bb" text-anchor="end">57</text>
+<text x="262.0" y="478.5" font-size="13" fill="#e8eef2" text-anchor="end">RE</text>
+<line x1="477.2" y1="474.0" x2="500.1" y2="474.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="477.2" y1="471.0" x2="477.2" y2="477.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="500.1" y1="471.0" x2="500.1" y2="477.0" stroke="#d28e05" stroke-width="2"/>
+<polygon points="488.7,468.0 494.7,478.5 482.7,478.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>RE: −0.34 [−0.40, −0.28], 5,820 rides</title></polygon>
+<text x="664.0" y="478.5" font-size="13" fill="#9fb0bb">−0.34 [−0.40, −0.28]</text>
+<text x="928.0" y="478.5" font-size="12" fill="#9fb0bb" text-anchor="end">5,820</text>
+<text x="262.0" y="506.5" font-size="13" fill="#e8eef2" text-anchor="end">IC</text>
+<line x1="383.0" y1="502.0" x2="568.1" y2="502.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="383.0" y1="499.0" x2="383.0" y2="505.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="568.1" y1="499.0" x2="568.1" y2="505.0" stroke="#d28e05" stroke-width="2"/>
+<polygon points="476.7,496.0 482.7,506.5 470.7,506.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>IC: −0.41 [−0.93, +0.10], 209 rides</title></polygon>
+<text x="664.0" y="506.5" font-size="13" fill="#9fb0bb">−0.41 [−0.93, +0.10]</text>
+<text x="928.0" y="506.5" font-size="12" fill="#9fb0bb" text-anchor="end">209</text>
+<text x="262.0" y="534.5" font-size="13" fill="#e8eef2" text-anchor="end">Other</text>
+<line x1="415.7" y1="530.0" x2="490.2" y2="530.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="415.7" y1="527.0" x2="415.7" y2="533.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="490.2" y1="527.0" x2="490.2" y2="533.0" stroke="#d28e05" stroke-width="2"/>
+<polygon points="452.3,524.0 458.3,534.5 446.3,534.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>Other: −0.54 [−0.75, −0.33], 828 rides</title></polygon>
+<text x="664.0" y="534.5" font-size="13" fill="#9fb0bb">−0.54 [−0.75, −0.33]</text>
+<text x="928.0" y="534.5" font-size="12" fill="#9fb0bb" text-anchor="end">828</text>
+<text x="262.0" y="562.5" font-size="13" fill="#e8eef2" text-anchor="end">ICE</text>
+<line x1="330.5" y1="558.0" x2="392.6" y2="558.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="330.5" y1="555.0" x2="330.5" y2="561.0" stroke="#d28e05" stroke-width="2"/>
+<line x1="392.6" y1="555.0" x2="392.6" y2="561.0" stroke="#d28e05" stroke-width="2"/>
+<polygon points="361.5,552.0 367.5,562.5 355.5,562.5" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>ICE: −1.05 [−1.22, −0.87], 1,516 rides</title></polygon>
+<text x="664.0" y="562.5" font-size="13" fill="#e8eef2" font-weight="700">−1.05 [−1.22, −0.87]</text>
+<text x="928.0" y="562.5" font-size="12" fill="#9fb0bb" text-anchor="end">1,516</text>
+<text x="262.0" y="602.5" font-size="13" fill="#e8eef2" font-weight="700" text-anchor="end">All test forecasts</text>
+<polygon points="512.5,592.0 518.5,598.0 512.5,604.0 506.5,598.0" fill="#d28e05" stroke="#101b22" stroke-width="1.5"><title>All test forecasts: −0.21 [−0.23, −0.19], 25,573 rides</title></polygon>
+<text x="664.0" y="602.5" font-size="13" fill="#e8eef2" font-weight="700">−0.21 [−0.23, −0.19]</text>
+<text x="928.0" y="602.5" font-size="12" fill="#9fb0bb" text-anchor="end">25,573</text>
+<text x="280.0" y="634.0" font-size="13" fill="#9fb0bb" text-anchor="middle">−1.5</text>
+<text x="370.0" y="634.0" font-size="13" fill="#9fb0bb" text-anchor="middle">−1.0</text>
+<text x="460.0" y="634.0" font-size="13" fill="#9fb0bb" text-anchor="middle">−0.5</text>
+<text x="550.0" y="634.0" font-size="13" fill="#9fb0bb" text-anchor="middle">0.0</text>
+<text x="640.0" y="634.0" font-size="13" fill="#9fb0bb" text-anchor="middle">0.5</text>
+<text x="542.0" y="654.0" font-size="13" fill="#9fb0bb" text-anchor="end">← LightGBM better</text>
+<text x="558.0" y="654.0" font-size="13" fill="#9fb0bb">DB better →</text>
+<text x="460.0" y="676.0" font-size="13" fill="#9fb0bb" text-anchor="middle">Δ MAE, LightGBM − DB (minutes)</text>
+<text x="32.0" y="706.0" font-size="12" fill="#9fb0bb">Other: services without an ICE, IC, EC, RE, RB or S code, e.g. replacement buses, night trains, Railjet, Flixtrain, tram-trains.</text>
+<text x="32.0" y="724.0" font-size="12" fill="#9fb0bb">Source: results/EXP-002.json · code 72c8ddb · 2026-11 data</text>
+</svg>

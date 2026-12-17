@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="790" viewBox="0 0 960 790" role="img" aria-labelledby="t d" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="t">DB's forecast is worst for long-distance trains and at their hubs</title>
+<desc id="d">Dot-and-whisker table of DB forecast MAE in minutes with 95 % confidence intervals for seven train categories and the 8 worst of 20 long-distance hubs, sorted worst first, with the pooled value last and as a dashed reference line.</desc>
+<rect x="0" y="0" width="960" height="790" rx="12" fill="#101b22"/>
+<text x="32.0" y="52.0" font-size="20" fill="#e8eef2" font-weight="700">DB's forecast is worst for long-distance trains and at their hubs</text>
+<text x="32.0" y="78.0" font-size="14" fill="#9fb0bb">MAE of DB's forecast, all weeks of November 2026, worst first; n = 923,539 forecasts.</text>
+<text x="32.0" y="98.0" font-size="14" fill="#9fb0bb">95 % cluster-bootstrap CIs over rides; dashed line: all forecasts.</text>
+<text x="664.0" y="130.0" font-size="13" fill="#9fb0bb">MAE [95 % CI]</text>
+<text x="928.0" y="130.0" font-size="13" fill="#9fb0bb" text-anchor="end">Rides</text>
+<text x="348.4" y="130.0" font-size="12" fill="#9fb0bb" text-anchor="middle">all forecasts</text>
+<text x="32.0" y="165.0" font-size="13" fill="#e8eef2" font-weight="700">By train category</text>
+<text x="32.0" y="395.0" font-size="13" fill="#e8eef2" font-weight="700">Hubs, 8 worst of 20</text>
+<line x1="32.0" y1="636.0" x2="928.0" y2="636.0" stroke="#243540" stroke-width="1"/>
+<line x1="280.0" y1="140.0" x2="280.0" y2="672.0" stroke="#243540" stroke-width="1"/>
+<line x1="352.0" y1="140.0" x2="352.0" y2="672.0" stroke="#243540" stroke-width="1"/>
+<line x1="424.0" y1="140.0" x2="424.0" y2="672.0" stroke="#243540" stroke-width="1"/>
+<line x1="496.0" y1="140.0" x2="496.0" y2="672.0" stroke="#243540" stroke-width="1"/>
+<line x1="568.0" y1="140.0" x2="568.0" y2="672.0" stroke="#243540" stroke-width="1"/>
+<line x1="640.0" y1="140.0" x2="640.0" y2="672.0" stroke="#243540" stroke-width="1"/>
+<line x1="348.4" y1="140.0" x2="348.4" y2="672.0" stroke="#8fa1ab" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="262.0" y="192.5" font-size="13" fill="#e8eef2" text-anchor="end">IC</text>
+<line x1="502.6" y1="188.0" x2="565.8" y2="188.0" stroke="#00a888" stroke-width="2"/>
+<line x1="502.6" y1="185.0" x2="502.6" y2="191.0" stroke="#00a888" stroke-width="2"/>
+<line x1="565.8" y1="185.0" x2="565.8" y2="191.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="533.8,182.0 539.8,188.0 533.8,194.0 527.8,188.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>IC: 7.05 [6.18, 7.94], 1,073 rides</title></polygon>
+<text x="664.0" y="192.5" font-size="13" fill="#e8eef2" font-weight="700">7.05 [6.18, 7.94]</text>
+<text x="928.0" y="192.5" font-size="12" fill="#9fb0bb" text-anchor="end">1,073</text>
+<text x="262.0" y="220.5" font-size="13" fill="#e8eef2" text-anchor="end">ICE</text>
+<line x1="500.6" y1="216.0" x2="523.3" y2="216.0" stroke="#00a888" stroke-width="2"/>
+<line x1="500.6" y1="213.0" x2="500.6" y2="219.0" stroke="#00a888" stroke-width="2"/>
+<line x1="523.3" y1="213.0" x2="523.3" y2="219.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="511.7,210.0 517.7,216.0 511.7,222.0 505.7,216.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>ICE: 6.44 [6.13, 6.76], 6,627 rides</title></polygon>
+<text x="664.0" y="220.5" font-size="13" fill="#e8eef2" font-weight="700">6.44 [6.13, 6.76]</text>
+<text x="928.0" y="220.5" font-size="12" fill="#9fb0bb" text-anchor="end">6,627</text>
+<text x="262.0" y="248.5" font-size="13" fill="#e8eef2" text-anchor="end">EC</text>
+<line x1="469.5" y1="244.0" x2="553.7" y2="244.0" stroke="#00a888" stroke-width="2"/>
+<line x1="469.5" y1="241.0" x2="469.5" y2="247.0" stroke="#00a888" stroke-width="2"/>
+<line x1="553.7" y1="241.0" x2="553.7" y2="247.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="511.6,238.0 517.6,244.0 511.6,250.0 505.6,244.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>EC: 6.43 [5.26, 7.60], 372 rides</title></polygon>
+<text x="664.0" y="248.5" font-size="13" fill="#9fb0bb">6.43 [5.26, 7.60]</text>
+<text x="928.0" y="248.5" font-size="12" fill="#9fb0bb" text-anchor="end">372</text>
+<text x="262.0" y="276.5" font-size="13" fill="#e8eef2" text-anchor="end">Other</text>
+<line x1="437.8" y1="272.0" x2="477.7" y2="272.0" stroke="#00a888" stroke-width="2"/>
+<line x1="437.8" y1="269.0" x2="437.8" y2="275.0" stroke="#00a888" stroke-width="2"/>
+<line x1="477.7" y1="269.0" x2="477.7" y2="275.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="456.2,266.0 462.2,272.0 456.2,278.0 450.2,272.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>Other: 4.90 [4.38, 5.49], 3,741 rides</title></polygon>
+<text x="664.0" y="276.5" font-size="13" fill="#9fb0bb">4.90 [4.38, 5.49]</text>
+<text x="928.0" y="276.5" font-size="12" fill="#9fb0bb" text-anchor="end">3,741</text>
+<text x="262.0" y="304.5" font-size="13" fill="#e8eef2" text-anchor="end">RE</text>
+<polygon points="383.0,294.0 389.0,300.0 383.0,306.0 377.0,300.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>RE: 2.86 [2.75, 2.98], 27,598 rides</title></polygon>
+<text x="664.0" y="304.5" font-size="13" fill="#9fb0bb">2.86 [2.75, 2.98]</text>
+<text x="928.0" y="304.5" font-size="12" fill="#9fb0bb" text-anchor="end">27,598</text>
+<text x="262.0" y="332.5" font-size="13" fill="#e8eef2" text-anchor="end">RB</text>
+<polygon points="345.6,322.0 351.6,328.0 345.6,334.0 339.6,328.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>RB: 1.82 [1.75, 1.89], 43,526 rides</title></polygon>
+<text x="664.0" y="332.5" font-size="13" fill="#9fb0bb">1.82 [1.75, 1.89]</text>
+<text x="928.0" y="332.5" font-size="12" fill="#9fb0bb" text-anchor="end">43,526</text>
+<text x="262.0" y="360.5" font-size="13" fill="#e8eef2" text-anchor="end">S</text>
+<polygon points="311.9,350.0 317.9,356.0 311.9,362.0 305.9,356.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>S: 0.89 [0.84, 0.93], 36,324 rides</title></polygon>
+<text x="664.0" y="360.5" font-size="13" fill="#9fb0bb">0.89 [0.84, 0.93]</text>
+<text x="928.0" y="360.5" font-size="12" fill="#9fb0bb" text-anchor="end">36,324</text>
+<text x="262.0" y="422.5" font-size="13" fill="#e8eef2" text-anchor="end">Frankfurt (M) Flughafen Fernbf</text>
+<line x1="509.3" y1="418.0" x2="587.1" y2="418.0" stroke="#00a888" stroke-width="2"/>
+<line x1="509.3" y1="415.0" x2="509.3" y2="421.0" stroke="#00a888" stroke-width="2"/>
+<line x1="587.1" y1="415.0" x2="587.1" y2="421.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="546.2,412.0 552.2,418.0 546.2,424.0 540.2,418.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>Frankfurt (M) Flughafen Fernbf: 7.40 [6.37, 8.53], 1,004 rides</title></polygon>
+<text x="664.0" y="422.5" font-size="13" fill="#e8eef2" font-weight="700">7.40 [6.37, 8.53]</text>
+<text x="928.0" y="422.5" font-size="12" fill="#9fb0bb" text-anchor="end">1,004</text>
+<text x="262.0" y="450.5" font-size="13" fill="#e8eef2" text-anchor="end">Dortmund Hbf</text>
+<line x1="498.7" y1="446.0" x2="546.1" y2="446.0" stroke="#00a888" stroke-width="2"/>
+<line x1="498.7" y1="443.0" x2="498.7" y2="449.0" stroke="#00a888" stroke-width="2"/>
+<line x1="546.1" y1="443.0" x2="546.1" y2="449.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="522.0,440.0 528.0,446.0 522.0,452.0 516.0,446.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>Dortmund Hbf: 6.72 [6.08, 7.39], 1,865 rides</title></polygon>
+<text x="664.0" y="450.5" font-size="13" fill="#9fb0bb">6.72 [6.08, 7.39]</text>
+<text x="928.0" y="450.5" font-size="12" fill="#9fb0bb" text-anchor="end">1,865</text>
+<text x="262.0" y="478.5" font-size="13" fill="#e8eef2" text-anchor="end">Fulda</text>
+<line x1="492.4" y1="474.0" x2="543.5" y2="474.0" stroke="#00a888" stroke-width="2"/>
+<line x1="492.4" y1="471.0" x2="492.4" y2="477.0" stroke="#00a888" stroke-width="2"/>
+<line x1="543.5" y1="471.0" x2="543.5" y2="477.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="517.0,468.0 523.0,474.0 517.0,480.0 511.0,474.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>Fulda: 6.58 [5.90, 7.32], 1,115 rides</title></polygon>
+<text x="664.0" y="478.5" font-size="13" fill="#9fb0bb">6.58 [5.90, 7.32]</text>
+<text x="928.0" y="478.5" font-size="12" fill="#9fb0bb" text-anchor="end">1,115</text>
+<text x="262.0" y="506.5" font-size="13" fill="#e8eef2" text-anchor="end">Duisburg Hbf</text>
+<line x1="484.9" y1="502.0" x2="534.4" y2="502.0" stroke="#00a888" stroke-width="2"/>
+<line x1="484.9" y1="499.0" x2="484.9" y2="505.0" stroke="#00a888" stroke-width="2"/>
+<line x1="534.4" y1="499.0" x2="534.4" y2="505.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="508.0,496.0 514.0,502.0 508.0,508.0 502.0,502.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>Duisburg Hbf: 6.33 [5.69, 7.07], 1,511 rides</title></polygon>
+<text x="664.0" y="506.5" font-size="13" fill="#9fb0bb">6.33 [5.69, 7.07]</text>
+<text x="928.0" y="506.5" font-size="12" fill="#9fb0bb" text-anchor="end">1,511</text>
+<text x="262.0" y="534.5" font-size="13" fill="#e8eef2" text-anchor="end">Hannover Hbf</text>
+<line x1="478.0" y1="530.0" x2="512.5" y2="530.0" stroke="#00a888" stroke-width="2"/>
+<line x1="478.0" y1="527.0" x2="478.0" y2="533.0" stroke="#00a888" stroke-width="2"/>
+<line x1="512.5" y1="527.0" x2="512.5" y2="533.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="495.2,524.0 501.2,530.0 495.2,536.0 489.2,530.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>Hannover Hbf: 5.98 [5.50, 6.46], 2,514 rides</title></polygon>
+<text x="664.0" y="534.5" font-size="13" fill="#9fb0bb">5.98 [5.50, 6.46]</text>
+<text x="928.0" y="534.5" font-size="12" fill="#9fb0bb" text-anchor="end">2,514</text>
+<text x="262.0" y="562.5" font-size="13" fill="#e8eef2" text-anchor="end">Düsseldorf Hbf</text>
+<line x1="474.7" y1="558.0" x2="511.8" y2="558.0" stroke="#00a888" stroke-width="2"/>
+<line x1="474.7" y1="555.0" x2="474.7" y2="561.0" stroke="#00a888" stroke-width="2"/>
+<line x1="511.8" y1="555.0" x2="511.8" y2="561.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="492.4,552.0 498.4,558.0 492.4,564.0 486.4,558.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>Düsseldorf Hbf: 5.90 [5.41, 6.44], 2,267 rides</title></polygon>
+<text x="664.0" y="562.5" font-size="13" fill="#9fb0bb">5.90 [5.41, 6.44]</text>
+<text x="928.0" y="562.5" font-size="12" fill="#9fb0bb" text-anchor="end">2,267</text>
+<text x="262.0" y="590.5" font-size="13" fill="#e8eef2" text-anchor="end">Frankfurt (M) Hbf</text>
+<line x1="451.9" y1="586.0" x2="500.2" y2="586.0" stroke="#00a888" stroke-width="2"/>
+<line x1="451.9" y1="583.0" x2="451.9" y2="589.0" stroke="#00a888" stroke-width="2"/>
+<line x1="500.2" y1="583.0" x2="500.2" y2="589.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="475.5,580.0 481.5,586.0 475.5,592.0 469.5,586.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>Frankfurt (M) Hbf: 5.43 [4.78, 6.12], 1,615 rides</title></polygon>
+<text x="664.0" y="590.5" font-size="13" fill="#9fb0bb">5.43 [4.78, 6.12]</text>
+<text x="928.0" y="590.5" font-size="12" fill="#9fb0bb" text-anchor="end">1,615</text>
+<text x="262.0" y="618.5" font-size="13" fill="#e8eef2" text-anchor="end">Mannheim Hbf</text>
+<line x1="448.5" y1="614.0" x2="486.9" y2="614.0" stroke="#00a888" stroke-width="2"/>
+<line x1="448.5" y1="611.0" x2="448.5" y2="617.0" stroke="#00a888" stroke-width="2"/>
+<line x1="486.9" y1="611.0" x2="486.9" y2="617.0" stroke="#00a888" stroke-width="2"/>
+<polygon points="466.8,608.0 472.8,614.0 466.8,620.0 460.8,614.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>Mannheim Hbf: 5.19 [4.68, 5.75], 1,949 rides</title></polygon>
+<text x="664.0" y="618.5" font-size="13" fill="#9fb0bb">5.19 [4.68, 5.75]</text>
+<text x="928.0" y="618.5" font-size="12" fill="#9fb0bb" text-anchor="end">1,949</text>
+<text x="262.0" y="658.5" font-size="13" fill="#e8eef2" font-weight="700" text-anchor="end">All forecasts</text>
+<polygon points="348.4,648.0 354.4,654.0 348.4,660.0 342.4,654.0" fill="#00a888" stroke="#101b22" stroke-width="1.5"><title>All forecasts: 1.90 [1.86, 1.94], 119,261 rides</title></polygon>
+<text x="664.0" y="658.5" font-size="13" fill="#e8eef2" font-weight="700">1.90 [1.86, 1.94]</text>
+<text x="928.0" y="658.5" font-size="12" fill="#9fb0bb" text-anchor="end">119,261</text>
+<text x="280.0" y="690.0" font-size="13" fill="#9fb0bb" text-anchor="middle">0</text>
+<text x="352.0" y="690.0" font-size="13" fill="#9fb0bb" text-anchor="middle">2</text>
+<text x="424.0" y="690.0" font-size="13" fill="#9fb0bb" text-anchor="middle">4</text>
+<text x="496.0" y="690.0" font-size="13" fill="#9fb0bb" text-anchor="middle">6</text>
+<text x="568.0" y="690.0" font-size="13" fill="#9fb0bb" text-anchor="middle">8</text>
+<text x="640.0" y="690.0" font-size="13" fill="#9fb0bb" text-anchor="middle">10</text>
+<text x="460.0" y="712.0" font-size="13" fill="#9fb0bb" text-anchor="middle">MAE of DB's forecast (minutes)</text>
+<text x="32.0" y="742.0" font-size="12" fill="#9fb0bb">Other: services without an ICE, IC, EC, RE, RB or S code, e.g. replacement buses, night trains, Railjet, Flixtrain, tram-trains.</text>
+<text x="32.0" y="760.0" font-size="12" fill="#9fb0bb">Source: results/EXP-001.json · code 72c8ddb · 2026-11 data</text>
+</svg>

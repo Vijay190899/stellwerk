@@ -56,6 +56,8 @@ ignore = ["PLR0913", "PLR2004", "PLR0911", "PLC0415", "PLR0917", "RUF001", "RUF0
 
 [tool.ruff.lint.per-file-ignores]
 "tests/**" = ["PLR2004", "S101"]
+# Figure functions are linear drawing code: one statement per mark is clearer than helpers.
+"src/stellwerk/reporting/figures.py" = ["PLR0915"]
 
 [tool.mypy]
 python_version = "3.12"
