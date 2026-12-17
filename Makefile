@@ -4,9 +4,8 @@
 MONTHS ?= 2026-11
 DURATION ?= 1800
 RUN := uv run
-export MLFLOW_DISABLE_AGENT_HINT := 1
 
-.PHONY: help setup lint format test data dataset eval figures collect all clean-work
+.PHONY: help setup lint format test data dataset eval figures tables collect all clean-work
 
 help:  ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -40,6 +39,9 @@ eval:  ## EXP-001 (DB forecast) and EXP-002 (LightGBM), results/*.json + MLflow
 
 figures:  ## render assets/results-*.svg from the committed results JSON
 	$(RUN) python -m stellwerk.reporting.figures --results results --out assets
+
+tables:  ## print the Markdown tables used in README and EXP records, from results/*.json
+	$(RUN) python -m stellwerk.reporting.tables --results results
 
 collect:  ## run the live collector for DURATION seconds (metrics on :9108)
 	$(RUN) stellwerk collect --duration $(DURATION)
