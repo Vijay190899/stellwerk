@@ -1,0 +1,168 @@
+{
+ "months": [
+  "2026-11"
+ ],
+ "staged": {
+  "stops": 14423067,
+  "changes": 21173117
+ },
+ "checks": {
+  "change_rows_raw": 22632586,
+  "change_rows_with_planned_arrival_share": 0.0327,
+  "snapshot_runs": {
+   "runs": 95,
+   "runs_per_day": 2.9688,
+   "median_run_minutes": 4.45,
+   "max_run_minutes": 24.2833,
+   "median_gap_hours": 10.05,
+   "max_gap_hours": 16.1833
+  },
+  "snapshots_per_stop": {
+   "p50": 1.0,
+   "p90": 3.0,
+   "mean": 1.6246
+  },
+  "horizon_distribution": [
+   {
+    "bucket": "<=-6h",
+    "rows": 2547102
+   },
+   {
+    "bucket": "-6h..-1h",
+    "rows": 9972106
+   },
+   {
+    "bucket": "-1h..0",
+    "rows": 1621532
+   },
+   {
+    "bucket": "0-15",
+    "rows": 375687
+   },
+   {
+    "bucket": "15-30",
+    "rows": 364484
+   },
+   {
+    "bucket": "30-60",
+    "rows": 686085
+   },
+   {
+    "bucket": "60-120",
+    "rows": 1065775
+   },
+   {
+    "bucket": "2h-6h",
+    "rows": 1158604
+   },
+   {
+    "bucket": ">6h",
+    "rows": 224182
+   }
+  ],
+  "future_rows_share": 0.2206,
+  "future_rows_db_predicts_on_time_share": 0.6292,
+  "stops_with_pending_forecast": 3456588,
+  "stops_with_planned_arrival": 13264580,
+  "forecast_revisions": {
+   "pairs": 517318,
+   "changed_share": 0.3119,
+   "mean_abs_change_min": 1.8565,
+   "p99_abs_change_min": 29.0
+  },
+  "coverage_of_planned_future_stops": [
+   {
+    "bucket": "0-15",
+    "planned_stops": 387822,
+    "listed_with_prediction": 0.9685
+   },
+   {
+    "bucket": "15-30",
+    "planned_stops": 376165,
+    "listed_with_prediction": 0.9688
+   },
+   {
+    "bucket": "30-60",
+    "planned_stops": 708150,
+    "listed_with_prediction": 0.9687
+   },
+   {
+    "bucket": "60-120",
+    "planned_stops": 1267041,
+    "listed_with_prediction": 0.8411
+   }
+  ],
+  "final_equals_last_snapshot_share": 0.9998,
+  "label_observed_share_all_stops": 0.8152,
+  "label_observed_share_stops_with_pending_forecast": 0.4107,
+  "label_observed_by_db_predicted_delay": [
+   {
+    "db_predicted_delay_min": "a: <1",
+    "rows": 2574106,
+    "observed_share": 0.4498
+   },
+   {
+    "db_predicted_delay_min": "b: 1-5",
+    "rows": 952534,
+    "observed_share": 0.3188
+   },
+   {
+    "db_predicted_delay_min": "c: 6-15",
+    "rows": 288822,
+    "observed_share": 0.3203
+   },
+   {
+    "db_predicted_delay_min": "d: 16-30",
+    "rows": 98329,
+    "observed_share": 0.3427
+   },
+   {
+    "db_predicted_delay_min": "e: >30",
+    "rows": 60115,
+    "observed_share": 0.3811
+   }
+  ],
+  "ride_ids": {
+   "train_line_ride_ids": 101655,
+   "ride_days": 1232699
+  }
+ },
+ "source": {
+  "repo_id": "piebro/deutsche-bahn-data",
+  "revision": "c1d8050dfc36a6ab6651de4a9704f193134f4328",
+  "files": {
+   "monthly_processed_data/data-2026-11.parquet": "sha256:d53abf769fa7e7f53a7bf639e3b5bbfc06441fc3a958a87509bc9cef26737d93",
+   "monthly_processed_data_change/data-2026-11.parquet": "sha256:5e2863a6dac753c2f052e4ca09a91a30afd1ebf3ebee7fe46dbc26e903d0c16e",
+   "monthly_processed_data_plan/data-2026-11.parquet": "sha256:42c769203413aff4836ace701a97049d3aef8944e86a9867af274533f428e65a"
+  }
+ },
+ "provenance": {
+  "command": "stellwerk inspect --months 2026-11",
+  "git_sha": "c5e65b7fe02cdcdb64aaf1d091b055183db31fa3",
+  "created_at": "2026-12-17T22:44:16+00:00",
+  "seed": 0,
+  "data": {
+   "monthly_processed_data/data-2026-11.parquet": "sha256:d53abf769fa7e7f53a7bf639e3b5bbfc06441fc3a958a87509bc9cef26737d93",
+   "monthly_processed_data_change/data-2026-11.parquet": "sha256:5e2863a6dac753c2f052e4ca09a91a30afd1ebf3ebee7fe46dbc26e903d0c16e",
+   "monthly_processed_data_plan/data-2026-11.parquet": "sha256:42c769203413aff4836ace701a97049d3aef8944e86a9867af274533f428e65a"
+  },
+  "hardware": {
+   "platform": "macOS-26.3.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "processor": "arm",
+   "cpu_count": 10,
+   "python": "3.12.16",
+   "cpu": "Apple M5",
+   "memory_gb": 16.0
+  },
+  "packages": {
+   "duckdb": "2.0.1",
+   "polars": "2.2.0",
+   "numpy": "2.5.5",
+   "lightgbm": "4.7.0",
+   "pyarrow": "26.0.1",
+   "mlflow-skinny": "3.18.2"
+  },
+  "wall_time_s": 51.5
+ }
+}

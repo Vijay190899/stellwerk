@@ -1,0 +1,81 @@
+{
+ "archive": {
+  "files": 6,
+  "bytes": 735569,
+  "rows": 87512,
+  "distinct_trips": 6005,
+  "polls_with_changes": 52,
+  "first_poll": "2026-12-17 21:57:19.404000+00:00",
+  "last_poll": "2026-12-17 22:26:50.443000+00:00",
+  "max_gap_between_polls_s": 60.416,
+  "gaps_over_300s": 0,
+  "rows_by_category": {
+   "S": 46785,
+   "RE": 18917,
+   "RB": 18360,
+   "ICE": 2540,
+   "other": 559,
+   "IC": 333,
+   "EC": 18
+  },
+  "arrival_delay_min_p50_p90_p99": [
+   1.0,
+   17.0,
+   65.0
+  ],
+  "skipped_share": 0.0357
+ },
+ "runs": [
+  {
+   "run_id": "20261217T215718Z-efc1113c",
+   "started_at": "2026-12-17T21:57:19+00:00",
+   "ended_at": "2026-12-17T22:27:19+00:00",
+   "wall_s": 1800.0,
+   "polls": {
+    "new": 52,
+    "not_modified": 8
+   },
+   "failures": {},
+   "distinct_feed_timestamps": 52,
+   "feed_age_s": {
+    "n": 52,
+    "min": 5.4,
+    "median": 5.6,
+    "max": 35.5
+   },
+   "rail_trip_updates_last": 5251,
+   "unmatched_trip_updates_last": 23369,
+   "stop_updates_seen": 1877766,
+   "stop_updates_changed": 87512,
+   "rows_written": 87512,
+   "files_written": 6,
+   "static_feed_version": "fv_free:latest-free-20261214|rv_free:latest-free-20261214",
+   "stop_reason": "duration"
+  }
+ ],
+ "provenance": {
+  "command": "stellwerk --log-level WARNING archive-stats --out results/COLLECTOR-2026-12-17.json",
+  "git_sha": "e56ae33fe1d459f25df6a8745ed7ae3845883533",
+  "created_at": "2026-12-17T22:40:29+00:00",
+  "seed": 0,
+  "data": {},
+  "hardware": {
+   "platform": "macOS-26.3.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "processor": "arm",
+   "cpu_count": 10,
+   "python": "3.12.16",
+   "cpu": "Apple M5",
+   "memory_gb": 16.0
+  },
+  "packages": {
+   "duckdb": "2.0.1",
+   "polars": "2.2.0",
+   "numpy": "2.5.5",
+   "lightgbm": "4.7.0",
+   "pyarrow": "26.0.1",
+   "mlflow-skinny": "3.18.2"
+  },
+  "wall_time_s": 0.1
+ }
+}
