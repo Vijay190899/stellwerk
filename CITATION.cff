@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use Stellwerk, please cite it with these metadata."
+title: "Stellwerk: real-time delay forecasting for the German rail network, measured against Deutsche Bahn's own forecast"
+type: software
+authors:
+  - family-names: "Karunanithi"
+    given-names: "Vijay Ananth"
+repository-code: "https://github.com/Vijay190899/stellwerk"
+license: MIT
+version: "0.1.0"
+date-released: "2026-12-17"
+keywords:
+  - rail
+  - delay forecasting
+  - Deutsche Bahn
+  - GTFS-RT
+  - LightGBM
+  - cluster bootstrap
+  - MLOps
+references:
+  - type: dataset
+    title: "Deutsche Bahn Data"
+    authors:
+      - family-names: "Brömmel"
+        given-names: "Piet"
+    url: "https://huggingface.co/datasets/piebro/deutsche-bahn-data"
+    license: CC-BY-4.0
+    notes: "Underlying data by Deutsche Bahn AG under CC BY 4.0."
