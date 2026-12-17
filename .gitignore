@@ -5,7 +5,7 @@ mlflow.db
 mlartifacts/
 *.lgb
 *.txt.model
-models/
+/models/
 
 # Python
 __pycache__/
