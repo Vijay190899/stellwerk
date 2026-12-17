@@ -1,7 +1,7 @@
 # EXP-002: Can a tabular model beat Deutsche Bahn's own forecast?
 
 - **Date:** 2026-12-17 · **Stage:** 1 · **Status:** done
-- **Results:** [`results/EXP-002.json`](../../results/EXP-002.json) (git `72c8ddb`, dataset `sha256:d3f50582…`) · **MLflow:** experiment `stellwerk-EXP-002`, runs `616b01045b0045e296a20ecaa6c0fdda` (seed 0), `52ed0b7d95c848eb9e223442609e186d` (seed 1), `08efb28645944291bd222779d0565a69` (seed 2)
+- **Results:** [`results/EXP-002.json`](../../results/EXP-002.json) (git `72c8ddb`, dataset `sha256:2bdc751e…`) · **MLflow:** experiment `stellwerk-EXP-002`, runs `616b01045b0045e296a20ecaa6c0fdda` (seed 0), `52ed0b7d95c848eb9e223442609e186d` (seed 1), `08efb28645944291bd222779d0565a69` (seed 2)
 - **Reproduce:** `make data dataset`, then `uv run stellwerk exp002 --dataset data/work/snapshots-2026-11.parquet` (part of `make eval`); tables: `make tables`; figure: `make figures`
 
 ## Question

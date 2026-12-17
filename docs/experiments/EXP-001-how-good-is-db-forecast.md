@@ -1,7 +1,7 @@
 # EXP-001: How good is Deutsche Bahn's own forecast?
 
 - **Date:** 2026-12-17 · **Stage:** 1 · **Status:** done
-- **Results:** [`results/EXP-001.json`](../../results/EXP-001.json) (git `72c8ddb`, dataset `sha256:d3f50582…`) · **MLflow:** experiment `stellwerk-EXP-001`, run `3aab850f115a400582354d197a54d9bc`
+- **Results:** [`results/EXP-001.json`](../../results/EXP-001.json) (git `72c8ddb`, dataset `sha256:2bdc751e…`) · **MLflow:** experiment `stellwerk-EXP-001`, run `3aab850f115a400582354d197a54d9bc`
 - **Reproduce:** `make data dataset` then `uv run stellwerk exp001 --dataset data/work/snapshots-2026-11.parquet` (part of `make eval`); tables: `make tables`
 
 ## Question

@@ -17,7 +17,7 @@ Attribution text: see [NOTICE](../NOTICE).
 | `monthly_processed_data/data-2026-11.parquet` | 14,423,067 | 347,972,668 | `d53abf769fa7e7f53a7bf639e3b5bbfc06441fc3a958a87509bc9cef26737d93` |
 | `monthly_processed_data_change/data-2026-11.parquet` | 22,632,586 | 431,868,391 | `5e2863a6dac753c2f052e4ca09a91a30afd1ebf3ebee7fe46dbc26e903d0c16e` |
 | `monthly_processed_data_plan/data-2026-11.parquet` | 15,076,036 | 576,059,135 | `42c769203413aff4836ace701a97049d3aef8944e86a9867af274533f428e65a` |
-| Built dataset `snapshots-2026-11.parquet` | 923,539 | about 36 MB | `d3f505824cc6a5de541fcaa8382e053baaa3bc16360c7c150089f28889bde98d` |
+| Built dataset `snapshots-2026-11.parquet` | 923,539 | about 36 MB | `2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948` |
 
 Fingerprints are recomputed on every download (`data/raw/piebro/manifest.json`) and recorded in [DATASET-2026-11.json](../results/DATASET-2026-11.json) and every results file.
 

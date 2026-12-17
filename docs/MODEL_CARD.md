@@ -5,7 +5,7 @@
 - **Type:** gradient-boosted trees (LightGBM 4.7.0, built without OpenMP, `deterministic=True`).
 - **Configuration:** objective L1 (absolute error) on the **correction to DB's forecast** (`label − db_pred_delay_min`), chosen on the validation week among six configurations ([EXP-002](experiments/EXP-002-can-a-tabular-model-beat-db.md)); 1,709 boosting rounds selected by early stopping for seed 0.
 - **Seeds:** 0, 1, 2 (three models of the same configuration; all three are evaluated).
-- **Version:** trained by `stellwerk exp002` at git `72c8ddb` on dataset `sha256:d3f50582…` ([EXP-002.json](../results/EXP-002.json)). Models are not saved or published at this stage; MLflow holds params and metrics.
+- **Version:** trained by `stellwerk exp002` at git `72c8ddb` on dataset `sha256:2bdc751e…` ([EXP-002.json](../results/EXP-002.json)). Models are not saved or published at this stage; MLflow holds params and metrics.
 - **Owner:** Vijay Ananth Karunanithi. **Licence:** MIT (code); training data CC BY 4.0 (Deutsche Bahn AG).
 
 ## Intended use
