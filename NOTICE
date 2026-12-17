@@ -1,0 +1,32 @@
+Stellwerk
+Copyright (c) 2026 Vijay Ananth Karunanithi. Code licensed under the MIT License (see LICENSE).
+
+This repository contains code and small derived summaries only (results/*.json, assets/*.svg).
+No raw or archived data is committed. The data the code downloads is licensed by its owners:
+
+1. Deutsche Bahn timetable history
+   Source:   piebro/deutsche-bahn-data, https://huggingface.co/datasets/piebro/deutsche-bahn-data
+             (collected by Piet Brömmel from the DB Timetables and StaDa APIs)
+   Owner:    Deutsche Bahn AG
+   Licence:  Creative Commons Attribution 4.0 International (CC BY 4.0)
+             https://creativecommons.org/licenses/by/4.0/
+   Used for: training and evaluation data; results/*.json and assets/*.svg are derived from it.
+   Revision: c1d8050dfc36a6ab6651de4a9704f193134f4328 (pinned in stellwerk.history.backfill)
+
+2. gtfs.de static GTFS feeds (fv_free, rv_free)
+   Source:   https://gtfs.de/en/feeds/  (data provided by DELFI e.V., NeTEx dataset)
+   Licence:  Creative Commons Attribution 4.0 International (CC BY 4.0), as linked on the feed pages
+             (checked 2026-12-17)
+   Used for: the rail trip index that filters the realtime feed.
+
+3. gtfs.de GTFS-RT realtime feed
+   Source:   https://realtime.gtfs.de/realtime-free.pb  (see https://gtfs.de/en/realtime/)
+   Licence:  Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+             https://creativecommons.org/licenses/by-sa/4.0/  (checked 2026-12-17). gtfs.de notes
+             that the feed aggregates several agencies, some under their own terms; see the
+             per-agency table on its realtime page before redistributing archived data.
+   Used for: the live archive written by `stellwerk collect`. The archive is not published here.
+             Anything published from it (predictions, archives) must carry CC BY-SA 4.0.
+
+Attribution: "Daten: Deutsche Bahn AG (CC BY 4.0) via piebro/deutsche-bahn-data;
+DELFI e.V. / GTFS.de (CC BY 4.0, Echtzeit CC BY-SA 4.0)."

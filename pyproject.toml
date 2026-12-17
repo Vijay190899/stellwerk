@@ -1,0 +1,92 @@
+[project]
+name = "stellwerk"
+version = "0.1.0"
+description = "Real-time delay forecasting for the German rail network, measured against Deutsche Bahn's own live forecast."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Vijay Ananth Karunanithi" }]
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "alembic>=1.13",
+    "duckdb>=1.1",
+    "gtfs-realtime-bindings>=1.0.0",
+    "httpx>=0.27",
+    "huggingface-hub>=0.26",
+    "lightgbm>=4.5",
+    "mlflow-skinny>=2.17",
+    "numpy>=1.26",
+    "polars>=1.12",
+    "prometheus-client>=0.21",
+    "protobuf>=4.25",
+    "pyarrow>=17",
+    "sqlalchemy>=2.0",
+]
+
+[project.scripts]
+stellwerk = "stellwerk.cli:main"
+
+[dependency-groups]
+dev = [
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "ruff>=0.8",
+    "types-protobuf>=5.28",
+]
+
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/stellwerk"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "N", "SIM", "RUF", "PTH", "C4", "PL", "TID"]
+# PLC0415: the CLI imports heavy modules (MLflow, LightGBM) lazily so `stellwerk collect` starts
+# fast and its systemd unit does not pull in training dependencies.
+# PLR0917: experiment and builder entry points take explicit, documented positional inputs.
+# RUF001-003: en dashes, umlauts and German typography in labels and docstrings are intended.
+ignore = ["PLR0913", "PLR2004", "PLR0911", "PLC0415", "PLR0917", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004", "S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+mypy_path = "src"
+files = ["src", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["google.transit.*", "lightgbm.*", "mlflow.*", "pyarrow.*", "huggingface_hub.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+
+[tool.coverage.run]
+source = ["stellwerk"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = true
+
+[tool.uv]
+# LightGBM's macOS wheels link against Homebrew's libomp, which this project does not require
+# anyone to install globally. Building from source without OpenMP works on every platform,
+# needs only a C++ compiler, and makes training single-threaded and bit-for-bit repeatable
+# (FAIL-005, ADR-0007).
+no-binary-package = ["lightgbm"]
+
+[tool.uv.config-settings-package]
+lightgbm = { "cmake.define.USE_OPENMP" = "OFF" }

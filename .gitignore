@@ -1,0 +1,28 @@
+# Data, tracking and model artefacts stay out of git
+data/
+mlruns/
+mlflow.db
+mlartifacts/
+*.lgb
+*.txt.model
+models/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# OS / editors
+.DS_Store
+.idea/
+.vscode/
+

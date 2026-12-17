@@ -1,0 +1,50 @@
+# Stellwerk: every result in the README is reproduced by these targets.
+# `make setup lint test` needs no data; `make data dataset eval figures` reproduces the results.
+
+MONTHS ?= 2026-11
+DURATION ?= 1800
+RUN := uv run
+export MLFLOW_DISABLE_AGENT_HINT := 1
+
+.PHONY: help setup lint format test data dataset eval figures collect all clean-work
+
+help:  ## list targets
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
+
+setup:  ## create the project venv (Python 3.12 via uv; LightGBM is built without OpenMP)
+	uv python install 3.12
+	uv sync --locked
+
+lint:  ## ruff + strict mypy
+	$(RUN) ruff check src tests
+	$(RUN) ruff format --check src tests
+	$(RUN) mypy
+
+format:  ## apply ruff formatting and safe fixes
+	$(RUN) ruff format src tests
+	$(RUN) ruff check --fix src tests
+
+test:  ## unit and integration tests on synthetic fixtures (coverage floor 85 %)
+	$(RUN) pytest --cov --cov-report=term-missing
+
+data:  ## download the pinned piebro months (~1.4 GB per month)
+	$(RUN) stellwerk backfill --months $(MONTHS)
+
+dataset:  ## check snapshot semantics, then build the leakage-safe dataset
+	$(RUN) stellwerk inspect --months $(MONTHS)
+	$(RUN) stellwerk build-dataset --months $(MONTHS)
+
+eval:  ## EXP-001 (DB forecast) and EXP-002 (LightGBM), results/*.json + MLflow
+	$(RUN) stellwerk exp001 --dataset data/work/snapshots-$(MONTHS).parquet
+	$(RUN) stellwerk exp002 --dataset data/work/snapshots-$(MONTHS).parquet
+
+figures:  ## render assets/results-*.svg from the committed results JSON
+	$(RUN) python -m stellwerk.reporting.figures --results results --out assets
+
+collect:  ## run the live collector for DURATION seconds (metrics on :9108)
+	$(RUN) stellwerk collect --duration $(DURATION)
+
+all: setup lint test data dataset eval figures  ## everything, in order
+
+clean-work:  ## remove intermediate DuckDB files (keeps raw downloads)
+	rm -rf data/work/stellwerk.duckdb data/work/duckdb_tmp
