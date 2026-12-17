@@ -195,3 +195,11 @@ def test_cli_collect_wires_everything(tmp_path: Path, monkeypatch: pytest.Monkey
     assert code == 0
     summary = json.loads(next((tmp_path / "live" / "_runs").glob("*.json")).read_text())
     assert summary["rows_written"] == 2 and summary["polls"] == {"new": 1}
+    out = tmp_path / "results" / "COLLECTOR.json"
+    code = cli.main(
+        ["--log-level", "ERROR", "archive-stats",
+         "--root", str(tmp_path / "live" / "stop_time_updates"),
+         "--runs", str(tmp_path / "live" / "_runs"), "--out", str(out)]
+    )  # fmt: skip
+    saved = json.loads(out.read_text())
+    assert code == 0 and saved["archive"]["rows"] == 2 and len(saved["runs"]) == 1

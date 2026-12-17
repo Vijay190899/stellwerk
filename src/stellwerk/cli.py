@@ -85,6 +85,25 @@ def _command_line() -> str:
     return "stellwerk " + " ".join(sys.argv[1:])
 
 
+def _cmd_archive_stats(args: argparse.Namespace, run_id: str) -> int:
+    import json
+    import time
+
+    from stellwerk.collector.archive import summarise
+    from stellwerk.tracking import provenance, write_results
+
+    start = time.monotonic()
+    payload: dict[str, object] = {"archive": summarise(args.root, args.gap_threshold)}
+    if args.runs.exists():
+        payload["runs"] = [json.loads(p.read_text()) for p in sorted(args.runs.glob("*.json"))]
+    payload["provenance"] = provenance(_command_line(), 0, {}, time.monotonic() - start)
+    if args.out is not None:
+        write_results(args.out, payload)
+    print(json.dumps(payload["archive"], indent=1))
+    log.info("archive summarised", extra={"run_id": run_id, "out": str(args.out)})
+    return 0
+
+
 def _cmd_inspect(args: argparse.Namespace, run_id: str) -> int:
     from stellwerk.dataset.pipeline import run_inspect
 
@@ -150,6 +169,13 @@ def build_parser() -> argparse.ArgumentParser:
     c.add_argument("--metrics-port", type=int, default=9108, help="0 disables /metrics")
     c.add_argument("--metrics-addr", default="127.0.0.1")
     c.set_defaults(handler=_cmd_collect)
+
+    a = sub.add_parser("archive-stats", help="health summary of the live archive (gaps, rows)")
+    a.add_argument("--root", type=Path, default=Path("data/live/stop_time_updates"))
+    a.add_argument("--runs", type=Path, default=Path("data/live/_runs"))
+    a.add_argument("--gap-threshold", type=float, default=300.0)
+    a.add_argument("--out", type=Path, default=None, help="also write a results JSON here")
+    a.set_defaults(handler=_cmd_archive_stats)
 
     b = sub.add_parser("backfill", help="download monthly history from Hugging Face")
     b.add_argument("--months", nargs="+", required=True, help="YYYY-MM ...")

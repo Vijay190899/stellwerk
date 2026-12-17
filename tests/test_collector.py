@@ -457,3 +457,27 @@ def test_signal_handlers_set_event() -> None:
     finally:
         signal.signal(signal.SIGINT, old_int)
         signal.signal(signal.SIGTERM, old_term)
+
+
+# --------------------------------------------------------------------------- archive summary
+
+
+def test_archive_summary_detects_gaps(tmp_path: Path) -> None:
+    from stellwerk.collector.archive import summarise
+    from stellwerk.errors import ConfigurationError
+
+    with pytest.raises(ConfigurationError):
+        summarise(tmp_path)
+    sink = HourlyParquetSink(tmp_path, LIVE_SCHEMA, "run")
+    t0 = datetime(2026, 12, 17, 22, 0, tzinfo=UTC)
+    t1 = datetime(2026, 12, 17, 22, 0, 30, tzinfo=UTC)
+    t2 = datetime(2026, 12, 17, 22, 20, tzinfo=UTC)  # 19.5 min gap
+    for t in (t0, t1, t2):
+        sink.add([_row(t), _row(t, trip="t2")], t)
+    sink.close()
+    out = summarise(tmp_path, gap_threshold_s=300)
+    assert out["rows"] == 6 and out["distinct_trips"] == 2 and out["polls_with_changes"] == 3
+    assert out["max_gap_between_polls_s"] == pytest.approx(1170.0)
+    assert out["gaps_over_300s"] == 1
+    assert out["rows_by_category"] == {"RE": 6}
+    assert out["first_poll"].startswith("2026-12-17 22:00:00")
