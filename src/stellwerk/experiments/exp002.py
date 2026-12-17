@@ -14,7 +14,6 @@ The test split is read once, after the configuration is frozen.
 from __future__ import annotations
 
 import logging
-import time
 from pathlib import Path
 from typing import Any
 
@@ -27,7 +26,7 @@ from stellwerk.evaluation.report import EvalConfig, evaluate
 from stellwerk.experiments.common import DatasetHandle, headline
 from stellwerk.models import gbm
 from stellwerk.models.baselines import BASELINES
-from stellwerk.tracking import log_mlflow, provenance, write_results
+from stellwerk.tracking import RunStart, log_mlflow, provenance, write_results
 
 log = logging.getLogger(__name__)
 
@@ -89,7 +88,7 @@ def run(
     track: bool = True,
     max_rounds: int = 3000,
 ) -> dict[str, Any]:
-    start = time.monotonic()
+    run_start = RunStart.now()
     handle = DatasetHandle.open(dataset)
     train_df, val_df = handle.load("train"), handle.load("val")
     enc = gbm.FeatureEncoder().fit(train_df)
@@ -203,9 +202,7 @@ def run(
         "test_weeks": result,
         "intervals_80": intervals,
     }
-    payload["provenance"] = provenance(
-        command, seed, {"dataset": handle.fingerprint}, time.monotonic() - start
-    )
+    payload["provenance"] = provenance(command, seed, {"dataset": handle.fingerprint}, run_start)
     out = write_results(results_dir / "EXP-002.json", payload)
     if track:
         run_ids = {}

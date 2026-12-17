@@ -9,7 +9,6 @@ label-observability filter (FAIL-002) moves the headline.
 from __future__ import annotations
 
 import logging
-import time
 from pathlib import Path
 from typing import Any
 
@@ -20,7 +19,7 @@ from stellwerk.evaluation.bootstrap import point_metrics
 from stellwerk.evaluation.report import EvalConfig, evaluate
 from stellwerk.experiments.common import DatasetHandle, headline
 from stellwerk.models.baselines import BASELINES
-from stellwerk.tracking import log_mlflow, provenance, write_results
+from stellwerk.tracking import RunStart, log_mlflow, provenance, write_results
 
 log = logging.getLogger(__name__)
 MODELS = tuple(BASELINES)
@@ -55,7 +54,7 @@ def run(
     command: str = "",
     track: bool = True,
 ) -> dict[str, Any]:
-    start = time.monotonic()
+    run_start = RunStart.now()
     handle = DatasetHandle.open(dataset)
     frame = handle.load()
     config = EvalConfig(reference="db_forecast", n_boot=n_boot, seed=seed)
@@ -91,9 +90,7 @@ def run(
         "test_weeks": test_weeks,
         "selection_sensitivity": sensitivity,
     }
-    payload["provenance"] = provenance(
-        command, seed, {"dataset": handle.fingerprint}, time.monotonic() - start
-    )
+    payload["provenance"] = provenance(command, seed, {"dataset": handle.fingerprint}, run_start)
     out = write_results(results_dir / "EXP-001.json", payload)
     if track:
         metrics = {}

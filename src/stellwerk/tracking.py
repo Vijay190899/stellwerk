@@ -15,7 +15,9 @@ import os
 import platform
 import subprocess
 import sys
+import time
 from collections.abc import Mapping
+from dataclasses import dataclass
 from datetime import UTC, datetime
 from importlib import metadata
 from pathlib import Path
@@ -33,7 +35,7 @@ def git_sha(repo: Path = Path()) -> str:
         sha = subprocess.run(
             ["git", "rev-parse", "HEAD"], cwd=repo, capture_output=True, text=True, check=True
         ).stdout.strip()
-        # Generated outputs (results, figures) do not make the code dirty.
+        # Generated outputs (results, figures) and documentation do not make the code dirty.
         dirty = subprocess.run(
             [
                 "git",
@@ -44,6 +46,8 @@ def git_sha(repo: Path = Path()) -> str:
                 ".",
                 ":(exclude)results",
                 ":(exclude)assets",
+                ":(exclude)docs",
+                ":(exclude)*.md",
             ],
             cwd=repo,
             capture_output=True,
@@ -98,17 +102,36 @@ def package_versions() -> dict[str, str]:
     return versions
 
 
-def provenance(command: str, seed: int, data: Mapping[str, str], wall_s: float) -> dict[str, Any]:
+@dataclass(frozen=True)
+class RunStart:
+    """Code version and clock captured when a run *starts* (FAIL-015).
+
+    Reading the git SHA at the end of a long run would attribute the result to whatever was
+    committed or edited while it ran.
+    """
+
+    git_sha: str
+    t0: float
+
+    @classmethod
+    def now(cls) -> RunStart:
+        return cls(git_sha=git_sha(), t0=time.monotonic())
+
+    def elapsed(self) -> float:
+        return time.monotonic() - self.t0
+
+
+def provenance(command: str, seed: int, data: Mapping[str, str], run: RunStart) -> dict[str, Any]:
     """Bundle everything needed to reproduce or audit a result."""
     return {
         "command": command,
-        "git_sha": git_sha(),
+        "git_sha": run.git_sha,
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "seed": seed,
         "data": dict(data),
         "hardware": hardware(),
         "packages": package_versions(),
-        "wall_time_s": round(wall_s, 1),
+        "wall_time_s": round(run.elapsed(), 1),
     }
 
 

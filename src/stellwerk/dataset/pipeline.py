@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import json
-import time
 from dataclasses import asdict
 from pathlib import Path
 from typing import Any
@@ -11,7 +10,7 @@ from typing import Any
 from stellwerk.dataset.snapshots import DEFAULT_SPLIT, build
 from stellwerk.history.inspect import inspect
 from stellwerk.history.tables import connect, month_files, stage
-from stellwerk.tracking import file_fingerprint, provenance, write_results
+from stellwerk.tracking import RunStart, file_fingerprint, provenance, write_results
 
 
 def _source(raw_dir: Path) -> dict[str, Any]:
@@ -29,7 +28,7 @@ def _source(raw_dir: Path) -> dict[str, Any]:
 def run_inspect(
     raw_dir: Path, months: list[str], work_dir: Path, results_dir: Path, command: str
 ) -> Path:
-    start = time.monotonic()
+    run_start = RunStart.now()
     con = connect(work_dir / "stellwerk.duckdb")
     counts = stage(con, raw_dir, months)
     checks = inspect(con, month_files(raw_dir, "monthly_processed_data_change", months))
@@ -39,7 +38,7 @@ def run_inspect(
         "staged": counts,
         "checks": checks,
         "source": source,
-        "provenance": provenance(command, 0, source.get("files") or {}, time.monotonic() - start),
+        "provenance": provenance(command, 0, source.get("files") or {}, run_start),
     }
     return write_results(results_dir / f"INSPECT-{'_'.join(months)}.json", payload)
 
@@ -47,7 +46,7 @@ def run_inspect(
 def run_build(
     raw_dir: Path, months: list[str], work_dir: Path, results_dir: Path, command: str
 ) -> Path:
-    start = time.monotonic()
+    run_start = RunStart.now()
     con = connect(work_dir / "stellwerk.duckdb")
     counts = stage(con, raw_dir, months)
     out = work_dir / f"snapshots-{'_'.join(months)}.parquet"
@@ -60,7 +59,7 @@ def run_build(
         **asdict(report),
         "output": {"path": str(out), "fingerprint": file_fingerprint(out)},
         "source": source,
-        "provenance": provenance(command, 0, source.get("files") or {}, time.monotonic() - start),
+        "provenance": provenance(command, 0, source.get("files") or {}, run_start),
     }
     write_results(out.with_suffix(".report.json"), payload)
     write_results(results_dir / f"DATASET-{'_'.join(months)}.json", payload)

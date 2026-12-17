@@ -5,6 +5,7 @@ from __future__ import annotations
 import io
 import json
 import logging
+import time
 from collections.abc import Callable
 from pathlib import Path
 from typing import Any
@@ -17,6 +18,7 @@ from stellwerk.categories import train_category
 from stellwerk.errors import ConfigurationError, UpstreamUnavailableError
 from stellwerk.history import backfill as bf
 from stellwerk.tracking import (
+    RunStart,
     file_fingerprint,
     git_sha,
     hardware,
@@ -61,8 +63,8 @@ def test_tracking_helpers(tmp_path: Path) -> None:
     assert git_sha(tmp_path) == "unknown"
     assert hardware()["cpu_count"]
     assert "lightgbm" in package_versions()
-    p = provenance("cmd", 1, {"d": "sha256:x"}, 1.234)
-    assert p["wall_time_s"] == 1.2 and p["seed"] == 1
+    p = provenance("cmd", 1, {"d": "sha256:x"}, RunStart(git_sha="abc", t0=time.monotonic() - 1.24))
+    assert p["git_sha"] == "abc" and p["seed"] == 1 and 1.2 <= p["wall_time_s"] < 2.0
     out = write_results(tmp_path / "r" / "a.json", {"a": 1})
     assert out.read_text().endswith("\n")
 

@@ -87,16 +87,15 @@ def _command_line() -> str:
 
 def _cmd_archive_stats(args: argparse.Namespace, run_id: str) -> int:
     import json
-    import time
 
     from stellwerk.collector.archive import summarise
-    from stellwerk.tracking import provenance, write_results
+    from stellwerk.tracking import RunStart, provenance, write_results
 
-    start = time.monotonic()
+    run_start = RunStart.now()
     payload: dict[str, object] = {"archive": summarise(args.root, args.gap_threshold)}
     if args.runs.exists():
         payload["runs"] = [json.loads(p.read_text()) for p in sorted(args.runs.glob("*.json"))]
-    payload["provenance"] = provenance(_command_line(), 0, {}, time.monotonic() - start)
+    payload["provenance"] = provenance(_command_line(), 0, {}, run_start)
     if args.out is not None:
         write_results(args.out, payload)
     print(json.dumps(payload["archive"], indent=1))
