@@ -42,7 +42,7 @@ Seeds 1 and 2: MAE 1.77 each; spread across seeds 1.7657–1.7686.
 
 | Horizon | DB forecast MAE | LightGBM MAE | Difference |
 |---|---|---|---|
-| overdue | 0.20 | 0.23 | +0.04 [0.03, 0.04] |
+| overdue | 0.20 | 0.23 | +0.04 [+0.03, +0.04] |
 | 0–60 min | 0.04–0.23 | 0.06–0.26 | +0.02 (all three buckets, intervals exclude 0) |
 | 60–120 min | 2.19 | 2.05 | -0.14 [-0.17, -0.11] |
 | 120–240 min | 4.80 | 4.18 | -0.62 [-0.67, -0.56] |
@@ -50,6 +50,12 @@ Seeds 1 and 2: MAE 1.77 each; spread across seeds 1.7657–1.7686.
 80 % intervals from the quantile models cover 79.8 % of test arrivals overall, but 82–84 % in the first hour and 74.9 % at 120–240 min: not calibrated per horizon.
 
 **Where it should not be used:** below 60 minutes ahead the model is slightly worse than DB's own forecast; a horizon gate is planned, not yet tested.
+
+## Feature importance
+
+![Station, horizon and train type carry most of the model's gain: 32.0 %, 12.7 % and 10.1 % of total split gain for LightGBM seed 0](../assets/model-feature-importance.svg)
+
+Gain share is not causal: it measures how much the trees' splits on a feature reduced the training loss. `station` is a categorical with 500 levels, so it offers many candidate splits and collects gain easily. All 23 shares are in [EXP-002.json](../results/EXP-002.json).
 
 ## Limitations and risks
 

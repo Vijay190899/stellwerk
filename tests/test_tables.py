@@ -87,4 +87,9 @@ def test_render_all_tables(tmp_path: Path) -> None:
 def test_ci_formatting() -> None:
     assert tables.ci({"value": 1.234, "lo": 1.0, "hi": 1.5}) == "1.23 [1.00, 1.50]"
     assert tables.ci({"value": 0.8421, "lo": 0.84, "hi": 0.845}, pct=True) == "84.2 % [84.0, 84.5]"
+    signed = {"value": -0.31, "lo": -1.07, "hi": 0.5}
+    assert tables.ci(signed, sign=True) == "-0.31 [-1.07, +0.50]"
+    assert tables.ci({"value": -0.005, "lo": -0.008, "hi": 0.001}, pct=True, sign=True) == (
+        "-0.5 % [-0.8, +0.1]"
+    )
     assert tables.render(Path("/nonexistent")) == "\n"

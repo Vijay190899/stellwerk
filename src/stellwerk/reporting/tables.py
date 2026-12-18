@@ -23,11 +23,18 @@ LABELS = {
 BUCKET_ORDER = ("overdue", "0-15", "15-30", "30-60", "60-120", "120-240")
 
 
-def ci(m: Mapping[str, float], digits: int = 2, pct: bool = False) -> str:
-    """Format ``{value, lo, hi}`` as ``v [lo, hi]`` (optionally as percentages)."""
+def ci(m: Mapping[str, float], digits: int = 2, pct: bool = False, sign: bool = False) -> str:
+    """Format ``{value, lo, hi}`` as ``v [lo, hi]`` (optionally as percentages).
+
+    For a signed quantity (a paired difference) every number carries its sign.
+    """
+    fmt = f"{{:+.{digits}f}}" if sign else f"{{:.{digits}f}}"
     if pct:
-        return f"{100 * m['value']:.1f} % [{100 * m['lo']:.1f}, {100 * m['hi']:.1f}]"
-    return f"{m['value']:.{digits}f} [{m['lo']:.{digits}f}, {m['hi']:.{digits}f}]"
+        f1 = "{:+.1f}" if sign else "{:.1f}"
+        v, lo, hi = (f1.format(100 * m[k]) for k in ("value", "lo", "hi"))
+        return f"{v} % [{lo}, {hi}]"
+    v, lo, hi = (fmt.format(m[k]) for k in ("value", "lo", "hi"))
+    return f"{v} [{lo}, {hi}]"
 
 
 def overall_table(block: Mapping[str, Any], models: Sequence[str]) -> str:
@@ -42,7 +49,8 @@ def overall_table(block: Mapping[str, Any], models: Sequence[str]) -> str:
             continue
         m = metrics[model]
         lines.append(
-            f"| {LABELS.get(model, model)} | {ci(m['mae'])} | {ci(m['rmse'])} | {ci(m['bias'])} "
+            f"| {LABELS.get(model, model)} | {ci(m['mae'])} | {ci(m['rmse'])} "
+            f"| {ci(m['bias'], sign=True)} "
             f"| {ci(m['within_2'], pct=True)} | {ci(m['within_5'], pct=True)} |"
         )
     return "\n".join(lines)
@@ -64,8 +72,9 @@ def paired_table(
             continue
         m = metrics[key]
         lines.append(
-            f"| {LABELS.get(model, model)} | {ci(m['mae'])} | {ci(m['rmse'])} "
-            f"| {ci(m['within_2'], pct=True)} |"
+            f"| {LABELS.get(model, model)} | {ci(m['mae'], sign=True)} "
+            f"| {ci(m['rmse'], sign=True)} "
+            f"| {ci(m['within_2'], pct=True, sign=True)} |"
         )
     return "\n".join(lines)
 
@@ -93,7 +102,7 @@ def slice_table(
         cells = [str(s["value"]), f"{s['n_rows']:,} / {s['n_rides']:,}"]
         cells += [ci(met[m]["mae"]) if m in met else "–" for m in models]
         cells += [
-            ci(met[f"{m} - {reference}"]["mae"]) if f"{m} - {reference}" in met else "–"
+            ci(met[f"{m} - {reference}"]["mae"], sign=True) if f"{m} - {reference}" in met else "–"
             for m in diff_models
         ]
         lines.append("| " + " | ".join(cells) + " |")

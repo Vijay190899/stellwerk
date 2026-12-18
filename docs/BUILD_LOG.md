@@ -41,3 +41,9 @@ Design consequences: examples are selected by DB's predicted time after *t* (kee
 **23:05 · Results figure rescaled.** The timetable's 23-minute error on overdue trains flattened every other bucket; the axis now covers the other horizons and labels clipped values.
 
 **Next:** deploy the collector on a VPS and start the seven-day gate; horizon-gate experiment (DB below 60 min); LightGBM without DB's forecast; backfill 2026-09 and 2026-10; publish the EXP-001 write-up in German and English ([PLAN](PLAN.md)).
+
+## 2026-12-18
+
+**00:00 · Stale fingerprint in four documents** ([FAIL-016](failures/FAIL-016-stale-dataset-fingerprint.md)). EXP-001, EXP-002, the model card and the data card quoted the hash of the dataset built before the category fix; they now quote `sha256:2bdc751e…` from the results files, and `tests/test_docs.py` fails if a document quotes a fingerprint that `results/*.json` does not hold.
+
+**00:10 · Figures in one house style.** Six SVGs rendered by `make figures` from the results JSON: MAE by horizon (reworked), paired ΔMAE against DB by horizon and train type, 80 % interval coverage with width, the label funnel, DB's worst slices and LightGBM feature importance ([results index](results/README.md)). `tests/test_figures.py` checks text overlap, bounds, font size, palette and byte-identical renders; its first runs caught an axis title colliding with an off-scale label, a reference label running into a column header, and a floating-point tick at 60 % outside the coverage panel. Two numbers needed for requested variants are not in the results files and were not invented: coverage CIs (EXP-002 did not bootstrap coverage) and merged IC/EC and RE/RB intervals (would need per-row predictions, which are not stored).

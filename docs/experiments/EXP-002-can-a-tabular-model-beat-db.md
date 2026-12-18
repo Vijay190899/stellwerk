@@ -45,12 +45,12 @@ Test weeks, n = 203,019 forecasts from 25,573 rides:
 | LightGBM, seed 1 | 1.77 [1.68, 1.85] | 6.27 [5.75, 6.90] | -1.06 [-1.15, -0.98] | 82.8 % [82.2, 83.3] | 91.6 % [91.2, 92.0] |
 | LightGBM, seed 2 | 1.77 [1.68, 1.85] | 6.27 [5.75, 6.90] | -1.06 [-1.15, -0.98] | 82.7 % [82.2, 83.3] | 91.5 % [91.2, 92.0] |
 
-Paired with DB on identical rows:
+Paired with DB on identical rows (by horizon and train category: [results-exp002-delta.svg](../../assets/results-exp002-delta.svg), shown in the README):
 
 | Predictor − DB forecast | Δ MAE (min) | Δ RMSE (min) | Δ within ±2 min |
 |---|---|---|---|
-| Timetable (delay 0) | 2.53 [2.41, 2.65] | 5.38 [4.79, 6.04] | -16.9 % [-17.4, -16.4] |
-| Persistence (last observed delay) | 1.75 [1.66, 1.83] | 3.61 [3.12, 4.09] | -13.3 % [-13.7, -12.9] |
+| Timetable (delay 0) | +2.53 [+2.41, +2.65] | +5.38 [+4.79, +6.04] | -16.9 % [-17.4, -16.4] |
+| Persistence (last observed delay) | +1.75 [+1.66, +1.83] | +3.61 [+3.12, +4.09] | -13.3 % [-13.7, -12.9] |
 | LightGBM, seed 0 | -0.21 [-0.23, -0.19] | -0.63 [-0.68, -0.59] | -0.5 % [-0.8, -0.3] |
 | LightGBM, seed 1 | -0.21 [-0.23, -0.19] | -0.60 [-0.64, -0.56] | -0.5 % [-0.7, -0.2] |
 | LightGBM, seed 2 | -0.21 [-0.23, -0.19] | -0.60 [-0.64, -0.56] | -0.5 % [-0.7, -0.3] |
@@ -61,10 +61,10 @@ Seed spread of the test MAE: 1.7657–1.7686.
 
 | Horizon | n (rows / rides) | DB forecast MAE | LightGBM MAE | LightGBM − DB |
 |---|---|---|---|---|
-| overdue | 7,625 / 4,002 | 0.20 [0.10, 0.32] | 0.23 [0.14, 0.35] | 0.04 [0.03, 0.04] |
-| 0–15 | 30,378 / 10,644 | 0.06 [0.02, 0.10] | 0.07 [0.04, 0.11] | 0.02 [0.01, 0.02] |
-| 15–30 | 28,254 / 9,860 | 0.04 [0.02, 0.07] | 0.06 [0.04, 0.09] | 0.02 [0.02, 0.02] |
-| 30–60 | 33,752 / 9,594 | 0.23 [0.19, 0.28] | 0.26 [0.22, 0.30] | 0.02 [0.02, 0.03] |
+| overdue | 7,625 / 4,002 | 0.20 [0.10, 0.32] | 0.23 [0.14, 0.35] | +0.04 [+0.03, +0.04] |
+| 0–15 | 30,378 / 10,644 | 0.06 [0.02, 0.10] | 0.07 [0.04, 0.11] | +0.02 [+0.01, +0.02] |
+| 15–30 | 28,254 / 9,860 | 0.04 [0.02, 0.07] | 0.06 [0.04, 0.09] | +0.02 [+0.02, +0.02] |
+| 30–60 | 33,752 / 9,594 | 0.23 [0.19, 0.28] | 0.26 [0.22, 0.30] | +0.02 [+0.02, +0.03] |
 | 60–120 | 40,393 / 6,254 | 2.19 [2.07, 2.32] | 2.05 [1.94, 2.17] | -0.14 [-0.17, -0.11] |
 | 120–240 | 62,617 / 9,393 | 4.80 [4.58, 5.02] | 4.18 [3.98, 4.38] | -0.62 [-0.67, -0.56] |
 
@@ -72,9 +72,9 @@ Seed spread of the test MAE: 1.7657–1.7686.
 
 | Category | n (rows / rides) | DB forecast MAE | LightGBM MAE | LightGBM − DB |
 |---|---|---|---|---|
-| EC | 204 / 57 | 7.89 [4.60, 12.35] | 7.58 [4.54, 11.89] | -0.31 [-1.07, 0.50] |
+| EC | 204 / 57 | 7.89 [4.60, 12.35] | 7.58 [4.54, 11.89] | -0.31 [-1.07, +0.50] |
 | ICE | 7,355 / 1,516 | 6.63 [6.08, 7.23] | 5.58 [5.12, 6.07] | -1.05 [-1.22, -0.87] |
-| IC | 1,256 / 209 | 6.13 [4.80, 7.61] | 5.72 [4.60, 6.98] | -0.41 [-0.93, 0.10] |
+| IC | 1,256 / 209 | 6.13 [4.80, 7.61] | 5.72 [4.60, 6.98] | -0.41 [-0.93, +0.10] |
 | other | 3,741 / 828 | 6.06 [4.70, 7.74] | 5.51 [4.29, 7.14] | -0.54 [-0.75, -0.33] |
 | RE | 40,677 / 5,820 | 2.80 [2.59, 3.04] | 2.46 [2.27, 2.68] | -0.34 [-0.40, -0.28] |
 | RB | 67,556 / 9,323 | 1.97 [1.82, 2.12] | 1.79 [1.65, 1.93] | -0.18 [-0.21, -0.15] |
@@ -89,7 +89,7 @@ Seed spread of the test MAE: 1.7657–1.7686.
 | Ride not yet departed at *t* | 132,029 / 15,701 | 2.55 [2.43, 2.66] | 2.27 [2.16, 2.39] | -0.27 [-0.30, -0.25] |
 | Ride already running at *t* | 70,990 / 11,354 | 0.92 [0.81, 1.03] | 0.83 [0.74, 0.93] | -0.08 [-0.11, -0.06] |
 
-**80 % intervals** (nominal coverage 80 %):
+**80 % intervals** (nominal coverage 80 %; figure: [results-exp002-coverage.svg](../../assets/results-exp002-coverage.svg), shown in the README):
 
 | Horizon | n | LightGBM quantile: coverage | width (min) | DB + residual quantiles: coverage | width (min) |
 |---|---|---|---|---|---|
@@ -101,7 +101,7 @@ Seed spread of the test MAE: 1.7657–1.7686.
 | 60–120 | 40,393 | 79.5 % | 5.6 | 84.4 % | 6.0 |
 | 120–240 | 62,617 | 74.9 % | 9.5 | 86.2 % | 12.0 |
 
-**Feature importance** (seed 0, share of total gain): station 32.0 %, horizon 12.7 %, train type 10.1 %, scheduled time from the last observed stop 6.8 %, minutes since planned origin departure 5.7 %, station volume 4.5 %, DB's mean predicted delay at the station 3.9 %, ride length 3.3 %.
+**Feature importance** (seed 0, share of total gain; figure in the [model card](../MODEL_CARD.md)): station 32.0 %, horizon 12.7 %, train type 10.1 %, scheduled time from the last observed stop 6.8 %, minutes since planned origin departure 5.7 %, station volume 4.5 %, DB's mean predicted delay at the station 3.9 %, ride length 3.3 %.
 
 ## Analysis
 
@@ -115,13 +115,13 @@ Seed spread of the test MAE: 1.7657–1.7686.
 | Slice | n (rows / rides) | LightGBM MAE | LightGBM − DB |
 |---|---|---|---|
 | Frankfurt Flughafen Fernbahnhof | 241 / 201 | 9.28 | -1.43 [-2.07, -0.83] |
-| EC | 204 / 57 | 7.58 | -0.31 [-1.07, 0.50] |
+| EC | 204 / 57 | 7.58 | -0.31 [-1.07, +0.50] |
 | Hannover Hbf | 661 / 531 | 6.02 | -0.97 [-1.35, -0.61] |
-| Göttingen | 237 / 190 | 5.76 | -0.21 [-0.80, 0.41] |
-| IC | 1,256 / 209 | 5.72 | -0.41 [-0.93, 0.10] |
+| Göttingen | 237 / 190 | 5.76 | -0.21 [-0.80, +0.41] |
+| IC | 1,256 / 209 | 5.72 | -0.41 [-0.93, +0.10] |
 | ICE | 7,355 / 1,516 | 5.58 | -1.05 [-1.22, -0.87] |
 | other | 3,741 / 828 | 5.51 | -0.54 [-0.75, -0.33] |
-| Fulda | 294 / 235 | 5.51 | -0.37 [-0.88, 0.14] |
+| Fulda | 294 / 235 | 5.51 | -0.37 [-0.88, +0.14] |
 
 Long-distance trains remain the hardest case for both: even after correction, an ICE arrival is off by 5.6 min on average. For EC, IC and five hubs (Göttingen, Fulda, Erfurt, Stuttgart, Augsburg) the interval of the difference includes zero: with a few hundred rides or fewer per slice in nine test days, the data cannot tell whether the model helps there. LightGBM is significantly worse than DB in exactly four slices, the four horizon buckets below 60 minutes.
 

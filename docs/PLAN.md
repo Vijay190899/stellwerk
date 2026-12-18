@@ -13,6 +13,8 @@ Stellwerk is built in six stages. A stage is done when its **gate** is met, meas
 | 4 · MLOps loop | 8–10 | Dagster, MLflow registry, shadow and canary, drift alerts, automatic retraining, Terraform, k3s | One recorded drift incident (detection and recovery), e.g. the December 2026 timetable change | ⚪ ([ADR-0014](adr/0014-dagster-registry-and-promotion.md), [ADR-0015](adr/0015-hetzner-k3s-and-aws-spot.md)) |
 | 5 · Disruption detection (optional) | — | Corridor-level residual anomaly scores | Lead time vs DB's disruption messages, with CIs | ⚪ |
 
+Figures: there is no collector-health chart yet. One is added once the seven-day server run exists; a 30-minute local run is not worth a chart.
+
 ## Next steps, in order
 
 1. Deploy the collector on a small VPS with the systemd unit and the runbook; start the 7-day gate clock. Every day of delay is archive that cannot be recovered.

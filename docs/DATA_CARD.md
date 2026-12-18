@@ -52,6 +52,8 @@ Live archive schema (`LIVE_SCHEMA` in `stellwerk.collector.records`): `poll_ts`,
 
 ## Built dataset ([DATASET-2026-11](../results/DATASET-2026-11.json))
 
+The same steps as a figure: [data-label-funnel.svg](../assets/data-label-funnel.svg) (shown in the README).
+
 | Step | Rows |
 |---|---|
 | Stops with an arrival label (not cancelled) | 11,531,733 |

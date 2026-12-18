@@ -70,6 +70,10 @@ flowchart LR
 
 Ein **Prognosebeispiel** ist ein Halt einer Zugfahrt zusammen mit einem Zeitpunkt *t*, zu dem die DB-Schnittstelle für diesen Bahnhof abgefragt wurde und der Zug nach Einschätzung der DB noch nicht angekommen war. Alles, was ein Modell nutzen darf, war zu *t* bekannt: die prognostizierte Verspätung der DB für diesen Halt, die zuletzt beobachtete Verspätung an einem bereits verlassenen Halt und der Fahrplan. Das Label ist die später von der DB gemeldete Ankunftsverspätung, und es zählt nur, wenn ein späterer Abruf die Ankunft tatsächlich gesehen hat. Trainiert wird auf den ersten zwei Novemberwochen, abgestimmt auf der dritten, bewertet einmalig auf den letzten neun Tagen.
 
+Nur ein Drittel der Prognosen besteht diese Prüfung. Für den Rest gab es nach der Ankunft keinen Abruf mehr, die „endgültige“ Zeit ist also die eigene Prognose der DB ([FAIL-002](docs/failures/FAIL-002-final-time-is-not-an-observation.md)):
+
+<p align="center"><img src="assets/data-label-funnel.svg" alt="Nur ein Drittel der Prognosen lässt sich an einer beobachteten Ankunft messen: von 3.242.541 offenen Prognosen hatten 1.013.879 (31,3 %) einen Abruf nach der Ankunft, nach dem Embargo bleiben 923.539" width="100%"></p>
+
 Details: [Architektur](docs/ARCHITECTURE.md) · [Evaluationsprotokoll](docs/EVAL_PROTOCOL.md) · [Data Card](docs/DATA_CARD.md) · [Model Card](docs/MODEL_CARD.md) · [Collector-Runbook](docs/runbooks/collector.md) (Dokumente auf Englisch)
 
 ## Fahrplan
@@ -105,16 +109,20 @@ November 2026, 95-%-Intervalle aus 1.000 Bootstrap-Stichproben ganzer Zugfahrten
 
 | Verfahren | MAE (min) | RMSE (min) | Bias (min) | Innerhalb ±2 min | gegenüber DB: Δ MAE (gepaart) |
 |---|---|---|---|---|---|
-| Fahrplan (Verspätung 0) | 4,50 [4,33; 4,67] | 12,24 [11,41; 13,18] | -4,42 [-4,58; -4,25] | 66,3 % [65,6; 67,0] | +2,53 [2,41; 2,65] |
-| Persistenz | 3,72 [3,58; 3,86] | 10,48 [9,66; 11,35] | -3,25 [-3,39; -3,12] | 70,0 % [69,3; 70,6] | +1,75 [1,66; 1,83] |
+| Fahrplan (Verspätung 0) | 4,50 [4,33; 4,67] | 12,24 [11,41; 13,18] | -4,42 [-4,58; -4,25] | 66,3 % [65,6; 67,0] | +2,53 [+2,41; +2,65] |
+| Persistenz | 3,72 [3,58; 3,86] | 10,48 [9,66; 11,35] | -3,25 [-3,39; -3,12] | 70,0 % [69,3; 70,6] | +1,75 [+1,66; +1,83] |
 | DB-Prognose | 1,98 [1,88; 2,07] | 6,87 [6,34; 7,51] | -1,79 [-1,89; -1,70] | 83,2 % [82,7; 83,8] | — |
 | **LightGBM** (Seed 0; Seeds 1, 2: 1,77) | **1,77 [1,68; 1,86]** | 6,24 [5,72; 6,87] | -1,02 [-1,10; -0,93] | 82,7 % [82,2; 83,2] | **−0,21 [−0,23; −0,19]** |
 
-<p align="center"><img src="assets/results-exp002-horizon.svg" alt="Mittlerer absoluter Fehler nach Prognosevorlauf in den Testwochen für Fahrplan, Persistenz, DB-Prognose und LightGBM, mit 95-%-Konfidenzintervallen" width="100%"></p>
+<p align="center"><img src="assets/results-exp002-horizon.svg" alt="Der Fehler wächst mit dem Vorlauf; ab einer Stunde hat LightGBM den kleinsten MAE, 4,18 gegenüber 4,80 Minuten der DB bei 2–4 Stunden" width="100%"></p>
 
 **LightGBM korrigiert die DB dort, wo sie schwach ist, und nur dort.** Bei zwei bis vier Stunden Vorlauf sinkt der Fehler von 4,80 auf 4,18 min (−0,62 [−0,67; −0,56]), bei ICE-Zügen von 6,63 auf 5,58, an Störungstagen um 0,38. Der Gewinn kommt überwiegend daher, dass der Optimismus der DB korrigiert wird (Bias −1,79 → −1,02). **In der ersten Stunde ist das Modell geringfügig schlechter als die DB** (+0,02 bis +0,04 min, Intervalle schließen null aus), daher liegt sein Anteil innerhalb ±2 min 0,5 Punkte niedriger: Dort sind DB-Prognose und gemeldete Ankunft weitgehend dieselbe Zahl. Ein Vorlauf-Schalter, der unter 60 Minuten die DB-Prognose beibehält, ist das nächste Experiment; es wurde noch nicht durchgeführt.
 
+<p align="center"><img src="assets/results-exp002-delta.svg" alt="LightGBM schlägt die DB bei mehr als einer Stunde Vorlauf und verliert knapp darunter: gepaarte MAE-Differenz −0,62 Minuten bei 2–4 Stunden, +0,02 bis +0,04 Minuten in der ersten Stunde, −0,21 [−0,23; −0,19] über alle Testprognosen" width="100%"></p>
+
 **Die 80-%-Intervalle stimmen im Mittel, nicht je Vorlauf:** Quantil-LightGBM deckt insgesamt 79,8 % ab, in der ersten Stunde aber 82–84 % und bei zwei bis vier Stunden nur 74,9 %.
+
+<p align="center"><img src="assets/results-exp002-coverage.svg" alt="Die 80-%-Intervalle stimmen insgesamt und sind bei langen Vorläufen zu schmal: Quantil-LightGBM deckt 79,8 % aller Testankünfte ab, bei 2–4 Stunden 74,9 %; das DB-basierte Intervall ist zu breit" width="100%"></p>
 
 **Was das nicht zeigt:** Das Label ist die von der DB selbst gemeldete Ankunft, gesehen in einem späteren Abruf, keine unabhängige Messung; das begünstigt die DB vor allem bei kurzen Vorläufen. Bewertet werden nur Beispiele mit beobachtetem Label (31 % der Kandidaten; eine Umgewichtung verschiebt den MAE der DB von 1,90 auf 1,88). Nur ein Monat, vor dem Fahrplanwechsel im Dezember 2026. Fahrten desselben Tages teilen Wetter und Störungen, die Intervalle sind daher etwas zu optimistisch. Nichts davon lief bisher live: Serving, GNN und MLOps-Kreislauf sind geplant.
 
@@ -166,7 +174,7 @@ make test       # pytest mit 85-%-Coverage-Grenze, nur synthetische Daten
 make data       # versionierte Historie 2026-11 herunterladen (~1,4 GB)
 make dataset    # Abrufe prüfen, Datensatz bauen
 make eval       # EXP-001 und EXP-002 -> results/*.json und MLflow (sqlite:///mlflow.db)
-make figures    # assets/results-exp002-horizon.svg aus den Ergebnis-JSONs
+make figures    # die sechs Ergebnisgrafiken in assets/, aus den Ergebnis-JSONs
 make tables     # die Markdown-Tabellen dieser README aus den Ergebnis-JSONs
 make collect    # Live-Collector starten (standardmäßig DURATION=1800; Metriken auf 127.0.0.1:9108)
 ```

@@ -72,6 +72,10 @@ flowchart LR
 
 A **forecast example** is a stop of a train ride together with a moment *t* at which DB's API was asked about that station and the train had not yet arrived by DB's own reckoning. Everything a model may use was known at *t*: DB's predicted delay for that stop, the delay last observed at a stop the train had already left, and the timetable. The label is the arrival delay DB reported afterwards, used only if a later snapshot actually saw the train arrive. Models are trained on the first two weeks of November, tuned on the third, and scored once on the last nine days.
 
+Only a third of the forecasts pass that test. For the rest no snapshot was taken after the arrival, so their "final" time is DB's own forecast ([FAIL-002](docs/failures/FAIL-002-final-time-is-not-an-observation.md)):
+
+<p align="center"><img src="assets/data-label-funnel.svg" alt="Only a third of forecasts can be scored against an observed arrival: of 3,242,541 pending forecasts, 1,013,879 (31.3 %) had a snapshot after the arrival, and 923,539 remain after the train/validation embargo" width="100%"></p>
+
 Details: [architecture](docs/ARCHITECTURE.md) · [evaluation protocol](docs/EVAL_PROTOCOL.md) · [data card](docs/DATA_CARD.md) · [model card](docs/MODEL_CARD.md) · [collector runbook](docs/runbooks/collector.md)
 
 ## Roadmap
@@ -107,16 +111,20 @@ November 2026, 95 % intervals from 1,000 bootstrap resamples of whole train ride
 
 | Predictor | MAE (min) | RMSE (min) | Bias (min) | Within ±2 min | vs DB: Δ MAE (paired) |
 |---|---|---|---|---|---|
-| Timetable (delay 0) | 4.50 [4.33, 4.67] | 12.24 [11.41, 13.18] | -4.42 [-4.58, -4.25] | 66.3 % [65.6, 67.0] | +2.53 [2.41, 2.65] |
-| Persistence | 3.72 [3.58, 3.86] | 10.48 [9.66, 11.35] | -3.25 [-3.39, -3.12] | 70.0 % [69.3, 70.6] | +1.75 [1.66, 1.83] |
+| Timetable (delay 0) | 4.50 [4.33, 4.67] | 12.24 [11.41, 13.18] | -4.42 [-4.58, -4.25] | 66.3 % [65.6, 67.0] | +2.53 [+2.41, +2.65] |
+| Persistence | 3.72 [3.58, 3.86] | 10.48 [9.66, 11.35] | -3.25 [-3.39, -3.12] | 70.0 % [69.3, 70.6] | +1.75 [+1.66, +1.83] |
 | DB forecast | 1.98 [1.88, 2.07] | 6.87 [6.34, 7.51] | -1.79 [-1.89, -1.70] | 83.2 % [82.7, 83.8] | — |
 | **LightGBM** (seed 0; seeds 1, 2: 1.77) | **1.77 [1.68, 1.86]** | 6.24 [5.72, 6.87] | -1.02 [-1.10, -0.93] | 82.7 % [82.2, 83.2] | **−0.21 [−0.23, −0.19]** |
 
-<p align="center"><img src="assets/results-exp002-horizon.svg" alt="Mean absolute error by forecast horizon on the test weeks for the timetable, persistence, DB's forecast and LightGBM, with 95 % confidence intervals" width="100%"></p>
+<p align="center"><img src="assets/results-exp002-horizon.svg" alt="Errors grow with the horizon; beyond one hour LightGBM has the lowest MAE, 4.18 against DB's 4.80 minutes at 2–4 hours" width="100%"></p>
 
 **LightGBM corrects DB where DB is weak, and only there.** Two to four hours ahead it lowers the error from 4.80 to 4.18 min (−0.62 [−0.67, −0.56]); for ICE trains from 6.63 to 5.58; on disrupted days by 0.38. Most of the gain is DB's optimism being corrected (bias −1.79 → −1.02). **Within the first hour it is slightly worse than DB** (+0.02 to +0.04 min, intervals exclude zero), which is why its share within ±2 min is 0.5 points lower: there, DB's forecast and DB's reported arrival are largely the same number. A horizon gate that keeps DB's forecast below 60 minutes is the next experiment; it has not been run.
 
+<p align="center"><img src="assets/results-exp002-delta.svg" alt="LightGBM beats DB beyond one hour and loses slightly within it: the paired MAE difference is −0.62 minutes at 2–4 hours, +0.02 to +0.04 minutes in the first hour and −0.21 [−0.23, −0.19] over all test forecasts" width="100%"></p>
+
 **The 80 % intervals are calibrated on average, not by horizon:** quantile LightGBM covers 79.8 % overall, but 82–84 % in the first hour and 74.9 % at 2–4 hours.
+
+<p align="center"><img src="assets/results-exp002-coverage.svg" alt="80 % intervals are calibrated overall and too narrow at long horizons: quantile LightGBM covers 79.8 % of all test arrivals but 74.9 % at 2–4 hours, while the DB-based interval over-covers" width="100%"></p>
 
 **What this does not show:** the label is DB's own reported arrival, seen in a later snapshot, not an independent measurement, which flatters DB most at short horizons. Only examples with an observed label are scored (31 % of candidates; a reweighting check moves DB's MAE from 1.90 to 1.88). One month only, before the December 2026 timetable change. Rides on the same day share weather and disruptions, so the intervals are somewhat optimistic. Nothing here has run live yet: serving, the GNN and the MLOps loop are planned.
 
@@ -168,7 +176,7 @@ make test       # pytest with an 85 % coverage floor, synthetic fixtures only
 make data       # download the pinned 2026-11 history (~1.4 GB)
 make dataset    # inspect snapshot semantics, build the dataset
 make eval       # EXP-001 and EXP-002 -> results/*.json and MLflow (sqlite:///mlflow.db)
-make figures    # assets/results-exp002-horizon.svg from results JSON
+make figures    # the six result figures in assets/, from results JSON
 make tables     # Markdown tables used in this README, from results JSON
 make collect    # run the live collector (DURATION=1800 by default; metrics on 127.0.0.1:9108)
 ```

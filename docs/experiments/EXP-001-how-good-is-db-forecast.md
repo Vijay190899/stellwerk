@@ -29,18 +29,18 @@ All weeks, n = 923,539 examples from 119,261 rides:
 | Persistence (last observed delay) | 3.86 [3.79, 3.92] | 10.43 [10.11, 10.75] | -3.40 [-3.46, -3.33] | 68.8 % [68.6, 69.2] | 83.1 % [82.8, 83.3] |
 | DB forecast | 1.90 [1.86, 1.94] | 6.86 [6.61, 7.12] | -1.71 [-1.75, -1.67] | 84.2 % [84.0, 84.5] | 91.3 % [91.1, 91.4] |
 
-Paired with DB on identical rows: timetable +2.77 min MAE [2.72, 2.83], persistence +1.96 [1.91, 2.00]. Test weeks only (n = 203,019, 25,573 rides): DB 1.98 [1.88, 2.07], persistence 3.72 [3.58, 3.86], timetable 4.51 [4.33, 4.67].
+Paired with DB on identical rows: timetable +2.77 min MAE [+2.72, +2.83], persistence +1.96 [+1.91, +2.00]. Test weeks only (n = 203,019, 25,573 rides): DB 1.98 [1.88, 2.07], persistence 3.72 [3.58, 3.86], timetable 4.51 [4.33, 4.67].
 
 **By horizon** (planned arrival minus snapshot time):
 
 | Horizon | n (rows / rides) | Timetable MAE | Persistence MAE | DB forecast MAE | Timetable − DB | Persistence − DB |
 |---|---|---|---|---|---|---|
-| overdue | 35,176 / 18,901 | 22.05 [21.42, 22.64] | 10.02 [9.55, 10.47] | 0.32 [0.24, 0.40] | 21.73 [21.14, 22.30] | 9.71 [9.28, 10.13] |
-| 0–15 | 131,608 / 47,992 | 3.45 [3.38, 3.51] | 2.33 [2.28, 2.38] | 0.05 [0.03, 0.06] | 3.40 [3.34, 3.46] | 2.28 [2.23, 2.33] |
-| 15–30 | 122,299 / 43,615 | 3.26 [3.20, 3.33] | 2.68 [2.63, 2.74] | 0.06 [0.05, 0.07] | 3.21 [3.15, 3.27] | 2.62 [2.57, 2.67] |
-| 30–60 | 180,334 / 47,868 | 3.09 [3.01, 3.15] | 2.82 [2.75, 2.88] | 0.28 [0.25, 0.30] | 2.81 [2.75, 2.87] | 2.54 [2.49, 2.59] |
-| 60–120 | 208,372 / 35,286 | 3.92 [3.82, 4.03] | 3.76 [3.66, 3.85] | 2.45 [2.38, 2.51] | 1.47 [1.41, 1.53] | 1.31 [1.26, 1.36] |
-| 120–240 | 245,750 / 41,230 | 5.35 [5.23, 5.47] | 5.22 [5.10, 5.34] | 4.76 [4.65, 4.88] | 0.59 [0.54, 0.63] | 0.46 [0.41, 0.50] |
+| overdue | 35,176 / 18,901 | 22.05 [21.42, 22.64] | 10.02 [9.55, 10.47] | 0.32 [0.24, 0.40] | +21.73 [+21.14, +22.30] | +9.71 [+9.28, +10.13] |
+| 0–15 | 131,608 / 47,992 | 3.45 [3.38, 3.51] | 2.33 [2.28, 2.38] | 0.05 [0.03, 0.06] | +3.40 [+3.34, +3.46] | +2.28 [+2.23, +2.33] |
+| 15–30 | 122,299 / 43,615 | 3.26 [3.20, 3.33] | 2.68 [2.63, 2.74] | 0.06 [0.05, 0.07] | +3.21 [+3.15, +3.27] | +2.62 [+2.57, +2.67] |
+| 30–60 | 180,334 / 47,868 | 3.09 [3.01, 3.15] | 2.82 [2.75, 2.88] | 0.28 [0.25, 0.30] | +2.81 [+2.75, +2.87] | +2.54 [+2.49, +2.59] |
+| 60–120 | 208,372 / 35,286 | 3.92 [3.82, 4.03] | 3.76 [3.66, 3.85] | 2.45 [2.38, 2.51] | +1.47 [+1.41, +1.53] | +1.31 [+1.26, +1.36] |
+| 120–240 | 245,750 / 41,230 | 5.35 [5.23, 5.47] | 5.22 [5.10, 5.34] | 4.76 [4.65, 4.88] | +0.59 [+0.54, +0.63] | +0.46 [+0.41, +0.50] |
 
 **By train category:**
 
@@ -73,6 +73,8 @@ Paired with DB on identical rows: timetable +2.77 min MAE [2.72, 2.83], persiste
 4. **Persistence is weak here because the archive is sparse.** Its "last observed delay" comes from snapshots that can be hours old (about three runs per day); in live serving it would be minutes old. It is still better than the timetable everywhere.
 
 ## Failure slices (worst first, by DB MAE)
+
+![DB's forecast is worst for long-distance trains and at their hubs: IC 7.05, ICE 6.44 and Frankfurt Flughafen Fernbahnhof 7.40 minutes MAE against 1.90 for all forecasts](../../assets/results-exp001-slices.svg)
 
 | Slice | n (rows / rides) | DB forecast MAE | Timetable MAE |
 |---|---|---|---|

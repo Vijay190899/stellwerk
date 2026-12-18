@@ -14,9 +14,18 @@ Commits `c5e65b7` and `72c8ddb` differ only in documentation; `make dataset eval
 
 ## Figures
 
-| Figure | Source |
-|---|---|
-| [results-exp002-horizon.svg](../../assets/results-exp002-horizon.svg) | `EXP-002.json`, test weeks, MAE by horizon with 95 % CIs for timetable, persistence, DB and LightGBM (seed 0); `make figures` |
+All figures are rendered by `make figures` (`stellwerk.reporting.figures`) from the results files only, never from raw data. CI re-renders them and fails if `assets/` differs, and `tests/test_figures.py` checks every figure for text overlap, bounds, font size, palette and byte-identical output.
+
+| Figure | Shown in | Claim | Source |
+|---|---|---|---|
+| [results-exp002-horizon.svg](../../assets/results-exp002-horizon.svg) | README | Errors grow with the horizon; beyond one hour LightGBM beats DB | `EXP-002.json`, `test_weeks` horizon slices |
+| [results-exp002-delta.svg](../../assets/results-exp002-delta.svg) | README | LightGBM beats DB beyond one hour and loses slightly within it (paired ΔMAE by horizon and train category) | `EXP-002.json`, `lightgbm_seed0 - db_forecast` |
+| [results-exp002-coverage.svg](../../assets/results-exp002-coverage.svg) | README | 80 % intervals: calibrated overall, too narrow at long horizons | `EXP-002.json`, `intervals_80` |
+| [data-label-funnel.svg](../../assets/data-label-funnel.svg) | README; linked from DATA_CARD | Only a third of forecasts can be scored against an observed arrival (FAIL-002) | `DATASET-2026-11.json` `counts`, `INSPECT-2026-11.json` `checks` |
+| [results-exp001-slices.svg](../../assets/results-exp001-slices.svg) | EXP-001 | DB's forecast is worst for long-distance trains and at their hubs | `EXP-001.json`, `all_weeks` category and hub slices |
+| [model-feature-importance.svg](../../assets/model-feature-importance.svg) | MODEL_CARD | Station, horizon and train type carry most of the model's gain | `EXP-002.json`, `feature_importance_seed0` |
+
+House style: 960-wide canvas with its own dark background; title states the finding, subtitle gives the measure, n and the CI method, footer names the source file, code version and data month; one type scale (20/14/13/12); estimates are points with capped 95 % CI whiskers (hidden, and said so, when narrower than the marker); each predictor keeps one colour and marker shape in every figure (DB green diamond, LightGBM amber triangle, timetable blue circle, persistence orange square).
 
 ## MLflow
 
