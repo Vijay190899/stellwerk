@@ -23,6 +23,12 @@ The LightGBM of [EXP-002](EXP-002-can-a-tabular-model-beat-db.md) takes DB's own
 
 > **Amendment 1 (2026-12-30, before any model was trained).** The folds are those of EXP-003 as amended there: a sliding window of two training weeks.
 
+> **Amendment 2 (2026-12-30, before any model was trained).** As in EXP-003's Amendment 2:
+>
+> - Month differences mix season with snapshot cadence and are not read as seasonal.
+> - The same secondary slice by age of the latest observation (none, under 2 h, 2–6 h, over 6 h) is reported per month.
+> - Every pooled number, including the share of the gain that needs no DB forecast, is given with months weighted equally (stratified cluster bootstrap) and row-weighted with each month's share stated.
+
 **Features.** The 23 features of EXP-002 minus the three computed from DB's predicted times: `db_pred_delay_min`, `db_pred_dep_delay_min` and `station_mean_db_delay_min`. That leaves 20 features.
 
 **Target and objective.** The model predicts the arrival delay itself with an L1 objective.
