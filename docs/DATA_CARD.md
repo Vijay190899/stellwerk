@@ -19,6 +19,23 @@ Attribution text: see [NOTICE](../NOTICE).
 | `monthly_processed_data_plan/data-2026-11.parquet` | 15,076,036 | 576,059,135 | `42c769203413aff4836ace701a97049d3aef8944e86a9867af274533f428e65a` |
 | Built dataset `snapshots-2026-11.parquet` | 923,539 | about 36 MB | `2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948` |
 
+## Files and fingerprints (2026-09 and 2026-10)
+
+Backfilled on 2026-12-30 at the same revision. Row counts come from [INSPECT-2026-09](../results/INSPECT-2026-09.json) and [INSPECT-2026-10](../results/INSPECT-2026-10.json); the plan files are downloaded and fingerprinted but not read by any step.
+
+| File | Rows | SHA-256 |
+|---|---|---|
+| `monthly_processed_data/data-2026-09.parquet` | 14,765,419 | `sha256:1e9d6852…` |
+| `monthly_processed_data_change/data-2026-09.parquet` | 32,952,148 | `sha256:8845f27c…` |
+| `monthly_processed_data_plan/data-2026-09.parquet` | — | `sha256:ff3332c3…` |
+| Built dataset `snapshots-2026-09.parquet` | 5,878,617 | `sha256:4e17e891…` |
+| `monthly_processed_data/data-2026-10.parquet` | 15,211,477 | `sha256:da907a23…` |
+| `monthly_processed_data_change/data-2026-10.parquet` | 28,791,350 | `sha256:a57c95cc…` |
+| `monthly_processed_data_plan/data-2026-10.parquet` | — | `sha256:c43fbba9…` |
+| Built dataset `snapshots-2026-10.parquet` | 3,953,083 | `sha256:d032fa16…` |
+
+Full hashes are in [DATASET-2026-09.json](../results/DATASET-2026-09.json) and [DATASET-2026-10.json](../results/DATASET-2026-10.json). Each month is built on its own (`stellwerk build-dataset --months 2026-09`) with the November split rule: days 1–14 train, 15–21 validation, 22 to the end test, with the same embargo.
+
 Fingerprints are recomputed on every download (`data/raw/piebro/manifest.json`) and recorded in [DATASET-2026-11.json](../results/DATASET-2026-11.json) and every results file.
 
 ## Schema used
@@ -33,7 +50,19 @@ Derived keys: `ride_key` = stop `id` without its trailing stop index (one train 
 
 Live archive schema (`LIVE_SCHEMA` in `stellwerk.collector.records`): `poll_ts`, `feed_ts`, `trip_id`, `start_date`, `route_id`, `route_short_name`, `category`, `trip_relationship`, `stop_sequence`, `stop_id`, `stop_relationship`, `arrival_delay_s`, `arrival_time`, `departure_delay_s`, `departure_time`, `static_feed_version`, `run_id`; timestamps UTC.
 
-## Coverage (2026-11, from [INSPECT-2026-11](../results/INSPECT-2026-11.json))
+## Coverage by month
+
+From the INSPECT results of each month ([09](../results/INSPECT-2026-09.json), [10](../results/INSPECT-2026-10.json), [11](../results/INSPECT-2026-11.json)) and the dataset builds ([09](../results/DATASET-2026-09.json), [10](../results/DATASET-2026-10.json), [11](../results/DATASET-2026-11.json)):
+
+| Month | Ride-days | Snapshot runs per day | Median gap between runs | Longest gap | Stops with a pending forecast | … seen again after the arrival | Examples built |
+|---|---|---|---|---|---|---|---|
+| 2026-09 | 1,278,139 | 3.88 | 5.3 h | 11.5 h | 7,954,240 | 86.0 % | 5,878,617 |
+| 2026-10 | 1,312,807 | 3.58 | 5.9 h | 11.7 h | 6,423,992 | 73.0 % | 3,953,083 |
+| 2026-11 | 1,232,699 | 2.97 | 10.1 h | 16.2 h | 3,456,588 | 41.1 % | 923,539 |
+
+The archive was snapshotted more often in September and October than in November. The timetable is about the same size every month, but more forecasts are followed by a snapshot after the arrival. September therefore has 6.4 times as many examples as November. Features that depend on the cadence, such as the age of the last observed delay, are fresher in September. Any comparison between months mixes the season with this change in cadence.
+
+### 2026-11 in detail ( from [INSPECT-2026-11](../results/INSPECT-2026-11.json))
 
 - 1,232,699 ride-days; 14,423,067 stops, of which 13,264,580 have a planned arrival.
 - 95 snapshot runs (2.97 per day), median duration 4.5 min, median gap 10.1 h, longest gap 16.2 h.
@@ -48,20 +77,24 @@ Live archive schema (`LIVE_SCHEMA` in `stellwerk.collector.records`): `poll_ts`,
 4. **Missing hours.** The source lists missing hours for 2025-11 to 2026-07 (e.g. 102 h in 2026-07); 2026-11 is not listed.
 5. **Implausible times.** 68 candidate forecasts with shifts ≥ 12 h around midnight were excluded ([FAIL-004](failures/FAIL-004-implausible-db-times.md)).
 6. **Cancellations** are excluded from the regression target.
-7. **One month.** All stage-1 results use November 2026, before the timetable change of 13/14 December 2026.
+7. **Three months, one timetable period.** Stage-1 results use September to November 2026, all before the timetable change of 13/14 December 2026. December 2026 is not complete yet and has not been backfilled.
+8. **Snapshot cadence changes between months** (see above). Label observability ranges from 41.1 % of forecast stops in November to 86.0 % in September.
+9. **Daylight-saving time.** Clocks went back on 25 October 2026 (03:00 CEST to 02:00 CET). Timestamps are naive local time, so a horizon or delay that spans the ambiguous hour is off by up to 60 minutes. This is not corrected. The rows affected are few and are counted in EXP-003.
+10. **Hubs are computed per month** from that month's timetable. The 20 stations with most long-distance arrivals per day change slightly between months.
 
-## Built dataset ([DATASET-2026-11](../results/DATASET-2026-11.json))
+## Built datasets ([09](../results/DATASET-2026-09.json), [10](../results/DATASET-2026-10.json), [11](../results/DATASET-2026-11.json))
 
-The same steps as a figure: [data-label-funnel.svg](../assets/data-label-funnel.svg) (shown in the README).
+The same steps for November as a figure: [data-label-funnel.svg](../assets/data-label-funnel.svg) (shown in the README).
 
-| Step | Rows |
-|---|---|
-| Stops with an arrival label (not cancelled) | 11,531,733 |
-| Candidate examples (pending at *t*, horizon ≤ 240 min, Nov 1–30) | 3,242,541 |
-| Excluded implausible DB times | 68 |
-| With a label row and consistent observations | 3,238,090 |
-| Label observed | 1,013,879 |
-| After the train/validation embargo | 923,539 |
+| Step | 2026-09 | 2026-10 | 2026-11 |
+|---|---|---|---|
+| Stops with an arrival label (not cancelled) | 12,928,431 | 12,977,139 | 11,531,733 |
+| Candidate examples (pending at *t*, horizon ≤ 240 min, within the month) | 7,450,631 | 5,880,560 | 3,242,541 |
+| Excluded implausible DB times | 55 | 103 | 68 |
+| With a label row and consistent observations | 7,444,906 | 5,876,333 | 3,238,090 |
+| Label observed | 5,966,224 | 4,033,786 | 1,013,879 |
+| After the train/validation embargo | 5,878,617 | 3,953,083 | 923,539 |
+| Share of candidates with an observed label | 80.1 % | 68.6 % | 31.3 % |
 
 ## Personal data
 

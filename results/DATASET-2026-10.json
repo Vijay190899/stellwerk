@@ -1,0 +1,284 @@
+{
+ "months": [
+  "2026-10"
+ ],
+ "staged": {
+  "stops": 15211477,
+  "changes": 27162981
+ },
+ "split": {
+  "start": "2026-10-01",
+  "val_start": "2026-10-15",
+  "test_start": "2026-10-22",
+  "end": "2026-11-01"
+ },
+ "counts": {
+  "stops_with_arrival_label": 12977139,
+  "candidates_pending_at_t": 5880560,
+  "excluded_implausible_db_time": 103,
+  "with_label_row": 5876333,
+  "label_observed": 4033786,
+  "after_embargo": 3953083,
+  "rows_train": 1462059,
+  "rides_train": 130955,
+  "rows_val": 1310947,
+  "rides_val": 137276,
+  "rows_test": 1180077,
+  "rides_test": 132175
+ },
+ "shares": {
+  "label_observed_all_stops": 0.8645,
+  "final_equals_last_snapshot": 1.0,
+  "label_observed_among_candidates": 0.6864
+ },
+ "hubs": [
+  "08000152",
+  "08000105",
+  "08002549",
+  "08070003",
+  "08000284",
+  "08000244",
+  "08098160",
+  "08010101",
+  "08000096",
+  "08000207",
+  "08000261",
+  "08000115",
+  "08011113",
+  "08003200",
+  "08000128",
+  "08000013",
+  "08000080",
+  "08000085",
+  "08000147",
+  "08010205"
+ ],
+ "disrupted_days": [
+  "2026-10-01",
+  "2026-10-02",
+  "2026-10-08",
+  "2026-10-09",
+  "2026-10-13",
+  "2026-10-21",
+  "2026-10-23",
+  "2026-10-30"
+ ],
+ "observation_cells": [
+  {
+   "horizon_bucket": "0-15",
+   "db_pred_bucket": "1-5",
+   "candidates": 246466,
+   "observed": 147420
+  },
+  {
+   "horizon_bucket": "0-15",
+   "db_pred_bucket": "16-30",
+   "candidates": 18456,
+   "observed": 11237
+  },
+  {
+   "horizon_bucket": "0-15",
+   "db_pred_bucket": "6-15",
+   "candidates": 71111,
+   "observed": 42769
+  },
+  {
+   "horizon_bucket": "0-15",
+   "db_pred_bucket": "<1",
+   "candidates": 199946,
+   "observed": 114664
+  },
+  {
+   "horizon_bucket": "0-15",
+   "db_pred_bucket": ">30",
+   "candidates": 7375,
+   "observed": 4564
+  },
+  {
+   "horizon_bucket": "120-240",
+   "db_pred_bucket": "1-5",
+   "candidates": 307964,
+   "observed": 236915
+  },
+  {
+   "horizon_bucket": "120-240",
+   "db_pred_bucket": "16-30",
+   "candidates": 22823,
+   "observed": 18427
+  },
+  {
+   "horizon_bucket": "120-240",
+   "db_pred_bucket": "6-15",
+   "candidates": 85784,
+   "observed": 67430
+  },
+  {
+   "horizon_bucket": "120-240",
+   "db_pred_bucket": "<1",
+   "candidates": 1464252,
+   "observed": 1130540
+  },
+  {
+   "horizon_bucket": "120-240",
+   "db_pred_bucket": ">30",
+   "candidates": 8165,
+   "observed": 6506
+  },
+  {
+   "horizon_bucket": "15-30",
+   "db_pred_bucket": "1-5",
+   "candidates": 239270,
+   "observed": 144212
+  },
+  {
+   "horizon_bucket": "15-30",
+   "db_pred_bucket": "16-30",
+   "candidates": 17624,
+   "observed": 11078
+  },
+  {
+   "horizon_bucket": "15-30",
+   "db_pred_bucket": "6-15",
+   "candidates": 68228,
+   "observed": 42495
+  },
+  {
+   "horizon_bucket": "15-30",
+   "db_pred_bucket": "<1",
+   "candidates": 194473,
+   "observed": 109798
+  },
+  {
+   "horizon_bucket": "15-30",
+   "db_pred_bucket": ">30",
+   "candidates": 7073,
+   "observed": 4579
+  },
+  {
+   "horizon_bucket": "30-60",
+   "db_pred_bucket": "1-5",
+   "candidates": 458669,
+   "observed": 291801
+  },
+  {
+   "horizon_bucket": "30-60",
+   "db_pred_bucket": "16-30",
+   "candidates": 32814,
+   "observed": 22068
+  },
+  {
+   "horizon_bucket": "30-60",
+   "db_pred_bucket": "6-15",
+   "candidates": 127358,
+   "observed": 83429
+  },
+  {
+   "horizon_bucket": "30-60",
+   "db_pred_bucket": "<1",
+   "candidates": 371435,
+   "observed": 221688
+  },
+  {
+   "horizon_bucket": "30-60",
+   "db_pred_bucket": ">30",
+   "candidates": 12513,
+   "observed": 8548
+  },
+  {
+   "horizon_bucket": "60-120",
+   "db_pred_bucket": "1-5",
+   "candidates": 748541,
+   "observed": 530957
+  },
+  {
+   "horizon_bucket": "60-120",
+   "db_pred_bucket": "16-30",
+   "candidates": 50397,
+   "observed": 37494
+  },
+  {
+   "horizon_bucket": "60-120",
+   "db_pred_bucket": "6-15",
+   "candidates": 204871,
+   "observed": 149586
+  },
+  {
+   "horizon_bucket": "60-120",
+   "db_pred_bucket": "<1",
+   "candidates": 761865,
+   "observed": 503975
+  },
+  {
+   "horizon_bucket": "60-120",
+   "db_pred_bucket": ">30",
+   "candidates": 17901,
+   "observed": 13191
+  },
+  {
+   "horizon_bucket": "overdue",
+   "db_pred_bucket": "1-5",
+   "candidates": 36369,
+   "observed": 21748
+  },
+  {
+   "horizon_bucket": "overdue",
+   "db_pred_bucket": "16-30",
+   "candidates": 26339,
+   "observed": 15910
+  },
+  {
+   "horizon_bucket": "overdue",
+   "db_pred_bucket": "6-15",
+   "candidates": 43418,
+   "observed": 26193
+  },
+  {
+   "horizon_bucket": "overdue",
+   "db_pred_bucket": ">30",
+   "candidates": 24833,
+   "observed": 14564
+  }
+ ],
+ "output": {
+  "path": "data/work/snapshots-2026-10.parquet",
+  "fingerprint": "sha256:d032fa1682739586052044ff8b16989a321b772a745e5a70716ca38ddd73011e"
+ },
+ "source": {
+  "repo_id": "piebro/deutsche-bahn-data",
+  "revision": "c1d8050dfc36a6ab6651de4a9704f193134f4328",
+  "files": {
+   "monthly_processed_data/data-2026-10.parquet": "sha256:da907a2303d22d4b500c73a12322f06d765199a9e8acbd3ca3d1be6c9dd78cfe",
+   "monthly_processed_data_change/data-2026-10.parquet": "sha256:a57c95cca072aa27a1203b57445bc6cdb1bd128a5eb49c7caab18cf5d4f0db2c",
+   "monthly_processed_data_plan/data-2026-10.parquet": "sha256:c43fbba9fb03d46355c3649cfc89ac12931d219d83a43438e0b49f1d4813049e"
+  }
+ },
+ "provenance": {
+  "command": "stellwerk build-dataset --months 2026-10",
+  "git_sha": "77522911fbaae7a59b2f62204064c926da058127",
+  "created_at": "2026-12-30T19:22:59+00:00",
+  "seed": 0,
+  "data": {
+   "monthly_processed_data/data-2026-10.parquet": "sha256:da907a2303d22d4b500c73a12322f06d765199a9e8acbd3ca3d1be6c9dd78cfe",
+   "monthly_processed_data_change/data-2026-10.parquet": "sha256:a57c95cca072aa27a1203b57445bc6cdb1bd128a5eb49c7caab18cf5d4f0db2c",
+   "monthly_processed_data_plan/data-2026-10.parquet": "sha256:c43fbba9fb03d46355c3649cfc89ac12931d219d83a43438e0b49f1d4813049e"
+  },
+  "hardware": {
+   "platform": "macOS-26.3.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "processor": "arm",
+   "cpu_count": 10,
+   "python": "3.12.16",
+   "cpu": "Apple M5",
+   "memory_gb": 16.0
+  },
+  "packages": {
+   "duckdb": "2.0.1",
+   "polars": "2.2.0",
+   "numpy": "2.5.5",
+   "lightgbm": "4.7.0",
+   "pyarrow": "26.0.1",
+   "mlflow-skinny": "3.18.2"
+  },
+  "wall_time_s": 40.8
+ }
+}
