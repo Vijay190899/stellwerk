@@ -147,6 +147,36 @@ def _cmd_exp002(args: argparse.Namespace, run_id: str) -> int:
     return 0
 
 
+def _cmd_exp003(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp003
+
+    exp003.run(
+        args.datasets,
+        args.results,
+        args.predictions,
+        n_boot=args.n_boot,
+        command=_command_line(),
+        track=not args.no_mlflow,
+    )
+    log.info("EXP-003 done", extra={"run_id": run_id})
+    return 0
+
+
+def _cmd_exp004(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp004
+
+    exp004.run(
+        args.datasets,
+        args.results,
+        args.predictions,
+        n_boot=args.n_boot,
+        command=_command_line(),
+        track=not args.no_mlflow,
+    )
+    log.info("EXP-004 done", extra={"run_id": run_id})
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     from stellwerk.collector.feed import FEED_URL
     from stellwerk.history.backfill import DEFAULT_REVISION
@@ -199,6 +229,28 @@ def build_parser() -> argparse.ArgumentParser:
     ):
         p = sub.add_parser(name, help=text)
         p.add_argument("--dataset", type=Path, default=Path("data/work/snapshots-2026-11.parquet"))
+        p.add_argument("--results", type=Path, default=Path("results"))
+        p.add_argument("--n-boot", type=int, default=1000)
+        p.add_argument("--no-mlflow", action="store_true")
+        p.set_defaults(handler=handler)
+
+    cv_months = [f"data/work/snapshots-2026-{m}.parquet" for m in ("09", "10", "11")]
+    for name, handler, text in (
+        (
+            "exp003",
+            _cmd_exp003,
+            "EXP-003: does the gain over DB hold from Sep to Nov? (blocked CV)",
+        ),
+        ("exp004", _cmd_exp004, "EXP-004: LightGBM without DB's forecast, on EXP-003's folds"),
+    ):
+        p = sub.add_parser(name, help=text)
+        p.add_argument("--datasets", type=Path, nargs="+", default=[Path(x) for x in cv_months])
+        p.add_argument(
+            "--predictions",
+            type=Path,
+            default=Path("data/work/exp003-predictions.parquet"),
+            help="EXP-003 writes its per-row test predictions here; EXP-004 reads them",
+        )
         p.add_argument("--results", type=Path, default=Path("results"))
         p.add_argument("--n-boot", type=int, default=1000)
         p.add_argument("--no-mlflow", action="store_true")

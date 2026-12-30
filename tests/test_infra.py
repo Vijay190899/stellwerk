@@ -149,15 +149,19 @@ def test_cli_commands_dispatch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setattr("stellwerk.dataset.pipeline.run_build", record("build", tmp_path))
     monkeypatch.setattr("stellwerk.experiments.exp001.run", record("exp001", {}))
     monkeypatch.setattr("stellwerk.experiments.exp002.run", record("exp002", {}))
+    monkeypatch.setattr("stellwerk.experiments.exp003.run", record("exp003", {}))
+    monkeypatch.setattr("stellwerk.experiments.exp004.run", record("exp004", {}))
     for argv in (
         ["backfill", "--months", "2026-11"],
         ["inspect", "--months", "2026-11"],
         ["build-dataset", "--months", "2026-11"],
         ["exp001", "--no-mlflow"],
         ["exp002"],
+        ["exp003", "--no-mlflow"],
+        ["exp004", "--datasets", "a.parquet", "b.parquet"],
     ):
         assert cli.main(["--log-level", "ERROR", *argv]) == 0
-    assert calls == ["backfill", "inspect", "build", "exp001", "exp002"]
+    assert calls == ["backfill", "inspect", "build", "exp001", "exp002", "exp003", "exp004"]
 
 
 def test_cli_collect_wires_everything(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
