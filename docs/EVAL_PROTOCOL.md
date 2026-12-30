@@ -1,6 +1,6 @@
 # Evaluation protocol
 
-This document fixes how every number in Stellwerk is produced. Code that implements it: `stellwerk.dataset.snapshots` (examples, labels, leakage rules), `stellwerk.evaluation` (metrics, bootstrap, slices), `stellwerk.experiments` (runners). Decisions behind it: [ADR-0002](adr/0002-target-and-horizon.md), [ADR-0005](adr/0005-db-forecast-reconstruction-and-leakage.md), [ADR-0009](adr/0009-cluster-bootstrap.md), [ADR-0011](adr/0011-baselines-and-model-selection.md).
+This document fixes how every number in Stellwerk is produced. Code that implements it: `stellwerk.features.compute` (examples and features, from the source-neutral event schema of [ADR-0012](adr/0012-train-serve-skew-and-station-mapping.md)), `stellwerk.dataset.snapshots` (labels, splits, leakage rules), `stellwerk.evaluation` (metrics, bootstrap, slices), `stellwerk.experiments` (runners). Decisions behind it: [ADR-0002](adr/0002-target-and-horizon.md), [ADR-0005](adr/0005-db-forecast-reconstruction-and-leakage.md), [ADR-0009](adr/0009-cluster-bootstrap.md), [ADR-0011](adr/0011-baselines-and-model-selection.md).
 
 ## 1. Unit of prediction
 
