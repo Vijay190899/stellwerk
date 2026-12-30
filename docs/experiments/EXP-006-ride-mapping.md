@@ -1,8 +1,8 @@
 # EXP-006: Can DB's trains be matched to gtfs.de trips, without train numbers?
 
-- **Date:** 2026-12-30 (pre-registered) · **Stage:** 2 · **Status:** pre-registered, not yet run
-- **Results:** `results/EXP-006.json` once run
-- **Reproduce:** the exact commands are added here after the run
+- **Date:** 2026-12-30 (pre-registered and run) · **Stage:** 2 · **Status:** done: **accepted** under the pre-registered rule with amendments 1 and 2
+- **Results:** [`results/EXP-006.json`](../../results/EXP-006.json) (git `71c68a5`, station map `sha256:fd072250…`)
+- **Reproduce:** `uv run stellwerk backfill-raw --days 2026-12-17`, `uv run stellwerk parse-raw --day 2026-12-17`, then `uv run stellwerk exp006`; inputs as for [EXP-005](EXP-005-station-mapping.md) plus the collector archive `data/live/stop_time_updates` (run `20261217T215718Z-efc1113c`)
 
 > **Pre-registration.** Everything above "Results" was committed and pushed before EXP-006 was run. After the run only the sections from "Results" on are filled in; any later change above them is marked as an amendment with its date.
 
@@ -80,12 +80,73 @@ Rides whose origin stop is not in the data (trains starting abroad, before 02:00
 
 ## Results
 
-Not yet run.
+Run on an Apple M5 in 3.6 s; the station map is EXP-005's (all mapped stations, as registered; 94 keyed rides start at one of the 32 stations amendment 1 of EXP-005 withholds from serving).
+
+**What the sources offer** (recorded in the results file): `trips.txt` of both feeds has exactly `route_id`, `service_id`, `trip_id`; the realtime trip descriptor sets `trip_id`, `start_date` and `schedule_relationship`. No train number anywhere ([FAIL-020](../failures/FAIL-020-gtfs-has-no-train-numbers.md)).
+
+### Part A: the whole day (17 December 2026, 02:00–24:00)
+
+40,204 DB rides (without replacement buses and trams); 42,884 gtfs.de trips start in the window.
+
+| Outcome | Rides | Share of all |
+|---|---|---|
+| Matched | 32,016 | 79.6 % |
+| Ambiguous (a tie) | 3,365 | 8.4 % |
+| No candidate | 715 | 1.8 % |
+| No key: origin not in DB's plan (starts abroad, before 02:00 or at a failed request) | 3,891 | 9.7 % |
+| No key: origin station unmapped | 217 | 0.5 % |
+
+**Matched share of keyed rides: 88.7 %** (32,016 of 36,096).
+
+**Check of the matched pairs on their later stops:** 29,950 confirmed, 11 refuted, 34 unclear, 2,021 unchecked (fewer than 2 comparable stops). **Precision 99.96 %, 95 % Wilson interval [99.93, 99.98]**, 29,961 checked.
+
+| Category | Keyed | Matched | Matched share | Checked | Precision | 95 % CI |
+|---|---|---|---|---|---|---|
+| ICE | 563 | 542 | 96.3 % | 521 | 98.85 % | [97.51, 99.47] |
+| S | 14,098 | 12,914 | 91.6 % | 12,405 | 100 % | [99.97, 100] |
+| RB | 13,680 | 12,209 | 89.3 % | 11,197 | 100 % | [99.97, 100] |
+| EC | 55 | 48 | 87.3 % | 35 | 100 % | [90.11, 100] |
+| IC | 141 | 117 | 83.0 % | 110 | 100 % | [96.63, 100] |
+| RE | 7,034 | 5,789 | 82.3 % | 5,594 | 99.91 % | [99.79, 99.96] |
+| other | 525 | 397 | 75.6 % | 99 | 100 % | [96.26, 100] |
+
+Every category has at least 35 checked pairs, so none is "insufficient evidence".
+
+**Where the ambiguity comes from** (descriptive, added after the first run): in 3,305 of the 3,365 ambiguous rides, two or more gtfs.de trips leave the same station in the same category at the same minute. The timetable of the day has 2,131 such pairs of gtfs.de trips and DB's plan 1,680 such pairs of rides. The pairs read by hand have different numbers of stops from the same start, as trains that run coupled and split later do when each portion is published as its own trip; the results file does not classify every pair. The mutual-nearest rule leaves them unmatched rather than guessing; the blind-spot count (a matched ride with a coupled twin that shares its later stops) is 0.
+
+### Part B: the live overlap (22:57–23:27 on 17 December)
+
+- **Archived trains:** 6,091 (`trip_id`, service day) pairs; 1,532 are not evaluable (first departure before 02:00 or on 18 December, outside DB's plan window); of the 4,559 evaluable, **3,778 are matched (82.9 %; 80.3 % of their archived rows)**.
+- **DB's trains running then** (a planned call between 22:57 and 23:27): 1,842, of which **1,497 (81.3 %) are matched to a trip that appears in the archive**.
+- **Check:** 3,545 confirmed, 0 refuted, 233 unchecked: **precision 100 %, [99.89, 100]**, 3,545 checked.
+- **Reported times, descriptive:** for 6,287 calls of matched trains planned in the 30 minutes, DB's changed times from the snapshot fetched at 01:31–01:37 and the last archived gtfs.de time give 11,204 arrival or departure comparisons: median absolute difference 0 min, **89.1 % within ±1 min**.
+
+### Decision rule
+
+- Part A: precision 99.96 % ≥ 95 %, lower bound 99.93 % ≥ 90 %, 29,961 checked ≥ 35, matched 88.7 % ≥ 80 %: **pass**.
+- Part B: 3,545 checked ≥ 35, precision 100 % ≥ 95 %: **pass** (no contradiction).
+- **Verdict: accepted.**
 
 ## Analysis
 
+1. **Without train numbers, the origin and the minute identify a train almost always.** When the key finds exactly one partner, the later stops agree in 99.96 % of checked pairs. The 11 refuted pairs are 6 ICE and 5 RE.
+2. **The cost of the missing train number is ambiguity, not error.** About one keyed ride in eleven is left unmatched because two trains of the same category leave the same station at the same minute, apparently mostly portions of coupled trains. Resolving them needs information the key does not use, such as the later stops, at the price of an independent check.
+3. **About a tenth of DB's rides have no key at all.** Their first stop is not in DB's plan for the day: trains from abroad, trains that started before 02:00 and stations whose plan request failed. Live serving sees these trains, so a live key needs the origin from the static timetable, not from DB's plan.
+4. **DB and gtfs.de report nearly the same times for the same train.** For matched trains in the 30 minutes, 89 % of reported arrival and departure times agree within a minute, median difference 0, which suggests that gtfs.de's realtime for these trains comes from the same source as DB's. The other 11 % differ by more; with one evening and one DB snapshot two hours later, this is not separated into rounding, late updates and genuine disagreement.
+
 ## Failure slices
+
+- **RE (82.3 % matched) and "other" (75.6 %)** match least often; private operators' category labels differ between the sources (DB's operator brands against gtfs.de's line names; EXP-005's follow-up lists, for example, `NX` calls that gtfs.de carries as `RE`), which turns a correct partner into "no candidate".
+- **ICE** has the lowest precision (98.85 %, 6 refuted of 521): long-distance trains are where two timetables of the same train are most likely to differ in a later stop.
 
 ## What this does not show
 
+- **Live matching in general.** Part B is one 30-minute window on one evening with one DB snapshot two hours later. The full evaluation waits for the collector to run on a server.
+- **Matching on other days.** Part A is one Thursday of the timetable that started on 14 December.
+- **Train numbers.** gtfs.de publishes none, so no match was checked against a train number.
+- **Coupled trains.** They are left unmatched; this experiment does not say which portion is which.
+- **Trains without a key.** Trains that start abroad or before 02:00 are counted, not matched.
+
 ## Decision
+
+Ride matching on (category, origin station, first departure ± 2 min) is accepted for stage 2: live predictions can be joined to DB's forecasts and to the history through it, with about 99.96 % precision on matched trains and about 89 % of keyed trains matched. Two follow-ups, both new experiments rather than changes to this one: keys for trains whose origin is outside DB's plan, and a pre-registered rule for coupled portions.

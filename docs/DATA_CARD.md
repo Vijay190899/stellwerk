@@ -5,7 +5,8 @@
 | Source | What | Licence | Access | Used for |
 |---|---|---|---|---|
 | [piebro/deutsche-bahn-data](https://huggingface.co/datasets/piebro/deutsche-bahn-data) | DB Timetables API archived about three times a day for all stations (top ~100 stations before 2025-11): processed stops, parsed change snapshots, parsed plan snapshots | CC BY 4.0, Deutsche Bahn AG | Hugging Face, revision `c1d8050dfc36a6ab6651de4a9704f193134f4328` | Training, evaluation, DB-forecast baseline |
-| gtfs.de static GTFS `fv_free`, `rv_free` | Long-distance and regional rail timetable (routes, trips, stops); feed version `latest-free-20261214` | CC BY 4.0 (feed pages, checked 2026-12-17); data by DELFI e.V. | `https://download.gtfs.de/germany/{fv,rv}_free/latest.zip` | Rail trip index for the collector |
+| piebro raw API archive, single days | DB's raw API responses as archived by piebro: StaDa station data (`station-data/v2/stations`: EVA numbers, names, coordinates), Timetables plan and full changes (`fchg`) | CC BY 4.0, Deutsche Bahn AG: piebro's dataset card and README state this for everything the job collects, station data included (checked 2026-12-30; DB's own StaDa product page answered HTTP 503 that day) | Hugging Face, revision `c974f36764d2fd2c65b40c1e3778355278b9a122`, `stellwerk backfill-raw` | Station map coordinates and names; DB's timetable and changes for 2026-12-17 and 2026-12-18 (EXP-005, EXP-006) |
+| gtfs.de static GTFS `fv_free`, `rv_free` | Long-distance and regional rail timetable (routes, trips, stops, calendars); feed version `latest-free-20261214` | CC BY 4.0 (feed pages, checked 2026-12-17 and again 2026-12-30); data by DELFI e.V. | `https://download.gtfs.de/germany/{fv,rv}_free/latest.zip` | Rail trip index for the collector; GTFS-RT feature adapter; station and ride mapping |
 | gtfs.de GTFS-RT | TripUpdates and ServiceAlerts for all of Germany, full dataset | CC BY-SA 4.0 (checked 2026-12-17); some agencies have own terms | `https://realtime.gtfs.de/realtime-free.pb` | Live archive (stage 0), serving (stage 2) |
 
 Attribution text: see [NOTICE](../NOTICE).
@@ -37,6 +38,24 @@ Backfilled on 2026-12-30 at the same revision. Row counts come from [INSPECT-202
 Full hashes are in [DATASET-2026-09.json](../results/DATASET-2026-09.json) and [DATASET-2026-10.json](../results/DATASET-2026-10.json). Each month is built on its own (`stellwerk build-dataset --months 2026-09`) with the November split rule: days 1–14 train, 15–21 validation, 22 to the end test, with the same embargo.
 
 Fingerprints are recomputed on every download (`data/raw/piebro/manifest.json`) and recorded in [DATASET-2026-11.json](../results/DATASET-2026-11.json) and every results file.
+
+## Raw days for the mappings (2026-12-17 and 2026-12-18)
+
+| File (`raw_data/...`) | Bytes | SHA-256 |
+|---|---|---|
+| `day=17/date_2026-12-17_hour_02_..._12.parquet` | 59,825,340 | `a001ee2f3df46137edfcb8bd893ff5ccf2bb665877a86adff200d94c1d0f183b` |
+| `day=17/date_2026-12-17_hour_13_..._22.parquet` | 67,339,280 | `d93ad1cf06109ae67af8295be22ae720bbb8c8720f4f8564166526957965464c` |
+| `day=18/date_2026-12-17_hour_23.parquet` | 23,930,022 | `50a87c566a9b20e3a8de4a5cb6c59c333966daf56b010952d998355c5f2af54e` |
+| `day=18/date_2026-12-18_hour_00_01_02_03.parquet` | 24,041,692 | `a1f6d48adf1b32e011de7892bb6ef7ff104561f64491eeb6f7fdc1cf543dd259` |
+| `day=18/date_2026-12-18_hour_04_..._12.parquet` | 56,279,301 | `c8cec73bc7898bb08a27dddc9f4a3cb6e253d5360b5f95b316452d978749dd33` |
+| `day=18/date_2026-12-18_hour_13_..._22.parquet` | 68,403,010 | `7a726a663071a463587f038021b77717e119a2ee3bfbf317699bb9b27b9c3d9d` |
+| `day=19/date_2026-12-18_hour_23.parquet` | 24,766,670 | `effa9d6932c0f0de888dc6c5dcb6caf8452f60d2e2106f25889476a263d9d252` |
+
+Request times in these files are UTC; times inside the XML are local. A day's evening run lands in the next day's folder. On 2026-12-17 piebro queried the plan of 5,466 stations for hours 02–23 (471 of 120,252 requests failed) and ran `fchg` three times; StaDa lists 5,416 stations with 5,467 EVA numbers.
+
+**What gtfs.de offers to identify a train** (recorded in [EXP-006.json](../results/EXP-006.json)): `trips.txt` has only `route_id`, `service_id` and `trip_id`; `route_short_name` is the line; the realtime trip descriptor sets `trip_id`, `start_date` and `schedule_relationship`. There is no train number ([FAIL-020](failures/FAIL-020-gtfs-has-no-train-numbers.md)). Route and service ids are local to each feed ([FAIL-021](failures/FAIL-021-gtfs-feeds-reuse-route-ids.md)).
+
+**What the gtfs.de rail feeds do not carry** (found by the EXP-005 check): tram-trains such as the RegioTram around Kassel, some private operators' trains on lines such as the Murrbahn, and on some lines a timetable at other minutes than DB's plan; lines without rail service in the timetable of 14 December (the Sieg line around Wissen and Eitorf, Halle–Eisleben) have no gtfs.de station at all.
 
 ## Schema used
 
