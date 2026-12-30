@@ -204,7 +204,7 @@ EXP-001's definitions, every example of each monthly dataset:
 | 60–120 | 0.22 [0.21, 0.23] | 0.55 [0.53, 0.56] | 2.45 [2.38, 2.51] |
 | 120–240 | 3.02 [2.99, 3.04] | 3.14 [3.11, 3.18] | 4.76 [4.65, 4.88] |
 
-DB's bias is negative in all 54 month-level slices (overall, horizon, train category, day type and ride state in each month).
+DB's bias is negative in all 51 month-level slices (horizon, train category, day type and ride state in each month) and in every month overall.
 
 ### Why DB looks so much better in September and October
 

@@ -105,7 +105,7 @@ Was in allen drei Monaten gilt:
 
 - die DB ist in der ersten Stunde nahezu exakt und zwei bis vier Stunden im Voraus am schwächsten (3,02, 3,14 und 4,76 Minuten);
 - der Fernverkehr ist am schwierigsten;
-- der Bias der DB ist in allen 54 Teilmengen auf Monatsebene negativ.
+- der Bias der DB ist in allen 51 Teilmengen auf Monatsebene negativ und in jedem Monat insgesamt.
 
 ### 7. Der Fehler ist teilweise systematisch: lässt er sich korrigieren?
 
