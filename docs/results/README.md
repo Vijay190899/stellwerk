@@ -29,6 +29,7 @@ All figures are rendered by `make figures` (`stellwerk.reporting.figures`) from 
 | [data-label-funnel.svg](../../assets/data-label-funnel.svg) | README; linked from DATA_CARD | Only a third of forecasts can be scored against an observed arrival (FAIL-002) | `DATASET-2026-11.json` `counts`, `INSPECT-2026-11.json` `checks` |
 | [results-exp001-slices.svg](../../assets/results-exp001-slices.svg) | EXP-001 | DB's forecast is worst for long-distance trains and at their hubs | `EXP-001.json`, `all_weeks` category and hub slices |
 | [model-feature-importance.svg](../../assets/model-feature-importance.svg) | MODEL_CARD | Station, horizon and train type carry most of the model's gain | `EXP-002.json`, `feature_importance_seed0` |
+| [results-exp003-weeks.svg](../../assets/results-exp003-weeks.svg) | README; EXP-003 | LightGBM beats DB's forecast in all nine test weeks, September to November (paired ΔMAE per month and week; FAIL-025 caveat in the footnote) | `EXP-003.json`, `by_month`, `by_week`, `pooled_equal_weight` |
 
 House style: 960-wide canvas with its own dark background; title states the finding, subtitle gives the measure, n and the CI method, footer names the source file, code version and data month; one type scale (20/14/13/12); estimates are points with capped 95 % CI whiskers (hidden, and said so, when narrower than the marker); each predictor keeps one colour and marker shape in every figure (DB green diamond, LightGBM amber triangle, timetable blue circle, persistence orange square).
 

@@ -159,6 +159,11 @@ The fold for 1–7 Nov stopped at 2,998 of at most 3,000 rounds, so the cap was 
 
 ### By test week
 
+![LightGBM beats DB's forecast in all nine test weeks, September to November: the paired MAE difference is −0.14 in September and October and −0.15 in November, and −0.07 to −0.22 in single weeks](../../assets/results-exp003-weeks.svg)
+
+The figure is rendered by `make figures` from `by_month`, `by_week` and `pooled_equal_weight` (shown in the README). To draw it, `forest()` gained two optional arguments, `include` and `tick_target`; both are off by default, and the other figures render byte-identical.
+
+
 | Test week | n (forecasts / rides) | DB forecast MAE | LightGBM MAE | LightGBM − DB |
 |---|---|---|---|---|
 | 22–30 Sep | 1,551,336 / 150,886 | 1.18 [1.16, 1.20] | 1.04 [1.02, 1.06] | −0.14 [−0.15, −0.14] |
