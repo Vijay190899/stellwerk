@@ -15,7 +15,7 @@ Watching the process's resident memory (`ps`) during the run, as the compute not
 
 ## Root cause
 
-`stellwerk.features.digest` was written and tested on November (923,539 rows). It read the whole Parquet file into Arrow, sorted a full copy of the table, and turned every string column into Python strings to hash them. September and October have 5.9 and 4.0 million rows ([DATASET-2026-09](../../results/DATASET-2026-09.json), [DATASET-2026-10](../../results/DATASET-2026-10.json)), more than six times November, because piebro snapshotted those months more often.
+`stellwerk.features.digest` was written and tested on November (923,539 rows). It read the whole Parquet file into Arrow, sorted a full copy of the table, and turned every string column into Python strings to hash them. September and October have 5.9 and 4.0 million rows ([DATASET-2026-09](../../results/DATASET-2026-09.json), [DATASET-2026-10](../../results/DATASET-2026-10.json)), four and six times November, because piebro snapshotted those months more often.
 
 ## Fix
 
