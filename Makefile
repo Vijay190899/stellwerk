@@ -2,10 +2,12 @@
 # `make setup lint test` needs no data; `make data dataset eval figures` reproduces the results.
 
 MONTHS ?= 2026-11
+# Months of the week-level cross-validation (EXP-003/004), each built on its own.
+CV_MONTHS ?= 2026-09 2026-10 2026-11
 DURATION ?= 1800
 RUN := uv run
 
-.PHONY: help setup lint format test data dataset eval figures tables collect all clean-work
+.PHONY: help setup lint format test data dataset cv-data eval figures tables collect all clean-work
 
 help:  ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -32,6 +34,12 @@ data:  ## download the pinned piebro months (~1.4 GB per month)
 dataset:  ## check snapshot semantics, then build the leakage-safe dataset
 	$(RUN) stellwerk inspect --months $(MONTHS)
 	$(RUN) stellwerk build-dataset --months $(MONTHS)
+
+cv-data:  ## download, inspect and build each month of CV_MONTHS on its own (~1.5 GB per month)
+	$(RUN) stellwerk backfill --months $(CV_MONTHS)
+	for m in $(CV_MONTHS); do \
+		$(RUN) stellwerk inspect --months $$m && $(RUN) stellwerk build-dataset --months $$m || exit 1; \
+	done
 
 eval:  ## EXP-001 (DB forecast) and EXP-002 (LightGBM), results/*.json + MLflow
 	$(RUN) stellwerk exp001 --dataset data/work/snapshots-$(MONTHS).parquet

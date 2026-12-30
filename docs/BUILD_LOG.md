@@ -47,3 +47,17 @@ Design consequences: examples are selected by DB's predicted time after *t* (kee
 **00:00 · Stale fingerprint in four documents** ([FAIL-016](failures/FAIL-016-stale-dataset-fingerprint.md)). EXP-001, EXP-002, the model card and the data card quoted the hash of the dataset built before the category fix; they now quote `sha256:2bdc751e…` from the results files, and `tests/test_docs.py` fails if a document quotes a fingerprint that `results/*.json` does not hold.
 
 **00:10 · Figures in one house style.** Six SVGs rendered by `make figures` from the results JSON: MAE by horizon (reworked), paired ΔMAE against DB by horizon and train type, 80 % interval coverage with width, the label funnel, DB's worst slices and LightGBM feature importance ([results index](results/README.md)). `tests/test_figures.py` checks text overlap, bounds, font size, palette and byte-identical renders; its first runs caught an axis title colliding with an off-scale label, a reference label running into a column header, and a floating-point tick at 60 % outside the coverage panel. Two numbers needed for requested variants are not in the results files and were not invented: coverage CIs (EXP-002 did not bootstrap coverage) and merged IC/EC and RE/RB intervals (would need per-row predictions, which are not stored).
+
+## 2026-12-30
+
+**19:17 · Backfill 2026-09 and 2026-10.** Both months were downloaded at the pinned revision `c1d8050d…` in 103 s, 3.1 GB in six files, fingerprinted in the manifest. December 2026 is not complete yet and was skipped. `build-dataset` used the November split for every month, which would have given empty datasets for other months. `split_for()` now applies the November rule to any month (days 1–14 train, 15–21 validation, 22 to the end test) and reproduces November's split exactly.
+
+**19:20–19:23 · Inspect and build, one month at a time** (git `7752291`; [INSPECT-2026-09](../results/INSPECT-2026-09.json), [INSPECT-2026-10](../results/INSPECT-2026-10.json), [DATASET-2026-09](../results/DATASET-2026-09.json), [DATASET-2026-10](../results/DATASET-2026-10.json)). The archive was snapshotted more often before November:
+
+| Month | Snapshot runs per day | Median gap | Labelled examples |
+|---|---|---|---|
+| September | 3.88 | 5.3 h | 5,878,617 |
+| October | 3.58 | 5.9 h | 3,953,083 |
+| November | 2.97 | 10.1 h | 923,539 |
+
+More forecasts are therefore followed by a snapshot after the arrival: 86.0 % and 73.0 % of forecast stops, against 41.1 %. Peak RSS was 5.0–5.98 GB with DuckDB capped at 4 GB, and nothing spilled to disk. Consequences for the next experiments: month differences mix season with cadence, and a pooled number is dominated by September ([DATA_CARD](DATA_CARD.md)).
