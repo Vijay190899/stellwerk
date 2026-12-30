@@ -290,3 +290,14 @@ def test_reproduce_exp002_passes_only_on_identical_model(
     # Training is deterministic, so a second run reproduces the first exactly.
     assert exp003.reproduce_exp002(months[2], results, max_rounds=30)["pass"] is True
     assert (results / "EXP-003-REPRO.json").exists()
+
+
+def test_db_exact_check_counts_by_group(months: list[Path], tmp_path: Path) -> None:
+    from stellwerk.experiments import checks
+
+    out = checks.db_exact(months, tmp_path, command="test")
+    assert set(out["by_month"]) == set(MONTHS)
+    rows = out["by_month"]["2026-09"]
+    assert sum(r["n"] for r in rows) == pl.read_parquet(months[0]).height
+    assert all(0 <= r["db_equals_reported_share"] <= 1 for r in rows)
+    assert (tmp_path / "CHECK-DB-EXACT.json").exists()

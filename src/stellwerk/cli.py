@@ -186,6 +186,14 @@ def _cmd_exp004(args: argparse.Namespace, run_id: str) -> int:
     return 0
 
 
+def _cmd_check_db_exact(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import checks
+
+    checks.db_exact(args.datasets, args.results, command=_command_line())
+    log.info("DB exactness check written", extra={"run_id": run_id})
+    return 0
+
+
 def _add_repro(sub: Any) -> None:
     r = sub.add_parser(
         "exp003-repro", help="check that EXP-003's last fold reproduces EXP-002's seed-0 model"
@@ -193,6 +201,14 @@ def _add_repro(sub: Any) -> None:
     r.add_argument("--dataset", type=Path, default=Path("data/work/snapshots-2026-11.parquet"))
     r.add_argument("--results", type=Path, default=Path("results"))
     r.set_defaults(handler=_cmd_exp003_repro)
+
+    c = sub.add_parser(
+        "check-db-exact", help="how often DB's forecast already equals its later reported delay"
+    )
+    months = [f"data/work/snapshots-2026-{m}.parquet" for m in ("09", "10", "11")]
+    c.add_argument("--datasets", type=Path, nargs="+", default=[Path(x) for x in months])
+    c.add_argument("--results", type=Path, default=Path("results"))
+    c.set_defaults(handler=_cmd_check_db_exact)
 
 
 def build_parser() -> argparse.ArgumentParser:

@@ -154,6 +154,7 @@ def test_cli_commands_dispatch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
     monkeypatch.setattr(
         "stellwerk.experiments.exp003.reproduce_exp002", record("repro", {"pass": True})
     )
+    monkeypatch.setattr("stellwerk.experiments.checks.db_exact", record("exact", {}))
     for argv in (
         ["backfill", "--months", "2026-11"],
         ["inspect", "--months", "2026-11"],
@@ -163,6 +164,7 @@ def test_cli_commands_dispatch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
         ["exp003", "--no-mlflow"],
         ["exp004", "--datasets", "a.parquet", "b.parquet"],
         ["exp003-repro"],
+        ["check-db-exact"],
     ):
         assert cli.main(["--log-level", "ERROR", *argv]) == 0
     assert calls == [
@@ -174,6 +176,7 @@ def test_cli_commands_dispatch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) 
         "exp003",
         "exp004",
         "repro",
+        "exact",
     ]
 
 

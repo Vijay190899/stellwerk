@@ -48,6 +48,7 @@ eval:  ## EXP-001 (DB forecast) and EXP-002 (LightGBM), results/*.json + MLflow
 cv:  ## EXP-003 (week-level blocked CV, Sep-Nov) then EXP-004 (without DB's forecast)
 	$(RUN) stellwerk exp003 --datasets $(foreach m,$(CV_MONTHS),data/work/snapshots-$(m).parquet)
 	$(RUN) stellwerk exp003-repro --dataset data/work/snapshots-2026-11.parquet
+	$(RUN) stellwerk check-db-exact --datasets $(foreach m,$(CV_MONTHS),data/work/snapshots-$(m).parquet)
 	$(RUN) stellwerk exp004 --datasets $(foreach m,$(CV_MONTHS),data/work/snapshots-$(m).parquet)
 
 figures:  ## render assets/results-*.svg from the committed results JSON
