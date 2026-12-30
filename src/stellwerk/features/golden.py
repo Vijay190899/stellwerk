@@ -13,6 +13,10 @@ before the feature module existed. The reference is identified twice:
 from __future__ import annotations
 
 import json
+import multiprocessing
+import resource
+import sys
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
 
@@ -22,6 +26,15 @@ from stellwerk.errors import ConfigurationError
 from stellwerk.features.digest import parquet_digest
 from stellwerk.history.tables import connect, stage
 from stellwerk.tracking import RunStart, file_fingerprint, provenance, write_results
+
+
+def peak_rss_mb(who: int = resource.RUSAGE_SELF) -> float:
+    """Peak resident memory in MiB of this process, or of its largest finished child.
+
+    ``ru_maxrss`` is in bytes on macOS and in KiB on Linux.
+    """
+    peak = resource.getrusage(who).ru_maxrss
+    return round(peak / 2**20 if sys.platform == "darwin" else peak / 2**10, 1)
 
 
 def build_month(
@@ -71,7 +84,12 @@ def run(
     entries: dict[str, Any] = {}
     for month in months:
         ref = _reference(results_dir, month)
-        path, counts = build_month(raw_dir, month, work_dir, memory_limit, threads)
+        # Each build runs in its own process, so DuckDB's memory is returned before the digest
+        # reads the result (FAIL-022).
+        spawn = multiprocessing.get_context("spawn")
+        with ProcessPoolExecutor(max_workers=1, mp_context=spawn) as pool:
+            job = pool.submit(build_month, raw_dir, month, work_dir, memory_limit, threads)
+            path, counts = job.result()
         cand = parquet_digest(path)
         entry: dict[str, Any] = {
             "reference": ref,
@@ -101,6 +119,10 @@ def run(
             for e in entries.values()
         ),
         "settings": {"duckdb_memory_limit": memory_limit, "duckdb_threads": threads},
+        "peak_rss_mb": {
+            "digests": peak_rss_mb(),
+            "largest_build": peak_rss_mb(resource.RUSAGE_CHILDREN),
+        },
         "provenance": provenance(
             command, 0, {m: e["candidate"]["fingerprint"] for m, e in entries.items()}, run_start
         ),
