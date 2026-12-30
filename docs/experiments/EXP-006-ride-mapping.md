@@ -71,6 +71,13 @@ Rides whose origin stop is not in the data (trains starting abroad, before 02:00
 >   6. *Trains split differently:* one gtfs.de trip for two DB rides (or the reverse) changes the origin of one side: no candidate.
 > - **How the pre-registered criterion handles the change.** The change was made before the design was fixed and is part of the pre-registration published on 2026-12-30 (pull request #3); the decision rule above is unchanged and applies to this key as written. Because the key no longer carries a train-level identifier, precision is judged only by the later stops, which is why pairs with fewer than 2 comparable stops are left unchecked rather than counted as confirmed. Failure modes 1, 3, 5 and 6 lower the match rate, not the precision; modes 2 and 4 can lower the precision. A train number from another source (for example a timetable export that fills `trip_short_name`) would be a new key and a new experiment.
 
+> **Amendment 2 (2026-12-30, before any ride was matched): a minimum n for every bound, and "insufficient evidence" below it.**
+>
+> - **Why.** EXP-005's rule required a Wilson lower bound of at least 90 % without a minimum number of checked stations. For *n* out of *n* the lower bound is *n* / (*n* + 1.96²), which stays below 0.90 until *n* = 35, so a method with fewer checked cases could not pass even when every case was right ([FAIL-023](../failures/FAIL-023-wilson-bound-without-minimum-n.md)).
+> - **Rule for EXP-006.** Any condition that uses a Wilson bound, overall or for a slice (a category, the live overlap), is evaluated only if at least **35** pairs are checked (confirmed + refuted). Below 35 its outcome is **insufficient evidence**: neither pass nor fail, reported with its counts.
+> - **Effect on the decision.** Part A decides only if its precision condition has at least 35 checked pairs; otherwise the decision is "insufficient evidence". Part B's sanity condition, which already applied only from 30 checked live pairs, now applies from 35; below that Part B is "insufficient evidence" and does not block Part A. Slices by category are descriptive and carry the same label when below 35.
+> - Thresholds (95 % precision, 90 % lower bound, 80 % matched) are unchanged.
+
 ## Results
 
 Not yet run.

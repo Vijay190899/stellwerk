@@ -24,3 +24,4 @@ Every real failure met while building Stellwerk: bugs, wrong assumptions about t
 | [020](FAIL-020-gtfs-has-no-train-numbers.md) | The free gtfs.de feeds have no train numbers, so ADR-0012's ride key cannot be formed | wrong source assumption | no (found while designing EXP-006) |
 | [021](FAIL-021-gtfs-feeds-reuse-route-ids.md) | The two rail feeds reuse route and service ids for different routes and calendars | wrong data assumption | no (caught before first use) |
 | [022](FAIL-022-digest-held-whole-table.md) | The content digest of one month held 7.8 GB of memory | performance (memory) | no (run stopped by hand) |
+| [023](FAIL-023-wilson-bound-without-minimum-n.md) | EXP-005's rule demanded a confidence bound a small method could never reach | experiment design | **yes** (EXP-005 decision) |

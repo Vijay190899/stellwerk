@@ -133,6 +133,14 @@ def agreement(con: duckdb.DuckDBPyConnection, pairs: pa.Table) -> pa.Table:
     return out
 
 
+def min_n_for_bound(bound: float, z: float = 1.959964) -> int:
+    """Smallest *n* for which *n* out of *n* has a Wilson lower bound of at least ``bound``.
+
+    Below it, a condition on the bound cannot pass even when every case is right (FAIL-023).
+    """
+    return math.ceil(bound * z * z / (1 - bound))
+
+
 def wilson(k: int, n: int, z: float = 1.959964) -> tuple[float | None, float | None]:
     """95 % Wilson score interval for a proportion ``k / n``; ``None`` without observations."""
     if n == 0:

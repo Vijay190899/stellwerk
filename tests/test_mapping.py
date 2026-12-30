@@ -142,6 +142,12 @@ def test_build_reverse_and_digest() -> None:
     assert sm.map_digest(table) == sm.map_digest(table.take([2, 0, 1]))
 
 
+def test_wilson_minimum_n() -> None:
+    n = tt.min_n_for_bound(0.90)
+    assert n == 35
+    assert (tt.wilson(n, n)[0] or 0) >= 0.90 > (tt.wilson(n - 1, n - 1)[0] or 0)
+
+
 def test_wilson() -> None:
     lo, hi = tt.wilson(95, 100)
     assert lo is not None and hi is not None
