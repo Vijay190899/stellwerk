@@ -15,12 +15,15 @@ Reading the month-by-horizon tables before writing EXP-003 up: a forecast one to
 
 ## Root cause
 
-Not established. For nine in ten delayed trains that have not yet departed, no real-time forecast can know the exact delay two hours ahead. The archive's "actual" arrival for these stops is therefore DB's own earlier forecast carried forward. This is the circularity of FAIL-002 and EXP-001 (DB is exact in the first hour), reaching out to two hours in September and October. Candidates:
+Not established. For nine in ten delayed trains that have not yet departed, no real-time forecast can know the exact delay two hours ahead. The archive's "actual" arrival for these stops is therefore DB's own earlier forecast carried forward. This is the circularity of FAIL-002 and EXP-001 (DB is exact in the first hour), reaching out to two hours in September and October. **Our label rule can be fooled by construction.** FAIL-002's "observed" flag only requires that a snapshot listed the stop at least 2 minutes after the reported arrival time. Suppose DB never replaces a forecast with a measured time, for example at a station without automatic detection. Then the stale forecast passes the test as soon as a snapshot is taken after it, and more frequent snapshots make that more likely.
 
-- a change in how often, or how, the archive queried DB (3.9 and 3.6 runs a day against 3.0; [DATA_CARD](../DATA_CARD.md));
-- a change in what DB's API reports as an arrival for stations without automatic detection.
+Candidates:
 
-The data cannot tell these apart.
+- this mechanism, made more frequent by the higher cadence in September and October (3.9 and 3.6 runs a day against 3.0; [DATA_CARD](../DATA_CARD.md));
+- a change in how the archive queried DB;
+- a change in what DB's API reports as an arrival.
+
+The archive alone cannot tell these apart, so the cause is not established.
 
 ## Fix
 

@@ -213,7 +213,7 @@ At 60–120 minutes DB's error is 0.22 min in September and 2.45 in November, wh
 
 For 120–240 min it is 5.6 %, 4.9 % and 0.5 %.
 
-A forecast cannot know the exact delay of a train that has not departed, for nine in ten delayed trains. In September and October the "actual" arrival in the archive is therefore mostly DB's own earlier forecast carried forward, out to two hours. This is FAIL-002's circularity reaching further, not better forecasting ([FAIL-025](../failures/FAIL-025-db-forecast-equals-reported-delay.md)). Its cause, in the archive's collection or in what DB publishes, is not established.
+A forecast cannot know the exact delay of a train that has not departed, for nine in ten delayed trains. In September and October the "actual" arrival in the archive is therefore mostly DB's own earlier forecast carried forward, out to two hours. This is FAIL-002's circularity reaching further, not better forecasting ([FAIL-025](../failures/FAIL-025-db-forecast-equals-reported-delay.md)). The label rule can be fooled by construction: it needs a snapshot after the reported arrival, and a forecast that DB never replaced with a measured time passes once its time is past. More frequent snapshots make that more likely. The cause is not established.
 
 ## Analysis
 
