@@ -1,8 +1,8 @@
 # EXP-003: Does LightGBM's gain over DB's forecast hold from September to November?
 
-- **Date:** 2026-12-30 (pre-registered) · **Stage:** 1 · **Status:** pre-registered, not yet run
-- **Results:** `results/EXP-003.json` once run · **MLflow:** experiment `stellwerk-EXP-003`
-- **Reproduce:** `make cv-data cv` (exact commands are added here after the run)
+- **Date:** 2026-12-30 (pre-registered, then run) · **Stage:** 1 · **Status:** done
+- **Results:** [`results/EXP-003.json`](../../results/EXP-003.json) (git `2029928`); reproduction check [`results/EXP-003-REPRO.json`](../../results/EXP-003-REPRO.json) (git `f7d0219`); data check [`results/CHECK-DB-EXACT.json`](../../results/CHECK-DB-EXACT.json) (git `786c57b`) · **MLflow:** experiment `stellwerk-EXP-003`, run `465aa10b2c6e4b57acc8f62c579ddb66`
+- **Reproduce:** `make cv-data`, then `uv run stellwerk exp003`, `uv run stellwerk exp003-repro` and `uv run stellwerk check-db-exact` (all in `make cv`); tables: `make tables`
 
 > **Pre-registration.** Everything above "Results" was committed and pushed before EXP-003 was run. After the run only the sections from "Results" on are filled in; any later change above them is marked as an amendment with its date.
 
@@ -79,4 +79,175 @@ A model is never trained or validated on its test week or on any later week.
 
 ## Results
 
-Not yet run.
+Run on 2026-12-30 from commit `2029928`: 9 folds, 6,225,867 test forecasts. Apple M5, single-threaded LightGBM, wall time 3,076 s. Peak RSS was 6.84 GB, **over the 6 GB budget** ([FAIL-024](../failures/FAIL-024-exp003-over-memory-budget.md)); results are unaffected, and the evaluation now keeps only the columns it reads.
+
+### Decision (applied in code, `decision` in the results file)
+
+| Rule | Sep | Oct | Nov | Verdict |
+|---|---|---|---|---|
+| Overall, LightGBM − DB | better | better | better | **the gain holds in all three months** |
+| 120–240 min | better | better | better | the gain holds |
+| 60–120 min | worse | worse | better | **mixed: a pre-registered negative result** |
+| 30–60, 15–30, 0–15 min, overdue | worse | worse | worse | the loss holds in every month |
+| Weeks with the interval below 0 | | | | 9 of 9, week-stable |
+
+### Checks
+
+- **EXP-001 reproduced.** DB, persistence and the timetable on all November rows give EXP-001's MAE values and intervals exactly (`exp001_check`).
+- **EXP-002 reproduced: pass.** The last fold has EXP-002's 544,342 training and 176,178 validation rows and stops at the same iteration, 1,709. On EXP-002's own 203,019 test rows it gives the same test MAE, 1.7686 ([EXP-003-REPRO](../../results/EXP-003-REPRO.json)). Within EXP-003 that fold is scored on 202,586 rows: 433 rows labelled after 30 Nov are dropped by the uniform test rule, which gives 1.7689.
+- **Daylight-saving time.** 268 October forecasts touch the repeated hour of 25 October; they are left in (`dst_rows_by_month`).
+
+### Folds
+
+| Test week | Validation week | Training weeks | Train rows | Val rows | Test rows | Dropped (label after week) | Best iteration | Fit (s) |
+|---|---|---|---|---|---|---|---|---|
+| 22–30 Sep | 15–21 Sep | 1–7 Sep + 8–14 Sep | 2,811,718 | 1,403,582 | 1,551,336 | 111,981 | 2,343 | 512 |
+| 1–7 Oct | 22–30 Sep | 8–14 Sep + 15–21 Sep | 2,736,678 | 1,551,336 | 641,975 | 101,625 | 2,070 | 407 |
+| 8–14 Oct | 1–7 Oct | 15–21 Sep + 22–30 Sep | 2,954,918 | 641,975 | 718,459 | 0 | 2,838 | 509 |
+| 15–21 Oct | 8–14 Oct | 22–30 Sep + 1–7 Oct | 2,305,292 | 718,459 | 1,310,947 | 0 | 2,207 | 455 |
+| 22–31 Oct | 15–21 Oct | 1–7 Oct + 8–14 Oct | 1,462,059 | 1,310,947 | 1,129,706 | 50,371 | 1,908 | 318 |
+| 1–7 Nov | 22–31 Oct | 8–14 Oct + 15–21 Oct | 2,029,406 | 1,129,706 | 272,643 | 49,662 | 2,998 | 358 |
+| 8–14 Nov | 1–7 Nov | 15–21 Oct + 22–31 Oct | 2,440,653 | 272,643 | 222,037 | 0 | 782 | 109 |
+| 15–21 Nov | 8–14 Nov | 22–31 Oct + 1–7 Nov | 1,452,720 | 222,037 | 176,178 | 0 | 2,217 | 177 |
+| 22–30 Nov | 15–21 Nov | 1–7 Nov + 8–14 Nov | 544,342 | 176,178 | 202,586 | 433 | 1,709 | 77 |
+
+The fold for 1–7 Nov stopped at 2,998 of at most 3,000 rounds, so the cap was close to binding there.
+
+### By month (each month's test weeks pooled)
+
+| | Sep (1 test week) | Oct (4 test weeks) | Nov (4 test weeks) |
+|---|---|---|---|
+| n (forecasts / rides) | 1,551,336 / 150,886 | 3,801,087 / 387,909 | 873,444 / 113,564 |
+| DB forecast MAE | 1.18 [1.16, 1.20] | 1.34 [1.32, 1.35] | 1.91 [1.87, 1.95] |
+| LightGBM MAE | 1.04 [1.02, 1.06] | 1.20 [1.18, 1.21] | 1.76 [1.72, 1.80] |
+| **LightGBM − DB** | **−0.14 [−0.15, −0.14]** | **−0.14 [−0.14, −0.13]** | **−0.15 [−0.16, −0.14]** |
+| Δ RMSE | −0.46 [−0.48, −0.44] | −0.41 [−0.42, −0.40] | −0.54 [−0.56, −0.51] |
+| Δ within ±2 min (points) | −0.4 [−0.4, −0.3] | −0.5 [−0.5, −0.4] | −0.9 [−0.9, −0.8] |
+| Bias: DB → LightGBM | −1.05 → −0.54 | −1.20 → −0.73 | −1.72 → −1.13 |
+
+**LightGBM − DB by horizon:**
+
+| Horizon | Sep | Oct | Nov |
+|---|---|---|---|
+| overdue | +0.01 [+0.01, +0.01] | +0.02 [+0.02, +0.02] | +0.07 [+0.06, +0.07] |
+| 0–15 | +0.01 [+0.01, +0.01] | +0.01 [+0.01, +0.01] | +0.05 [+0.05, +0.05] |
+| 15–30 | +0.01 [+0.01, +0.01] | +0.01 [+0.01, +0.01] | +0.06 [+0.05, +0.06] |
+| 30–60 | +0.01 [+0.01, +0.01] | +0.01 [+0.01, +0.01] | +0.06 [+0.06, +0.06] |
+| 60–120 | +0.007 [+0.006, +0.009] | +0.003 [+0.002, +0.004] | −0.10 [−0.11, −0.09] |
+| 120–240 | −0.40 [−0.41, −0.39] | −0.39 [−0.39, −0.38] | −0.59 [−0.61, −0.56] |
+
+**LightGBM − DB by train category:**
+
+| Category | Sep | Oct | Nov |
+|---|---|---|---|
+| ICE | −0.48 [−0.54, −0.43] | −0.44 [−0.47, −0.41] | −0.77 [−0.84, −0.70] |
+| IC | −0.53 [−0.67, −0.41] | −0.47 [−0.53, −0.41] | −0.85 [−1.05, −0.68] |
+| EC | −0.21 [−0.40, −0.02] | −0.25 [−0.34, −0.16] | −0.62 [−0.87, −0.38] |
+| RE | −0.28 [−0.29, −0.26] | −0.26 [−0.27, −0.25] | −0.28 [−0.30, −0.26] |
+| RB | −0.13 [−0.14, −0.12] | −0.14 [−0.14, −0.13] | −0.13 [−0.15, −0.12] |
+| S | −0.07 [−0.08, −0.07] | −0.07 [−0.07, −0.07] | −0.02 [−0.03, −0.02] |
+| other | −0.25 [−0.30, −0.21] | −0.20 [−0.23, −0.17] | −0.46 [−0.54, −0.39] |
+
+**Secondary slice: age of the latest observation of the ride at *t*** (Amendment 2; reported, not decisive):
+
+| Age | LightGBM − DB, Sep | Oct | Nov | DB MAE, Sep | Oct | Nov |
+|---|---|---|---|---|---|---|
+| none yet | −0.16 [−0.17, −0.16] | −0.16 [−0.16, −0.15] | −0.20 [−0.21, −0.19] | 1.35 | 1.51 | 2.29 |
+| under 2 h | −0.03 [−0.03, −0.02] | −0.03 [−0.03, −0.02] | −0.03 [−0.03, −0.02] | 0.33 | 0.46 | 0.84 |
+| 2–6 h | −0.32 [−0.44, −0.20] | −0.27 [−0.35, −0.19] | −0.59 [−0.78, −0.39] | 1.95 | 3.45 | 7.15 |
+| over 6 h | −0.15 [−0.58, +0.14] (n = 41) | +0.01 [−0.15, +0.14] (n = 111) | no rows | 0.39 | 1.58 | – |
+
+### By test week
+
+| Test week | n (forecasts / rides) | DB forecast MAE | LightGBM MAE | LightGBM − DB |
+|---|---|---|---|---|
+| 22–30 Sep | 1,551,336 / 150,886 | 1.18 [1.16, 1.20] | 1.04 [1.02, 1.06] | −0.14 [−0.15, −0.14] |
+| 1–7 Oct | 641,975 / 58,118 | 0.97 [0.94, 1.00] | 0.89 [0.87, 0.92] | −0.07 [−0.08, −0.07] |
+| 8–14 Oct | 718,459 / 66,171 | 1.11 [1.08, 1.14] | 0.99 [0.96, 1.02] | −0.12 [−0.13, −0.12] |
+| 15–21 Oct | 1,310,947 / 137,276 | 1.21 [1.18, 1.23] | 1.06 [1.04, 1.08] | −0.15 [−0.15, −0.14] |
+| 22–31 Oct | 1,129,706 / 126,344 | 1.84 [1.80, 1.87] | 1.67 [1.64, 1.70] | −0.17 [−0.18, −0.16] |
+| 1–7 Nov | 272,643 / 35,844 | 1.84 [1.78, 1.91] | 1.70 [1.64, 1.77] | −0.14 [−0.15, −0.13] |
+| 8–14 Nov | 222,037 / 28,638 | 1.88 [1.78, 1.98] | 1.82 [1.73, 1.91] | −0.06 [−0.08, −0.05] |
+| 15–21 Nov | 176,178 / 23,544 | 1.99 [1.89, 2.10] | 1.77 [1.68, 1.88] | −0.22 [−0.24, −0.20] |
+| 22–30 Nov | 202,586 / 25,538 | 1.98 [1.89, 2.06] | 1.77 [1.69, 1.85] | −0.21 [−0.23, −0.19] |
+
+### Pooled over the nine test weeks
+
+| | Months weighted equally | Row-weighted (Sep 25 %, Oct 61 %, Nov 14 %) |
+|---|---|---|
+| Persistence MAE | 3.76 [3.73, 3.79] | 3.72 [3.70, 3.74] |
+| DB forecast MAE | 1.48 [1.46, 1.49] | 1.38 [1.36, 1.39] |
+| LightGBM MAE | 1.33 [1.32, 1.35] | 1.24 [1.23, 1.25] |
+| **LightGBM − DB** | **−0.14 [−0.15, −0.14]** | −0.14 [−0.14, −0.14] |
+
+### Secondary: DB and the simple rules on all rows of each month
+
+EXP-001's definitions, every example of each monthly dataset:
+
+| Month | n (forecasts / rides) | Timetable MAE | Persistence MAE | DB forecast MAE | DB within ±2 min | DB bias |
+|---|---|---|---|---|---|---|
+| Sep | 5,878,617 / 600,788 | 4.06 [4.04, 4.09] | 3.65 [3.63, 3.67] | 1.23 [1.21, 1.24] | 88.2 % [88.1, 88.3] | −1.10 [−1.11, −1.08] |
+| Oct | 3,953,083 / 400,406 | 4.15 [4.12, 4.18] | 3.68 [3.66, 3.71] | 1.32 [1.31, 1.34] | 87.4 % [87.3, 87.5] | −1.19 [−1.20, −1.17] |
+| Nov | 923,539 / 119,261 | 4.67 [4.60, 4.75] | 3.86 [3.79, 3.92] | 1.90 [1.86, 1.94] | 84.2 % [84.0, 84.5] | −1.71 [−1.75, −1.67] |
+
+| DB forecast MAE by horizon | Sep | Oct | Nov |
+|---|---|---|---|
+| overdue | 0.11 [0.06, 0.19] | 0.14 [0.10, 0.19] | 0.32 [0.24, 0.40] |
+| 0–15 | 0.01 [0.01, 0.02] | 0.02 [0.01, 0.02] | 0.05 [0.03, 0.06] |
+| 15–30 | 0.02 [0.01, 0.04] | 0.03 [0.02, 0.04] | 0.06 [0.05, 0.07] |
+| 30–60 | 0.03 [0.03, 0.04] | 0.09 [0.08, 0.09] | 0.28 [0.25, 0.30] |
+| 60–120 | 0.22 [0.21, 0.23] | 0.55 [0.53, 0.56] | 2.45 [2.38, 2.51] |
+| 120–240 | 3.02 [2.99, 3.04] | 3.14 [3.11, 3.18] | 4.76 [4.65, 4.88] |
+
+DB's bias is negative in all 54 month-level slices (overall, horizon, train category, day type and ride state in each month).
+
+### Why DB looks so much better in September and October
+
+At 60–120 minutes DB's error is 0.22 min in September and 2.45 in November, while the timetable's is 3.55 and 3.92. [CHECK-DB-EXACT](../../results/CHECK-DB-EXACT.json) shows why. Take arrivals at least 3 minutes off the timetable whose train had not yet left its origin at *t*, one to two hours ahead:
+
+| Month | Rows | DB's forecast equals the delay DB reported later |
+|---|---|---|
+| Sep | 496,417 | 90.1 % |
+| Oct | 351,956 | 78.2 % |
+| Nov | 52,848 | 7.3 % |
+
+For 120–240 min it is 5.6 %, 4.9 % and 0.5 %.
+
+A forecast cannot know the exact delay of a train that has not departed, for nine in ten delayed trains. In September and October the "actual" arrival in the archive is therefore mostly DB's own earlier forecast carried forward, out to two hours. This is FAIL-002's circularity reaching further, not better forecasting ([FAIL-025](../failures/FAIL-025-db-forecast-equals-reported-delay.md)). Its cause, in the archive's collection or in what DB publishes, is not established.
+
+## Analysis
+
+1. **The gain holds in every month and in every test week.** LightGBM lowers the MAE by 0.14 min in September, 0.14 in October and 0.15 in November, all with intervals well below zero. With months weighted equally the gain is −0.14 [−0.15, −0.14]. All nine test weeks show a gain, from −0.06 (8–14 Nov) to −0.22 (15–21 Nov). The 22–30 Nov week reproduces EXP-002 (−0.21). The November weeks that EXP-002 did not test show −0.14, −0.06 and −0.22, so EXP-002's single test week was at the high end of the range.
+2. **The gain is a long-horizon gain.** At 120–240 min it holds in every month (−0.40, −0.39, −0.59). In every bucket below 60 min LightGBM is worse than DB in every month, by +0.01 to +0.07 min: the loss holds as hypothesised.
+3. **60–120 min is mixed, a negative result against the hypothesis.** LightGBM is better there in November (−0.10) but slightly worse in September (+0.007) and October (+0.003). In those months DB's forecast at 60–120 min already equals the later reported arrival for most delayed trains (above), so any correction can only add error. Whether this would hold against an independent measurement of arrivals cannot be tested with this archive.
+4. **Most of the gain is a correction of DB's optimism.** Bias moves from −1.05 to −0.54 (Sep), −1.20 to −0.73 (Oct) and −1.72 to −1.13 (Nov). The gain is largest for long-distance trains: ICE −0.44 to −0.77, IC −0.47 to −0.85. It is smallest for the S-Bahn (−0.02 to −0.07).
+5. **Months are not comparable, even at equal observation age.** Within each age bucket DB's error is lower in September than in November (under 2 h: 0.33 against 0.84; no observation yet: 1.35 against 2.29). So fresher features do not explain the difference. The exactness check points to the labels instead. Month-to-month differences in DB's accuracy are not read as seasonal.
+
+## Failure slices (pooled, row-weighted)
+
+| Slice | n (rows / rides) | LightGBM MAE | DB MAE | LightGBM − DB |
+|---|---|---|---|---|
+| EC | 5,260 / 1,862 | 4.48 | 4.80 | −0.32 [−0.40, −0.23] |
+| Frankfurt Flughafen Fernbahnhof | 5,039 / 4,665 | 4.35 | 4.98 | −0.63 [−0.71, −0.55] |
+| Duisburg Hbf | 3,664 / 3,407 | 4.12 | 5.04 | −0.92 [−1.05, −0.79] |
+| Fulda | 5,475 / 4,993 | 4.04 | 4.67 | −0.63 [−0.70, −0.55] |
+| Dortmund Hbf | 10,438 / 9,693 | 3.91 | 4.45 | −0.54 [−0.60, −0.48] |
+| IC | 32,838 / 4,741 | 3.88 | 4.44 | −0.55 [−0.61, −0.50] |
+| ICE | 132,900 / 23,811 | 3.82 | 4.34 | −0.52 [−0.55, −0.50] |
+
+Long-distance trains and their hubs stay the hardest case for both predictors, as in EXP-001 and EXP-002. Pooled over all weeks, LightGBM is significantly worse than DB in exactly the four buckets below 60 minutes, by 0.02–0.03 min. The only slice whose interval includes zero is the rare "latest observation over 6 h old" (144 rides).
+
+## What this does not show
+
+- **Seasonality.** Months differ in snapshot cadence and, above all, in how often the "actual" arrival is DB's own forecast. Differences between months say more about the archive than about autumn.
+- **An independent ground truth.** Labels are DB-reported arrivals. In September and October they coincide with DB's forecast out to two hours for most delayed trains.
+- **Robustness to the training window.** Only the sliding window of two weeks was run (Amendment 1); an expanding window was not.
+- **Seed variation.** One seed per fold. EXP-002's seeds differed by 0.003 min.
+- **Winter, the December timetable change, or live serving.**
+- **Exact intervals.** Rides on the same day share weather and disruptions, so the intervals are somewhat optimistic.
+
+## Decision
+
+- **The claim that LightGBM beats DB is upheld for September to November 2026.** The README reports it per month: −0.14, −0.14 and −0.15 min, positive in all nine test weeks.
+- **The claim is limited to horizons of two hours and more.** Between one and two hours the result depends on the month, which is a pre-registered negative result. Below one hour DB wins in every month. A horizon gate that keeps DB's forecast below 120 minutes (not 60, as EXP-002 suggested) is the obvious next test; it has not been run.
+- **Month comparisons of DB's own accuracy stay descriptive and are flagged** in the write-up, the data card and [FAIL-025](../failures/FAIL-025-db-forecast-equals-reported-delay.md).

@@ -10,6 +10,8 @@
 | Backfill, inspect + build dataset (2026-09, 2026-10) | Laptop | DuckDB `memory_limit=4GB`, 4 threads | Download of both months (6 files, 3.1 GB) 103 s. Inspect 30–32 s, build 41–59 s per month; peak RSS measured with `/usr/bin/time -l`: inspect 5.20 GB (Sep) and 5.98 GB (Oct), build 5.00 GB (Sep) and 5.21 GB (Oct). No spill to `duckdb_tmp` |
 | EXP-001 | Laptop | NumPy | About 12 s including 1,000 bootstrap replicates |
 | EXP-002 | Laptop | LightGBM single-threaded (built without OpenMP, [ADR-0007](adr/0007-tooling.md)) | 11 LightGBM fits; wall time in `results/EXP-002.json` |
+| EXP-003 | Laptop | LightGBM single-threaded | 9 folds on 0.5–3.0 million training rows, 77–512 s per fold; wall time 3,076 s. Peak RSS 6.84 GB, over the 6 GB budget ([FAIL-024](failures/FAIL-024-exp003-over-memory-budget.md)); evaluation frames narrowed afterwards |
+| EXP-003 reproduction check | Laptop | LightGBM single-threaded | 76 s, peak RSS 0.89 GB |
 | CI | GitHub Actions `ubuntu-latest` | 4 vCPU | About 4.5 min including the LightGBM source build |
 | GNN training (stage 3) | Planned: local GPU, sweeps on AWS spot | — | Not yet run |
 

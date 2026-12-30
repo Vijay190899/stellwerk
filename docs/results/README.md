@@ -11,6 +11,9 @@ Every number in the README, the experiment records and the cards comes from one 
 | [DATASET-2026-09.json](../../results/DATASET-2026-09.json), [DATASET-2026-10.json](../../results/DATASET-2026-10.json) | Dataset builds of September and October with the November split rule | `uv run stellwerk build-dataset --months 2026-09` (and `2026-10`) | `7752291` |
 | [EXP-001.json](../../results/EXP-001.json) | How good is DB's own forecast: timetable, persistence, DB on all weeks and on test weeks; slices; reweighting check | `uv run stellwerk exp001 --dataset data/work/snapshots-2026-11.parquet` | `72c8ddb` |
 | [EXP-002.json](../../results/EXP-002.json) | Can LightGBM beat DB: selection on validation, three seeds on test, paired differences, slices, 80 % intervals, feature importance | `uv run stellwerk exp002 --dataset data/work/snapshots-2026-11.parquet` | `72c8ddb` |
+| [EXP-003.json](../../results/EXP-003.json) | Week-level blocked CV, Sep–Nov: folds, DB and baselines on all rows per month, LightGBM vs DB per week, per month and pooled (equal-weight and row-weighted), the pre-registered decision | `uv run stellwerk exp003` | `2029928` |
+| [EXP-003-REPRO.json](../../results/EXP-003-REPRO.json) | Pass/fail: EXP-003's last fold reproduces EXP-002's seed-0 model on EXP-002's test rows | `uv run stellwerk exp003-repro` | `f7d0219` |
+| [CHECK-DB-EXACT.json](../../results/CHECK-DB-EXACT.json) | How often DB's forecast already equals its later reported delay, by month, horizon and ride state (FAIL-025) | `uv run stellwerk check-db-exact` | `786c57b` |
 
 Commits `c5e65b7` and `72c8ddb` differ only in documentation; `make dataset eval` ran as one pipeline across them.
 

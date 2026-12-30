@@ -22,3 +22,5 @@ Every real failure met while building Stellwerk: bugs, wrong assumptions about t
 | [016](FAIL-016-stale-dataset-fingerprint.md) | Four documents quoted the fingerprint of a superseded dataset | documentation error | no (numbers unchanged) |
 | [017](FAIL-017-november-split-for-every-month.md) | `build-dataset` used November's split for every month | bug | no (caught before the run; would have given empty datasets) |
 | [018](FAIL-018-months-differ-in-snapshot-cadence.md) | The pre-registered cross-validation assumed months of similar size | wrong data assumption | **yes** (November folds; caught before any training) |
+| [024](FAIL-024-exp003-over-memory-budget.md) | EXP-003 peaked at 6.84 GB, over the 6 GB memory budget | performance | no |
+| [025](FAIL-025-db-forecast-equals-reported-delay.md) | In September and October, DB's forecast 1–2 h ahead equals its later reported delay | wrong data assumption (label circularity) | **yes** (month comparisons; caught before publishing) |
