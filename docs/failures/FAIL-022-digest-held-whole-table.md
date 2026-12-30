@@ -15,12 +15,12 @@ Watching the process's resident memory (`ps`) during the run, as the compute not
 
 ## Root cause
 
-`stellwerk.features.digest` was written and tested on November (923,539 rows). It read the whole Parquet file into Arrow, sorted a full copy of the table, and turned every string column into Python strings to hash them. September and October have 5.9 and 4.0 million rows ([DATASET-2026-09](../../results/DATASET-2026-09.json), [DATASET-2026-10](../../results/DATASET-2026-10.json)), four and six times November, because piebro snapshotted those months more often.
+`stellwerk.features.digest` was written and tested on November (923,539 rows). It read the whole Parquet file into Arrow, sorted a full copy of the table, and turned every string column into Python strings to hash them. September and October have 5.9 and 4.0 million rows ([DATASET-2026-09](../../results/DATASET-2026-09.json), [DATASET-2026-10](../../results/DATASET-2026-10.json)), six and four times November, because piebro snapshotted those months more often.
 
 ## Fix
 
 - The digest now sorts only the key columns (`t`, `id`), then reads, reorders and hashes one column at a time, and hashes string columns straight from their Arrow offset and data buffers. Its values are unchanged: the golden digests recorded before the change still match.
-- A trial run of September with the new digest still peaked at 3.0 GB, because DuckDB keeps memory it has freed until its process ends. `stellwerk golden` therefore builds each month in a separate process and digests the result in the parent.
+- A trial run of September with the new digest still peaked at 3.0 GB, because DuckDB and Arrow keep memory they have freed until their process ends. `stellwerk golden` therefore runs every build and every digest in a process of its own, one after the other, and the coordinating process only collects their results.
 
 ## Prevention
 
