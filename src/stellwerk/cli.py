@@ -12,6 +12,7 @@ import sys
 import threading
 from collections.abc import Callable, Sequence
 from pathlib import Path
+from typing import Any
 
 from stellwerk import log as slog
 from stellwerk.errors import StellwerkError
@@ -250,6 +251,92 @@ def _cmd_exp002(args: argparse.Namespace, run_id: str) -> int:
     return 0
 
 
+def _cmd_exp003(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp003
+
+    exp003.run(
+        args.datasets,
+        args.results,
+        args.predictions,
+        n_boot=args.n_boot,
+        command=_command_line(),
+        track=not args.no_mlflow,
+    )
+    log.info("EXP-003 done", extra={"run_id": run_id})
+    return 0
+
+
+def _cmd_exp003_repro(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp003
+
+    out = exp003.reproduce_exp002(args.dataset, args.results, command=_command_line())
+    log.info("EXP-003 reproduction check", extra={"run_id": run_id, "pass": out["pass"]})
+    return 0 if out["pass"] else 1
+
+
+def _cmd_exp004(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp004
+
+    exp004.run(
+        args.datasets,
+        args.results,
+        args.predictions,
+        n_boot=args.n_boot,
+        command=_command_line(),
+        track=not args.no_mlflow,
+    )
+    log.info("EXP-004 done", extra={"run_id": run_id})
+    return 0
+
+
+def _cmd_check_db_exact(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import checks
+
+    checks.db_exact(args.datasets, args.results, command=_command_line())
+    log.info("DB exactness check written", extra={"run_id": run_id})
+    return 0
+
+
+def _add_cv_commands(sub: Any) -> None:
+    """EXP-003, EXP-004, the EXP-002 reproduction check and the DB-exactness check."""
+    cv_months = [f"data/work/snapshots-2026-{m}.parquet" for m in ("09", "10", "11")]
+    for name, handler, text in (
+        (
+            "exp003",
+            _cmd_exp003,
+            "EXP-003: does the gain over DB hold from Sep to Nov? (blocked CV)",
+        ),
+        ("exp004", _cmd_exp004, "EXP-004: LightGBM without DB's forecast, on EXP-003's folds"),
+    ):
+        p = sub.add_parser(name, help=text)
+        p.add_argument("--datasets", type=Path, nargs="+", default=[Path(x) for x in cv_months])
+        p.add_argument(
+            "--predictions",
+            type=Path,
+            default=Path("data/work/exp003-predictions.parquet"),
+            help="EXP-003 writes its per-row test predictions here; EXP-004 reads them",
+        )
+        p.add_argument("--results", type=Path, default=Path("results"))
+        p.add_argument("--n-boot", type=int, default=1000)
+        p.add_argument("--no-mlflow", action="store_true")
+        p.set_defaults(handler=handler)
+
+    r = sub.add_parser(
+        "exp003-repro", help="check that EXP-003's last fold reproduces EXP-002's seed-0 model"
+    )
+    r.add_argument("--dataset", type=Path, default=Path("data/work/snapshots-2026-11.parquet"))
+    r.add_argument("--results", type=Path, default=Path("results"))
+    r.set_defaults(handler=_cmd_exp003_repro)
+
+    c = sub.add_parser(
+        "check-db-exact", help="how often DB's forecast already equals its later reported delay"
+    )
+    months = [f"data/work/snapshots-2026-{m}.parquet" for m in ("09", "10", "11")]
+    c.add_argument("--datasets", type=Path, nargs="+", default=[Path(x) for x in months])
+    c.add_argument("--results", type=Path, default=Path("results"))
+    c.set_defaults(handler=_cmd_check_db_exact)
+
+
 def _add_feature_commands(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
     """``golden`` and ``parity``: the checks of the source-neutral feature module (ADR-0012)."""
     g = sub.add_parser(
@@ -403,6 +490,8 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--n-boot", type=int, default=1000)
         p.add_argument("--no-mlflow", action="store_true")
         p.set_defaults(handler=handler)
+
+    _add_cv_commands(sub)
     return parser
 
 

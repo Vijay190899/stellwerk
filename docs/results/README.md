@@ -16,6 +16,10 @@ Every number in the README, the experiment records and the cards comes from one 
 | [EXP-006.json](../../results/EXP-006.json) | Ride mapping DB to gtfs.de: whole day 2026-12-17 and the 30-minute live overlap, precision on later stops, reported times, what the sources offer as identifiers | `uv run stellwerk exp006` | `71c68a5` |
 | [EXP-001.json](../../results/EXP-001.json) | How good is DB's own forecast: timetable, persistence, DB on all weeks and on test weeks; slices; reweighting check | `uv run stellwerk exp001 --dataset data/work/snapshots-2026-11.parquet` | `72c8ddb` |
 | [EXP-002.json](../../results/EXP-002.json) | Can LightGBM beat DB: selection on validation, three seeds on test, paired differences, slices, 80 % intervals, feature importance | `uv run stellwerk exp002 --dataset data/work/snapshots-2026-11.parquet` | `72c8ddb` |
+| [EXP-003.json](../../results/EXP-003.json) | Week-level blocked CV, Sep–Nov: folds, DB and baselines on all rows per month, LightGBM vs DB per week, per month and pooled (equal-weight and row-weighted), the pre-registered decision | `uv run stellwerk exp003` | `2029928` |
+| [EXP-003-REPRO.json](../../results/EXP-003-REPRO.json) | Pass/fail: EXP-003's last fold reproduces EXP-002's seed-0 model on EXP-002's test rows | `uv run stellwerk exp003-repro` | `f7d0219` |
+| [CHECK-DB-EXACT.json](../../results/CHECK-DB-EXACT.json) | How often DB's forecast already equals its later reported delay, by month, horizon and ride state (FAIL-025) | `uv run stellwerk check-db-exact` | `786c57b` |
+| [EXP-004.json](../../results/EXP-004.json) | LightGBM without DB's forecast on EXP-003's folds: paired differences to DB, persistence and the full model per week, month and pooled; share of the gain over persistence that needs no DB forecast; the pre-registered decision | `uv run stellwerk exp004` | `f7d0219` |
 
 Commits `c5e65b7` and `72c8ddb` differ only in documentation; `make dataset eval` ran as one pipeline across them.
 
@@ -31,6 +35,7 @@ All figures are rendered by `make figures` (`stellwerk.reporting.figures`) from 
 | [data-label-funnel.svg](../../assets/data-label-funnel.svg) | README; linked from DATA_CARD | Only a third of forecasts can be scored against an observed arrival (FAIL-002) | `DATASET-2026-11.json` `counts`, `INSPECT-2026-11.json` `checks` |
 | [results-exp001-slices.svg](../../assets/results-exp001-slices.svg) | EXP-001 | DB's forecast is worst for long-distance trains and at their hubs | `EXP-001.json`, `all_weeks` category and hub slices |
 | [model-feature-importance.svg](../../assets/model-feature-importance.svg) | MODEL_CARD | Station, horizon and train type carry most of the model's gain | `EXP-002.json`, `feature_importance_seed0` |
+| [results-exp003-weeks.svg](../../assets/results-exp003-weeks.svg) | README; EXP-003 | LightGBM beats DB's forecast in all nine test weeks, September to November (paired ΔMAE per month and week; FAIL-025 caveat in the footnote) | `EXP-003.json`, `by_month`, `by_week`, `pooled_equal_weight` |
 
 House style: 960-wide canvas with its own dark background; title states the finding, subtitle gives the measure, n and the CI method, footer names the source file, code version and data month; one type scale (20/14/13/12); estimates are points with capped 95 % CI whiskers (hidden, and said so, when narrower than the marker); each predictor keeps one colour and marker shape in every figure (DB green diamond, LightGBM amber triangle, timetable blue circle, persistence orange square).
 

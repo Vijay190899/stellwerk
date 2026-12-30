@@ -7,7 +7,7 @@ CV_MONTHS ?= 2026-09 2026-10 2026-11
 DURATION ?= 1800
 RUN := uv run
 
-.PHONY: help setup lint format test data dataset cv-data golden parity eval figures tables collect all clean-work
+.PHONY: help setup lint format test data dataset cv-data golden parity eval cv figures tables collect all clean-work
 
 help:  ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -50,6 +50,12 @@ parity:  ## replay the live archive through both feature adapters (piebro, GTFS-
 eval:  ## EXP-001 (DB forecast) and EXP-002 (LightGBM), results/*.json + MLflow
 	$(RUN) stellwerk exp001 --dataset data/work/snapshots-$(MONTHS).parquet
 	$(RUN) stellwerk exp002 --dataset data/work/snapshots-$(MONTHS).parquet
+
+cv:  ## EXP-003 (week-level blocked CV, Sep-Nov) then EXP-004 (without DB's forecast)
+	$(RUN) stellwerk exp003 --datasets $(foreach m,$(CV_MONTHS),data/work/snapshots-$(m).parquet)
+	$(RUN) stellwerk exp003-repro --dataset data/work/snapshots-2026-11.parquet
+	$(RUN) stellwerk check-db-exact --datasets $(foreach m,$(CV_MONTHS),data/work/snapshots-$(m).parquet)
+	$(RUN) stellwerk exp004 --datasets $(foreach m,$(CV_MONTHS),data/work/snapshots-$(m).parquet)
 
 figures:  ## render assets/results-*.svg from the committed results JSON
 	$(RUN) python -m stellwerk.reporting.figures --results results --out assets

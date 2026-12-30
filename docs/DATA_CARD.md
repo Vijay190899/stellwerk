@@ -98,8 +98,9 @@ The archive was snapshotted more often in September and October than in November
 6. **Cancellations** are excluded from the regression target.
 7. **Three months, one timetable period.** Stage-1 results use September to November 2026, all before the timetable change of 13/14 December 2026. December 2026 is not complete yet and has not been backfilled.
 8. **Snapshot cadence changes between months** (see above). Label observability ranges from 41.1 % of forecast stops in November to 86.0 % in September.
-9. **Daylight-saving time.** Clocks went back on 25 October 2026 (03:00 CEST to 02:00 CET). Timestamps are naive local time, so a horizon or delay that spans the ambiguous hour is off by up to 60 minutes. This is not corrected. The rows affected are few and are counted in EXP-003.
+9. **Daylight-saving time.** Clocks went back on 25 October 2026 (03:00 CEST to 02:00 CET). Timestamps are naive local time, so a horizon or delay that spans the ambiguous hour is off by up to 60 minutes. This is not corrected: 268 of October's 3,953,083 examples touch the repeated hour ([EXP-003](../results/EXP-003.json), `dst_rows_by_month`).
 10. **Hubs are computed per month** from that month's timetable. The 20 stations with most long-distance arrivals per day change slightly between months.
+11. **The "actual" arrival is DB's forecast more often in September and October.** For delayed trains that had not yet departed, DB's forecast one to two hours ahead equals the delay DB later reported for 90.1 % (September) and 78.2 % (October) of forecasts, against 7.3 % in November ([CHECK-DB-EXACT](../results/CHECK-DB-EXACT.json), [FAIL-025](failures/FAIL-025-db-forecast-equals-reported-delay.md)). DB's accuracy is therefore not comparable between months.
 
 ## Built datasets ([09](../results/DATASET-2026-09.json), [10](../results/DATASET-2026-10.json), [11](../results/DATASET-2026-11.json))
 

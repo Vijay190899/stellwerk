@@ -1,0 +1,68 @@
+{
+ "check": "EXP-003's last fold reproduces EXP-002's seed-0 model",
+ "fold": {
+  "test_week": "2026-11-22",
+  "test_label": "22\u201330 Nov",
+  "month": "2026-11",
+  "val_week": "2026-11-15",
+  "train_weeks": [
+   "2026-11-01",
+   "2026-11-08"
+  ]
+ },
+ "checks_observed_vs_expected": {
+  "train_rows": [
+   544342,
+   544342
+  ],
+  "val_rows": [
+   176178,
+   176178
+  ],
+  "test_rows": [
+   203019,
+   203019
+  ],
+  "best_iteration": [
+   1709,
+   1709
+  ],
+  "test_mae_4dp": [
+   1.7686,
+   1.7686
+  ]
+ },
+ "pass": true,
+ "test_mae": 1.7686,
+ "dataset": {
+  "path": "data/work/snapshots-2026-11.parquet",
+  "fingerprint": "sha256:2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948"
+ },
+ "provenance": {
+  "command": "stellwerk exp003-repro",
+  "git_sha": "f7d02198bcdb603742c725e2a23e04fd2e5fe78b",
+  "created_at": "2026-12-30T20:28:40+00:00",
+  "seed": 0,
+  "data": {
+   "dataset": "sha256:2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948"
+  },
+  "hardware": {
+   "platform": "macOS-26.3.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "processor": "arm",
+   "cpu_count": 10,
+   "python": "3.12.16",
+   "cpu": "Apple M5",
+   "memory_gb": 16.0
+  },
+  "packages": {
+   "duckdb": "2.0.1",
+   "polars": "2.2.0",
+   "numpy": "2.5.5",
+   "lightgbm": "4.7.0",
+   "pyarrow": "26.0.1",
+   "mlflow-skinny": "3.18.2"
+  },
+  "wall_time_s": 75.8
+ }
+}

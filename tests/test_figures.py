@@ -134,6 +134,31 @@ def fixture_results(root: Path) -> Path:
             "provenance": {"git_sha": "fff0000"},
         },
     )
+    key = "lightgbm - db_forecast"
+
+    def cv_block(v: float, half: float, rides: int) -> dict[str, Any]:
+        return {"n_rows": rides * 9, "n_rides": rides, "metrics": {key: {"mae": _m(v, half)}}}
+
+    weeks = ["2026-09-22", *(f"2026-10-{d:02d}" for d in (1, 8, 15, 22))]
+    weeks += [f"2026-11-{d:02d}" for d in (1, 8, 15, 22)]
+    write_results(
+        root / "EXP-003.json",
+        {
+            "weeks": {w: f"week {w[-2:]}/{w[5:7]}" for w in weeks},
+            "by_month": {
+                m: {"overall": cv_block(-0.2 - i / 10, 0.02, 9000)}
+                for i, m in enumerate(("2026-09", "2026-10", "2026-11"))
+            },
+            # The second week's interval is narrower than the marker and must not be drawn.
+            "by_week": {
+                w: {"overall": cv_block(-0.25 + i / 40, 0.001 if i == 1 else 0.05, 3000)}
+                for i, w in enumerate(weeks)
+            },
+            "pooled_equal_weight": {"overall": {"mae_difference": {key: _m(-0.3, 0.03)}}},
+            "pooled_row_weighted": {"result": {"overall": {"n_rows": 123456, "n_rides": 7890}}},
+            **prov,
+        },
+    )
     return root
 
 
@@ -204,6 +229,9 @@ def test_fixture_figures_meet_the_house_style(tmp_path: Path) -> None:
     )  # off-scale chevrons
     assert "Frankfurt (M) Flughafen Fernbf" in svgs["results-exp001-slices.svg"]
     assert "no difference" in svgs["results-exp002-delta.svg"]
+    weeks = svgs["results-exp003-weeks.svg"]
+    assert "September (1 test week)" in weeks and "November (4 test weeks)" in weeks
+    assert "All, months weighted equally" in weeks and "2026-09 to 2026-11 data" in weeks
     assert "nominal 80 %" in svgs["results-exp002-coverage.svg"]
     assert "no snapshot after arrival" in svgs["data-label-funnel.svg"]
     assert "code abc1234" in horizon and "(code fff0000)" in svgs["data-label-funnel.svg"]
