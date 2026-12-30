@@ -21,3 +21,4 @@ Every real failure met while building Stellwerk: bugs, wrong assumptions about t
 | [015](FAIL-015-provenance-read-at-end-of-run.md) | Provenance read the git SHA at the end of a run | reproducibility bug | no (would have mislabelled results) |
 | [016](FAIL-016-stale-dataset-fingerprint.md) | Four documents quoted the fingerprint of a superseded dataset | documentation error | no (numbers unchanged) |
 | [019](FAIL-019-station-mean-depended-on-row-order.md) | The station mean of predicted delay depended on row order (floating-point sum) | bug (determinism, train/serve skew) | no (caught by the parity test; the datasets are unchanged) |
+| [021](FAIL-021-gtfs-feeds-reuse-route-ids.md) | The two rail feeds reuse route and service ids for different routes and calendars | wrong data assumption | no (caught before first use) |

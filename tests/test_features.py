@@ -118,6 +118,9 @@ def test_static_tables_keep_feeds_apart(live: tuple[list[Path], list[str]]) -> N
         "SELECT feed, route_short_name FROM gtfs_routes WHERE route_id = 'r1' ORDER BY feed"
     ).fetchall()
     assert routes == [("fv_free", "ICE 23"), ("rv_free", "RE1")]
+    overlap = gtfs_tables.id_overlap(zips)
+    assert overlap["routes"] == {"ids": 3, "shared": 1, "shared_and_different": 1}
+    assert overlap["stops"]["shared"] == 7 and overlap["stops"]["shared_and_different"] == 0
     running = {
         day: sorted(
             r[0]

@@ -356,6 +356,7 @@ def run(
         "question": "Do equivalent events give identical features through both adapters?",
         "archive": {"files": len(files), "first_feed_ts_local": str(first), "last": str(last)},
         "static_feeds": {p.name: file_fingerprint(p) for p in zips},
+        "static_id_overlap": gtfs_tables.id_overlap(zips),
         "modes": modes,
         "identical": all(m["identical"] for m in modes.values()),
         "provenance": provenance(

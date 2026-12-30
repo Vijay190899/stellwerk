@@ -196,3 +196,30 @@ def local_time_sql(service_date: str, seconds: str) -> str:
     noon = f"timezone('Europe/Berlin', CAST({service_date} AS TIMESTAMP) + INTERVAL 12 HOUR)"
     instant = f"({noon} - INTERVAL 12 HOUR + to_seconds({seconds}))"
     return f"CAST(timezone('Europe/Berlin', {instant}) AS TIMESTAMP_NS)"
+
+
+def id_overlap(zips: Iterable[Path]) -> dict[str, dict[str, int]]:
+    """For each file, ids shared by several feeds and how many of them differ in content.
+
+    The check behind FAIL-021: stop ids are shared with identical rows, route and service ids
+    are reused for different things.
+    """
+    keys = {"stops.txt": "stop_id", "routes.txt": "route_id", "calendar.txt": "service_id",
+            "trips.txt": "trip_id"}  # fmt: skip
+    out: dict[str, dict[str, int]] = {}
+    for name, key in keys.items():
+        seen: dict[str, dict[str, str]] = {}
+        shared: set[str] = set()
+        differ: set[str] = set()
+        for path in sorted(zips):
+            with zipfile.ZipFile(path) as zf:
+                rows = _read(zf, name).to_pylist()
+            for row in rows:
+                first = seen.setdefault(row[key], row)
+                if first is not row:
+                    shared.add(row[key])
+                    if first != row:
+                        differ.add(row[key])
+        out[name.removesuffix(".txt")] = {"ids": len(seen), "shared": len(shared),
+                                          "shared_and_different": len(differ)}  # fmt: skip
+    return out
