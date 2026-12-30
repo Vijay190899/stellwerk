@@ -358,3 +358,99 @@ def test_exp005_end_to_end(tmp_path: Path) -> None:
     assert follow["map"]["digest"] == out["map"]["digest"]
     assert set(follow["check"]["by_method"]) == set(sm.SERVED_METHODS)
     assert follow["withheld"]["stop_share_lost"] >= 0
+
+
+def _ride_fixture(tmp_path: Path) -> Any:
+    from stellwerk.mapping import rides
+
+    con = connect()
+    gtfs_tables.load(con, synthetic_live.write_static(tmp_path / "static"))
+    plan_rows = _plan_rows()
+
+    # a second RE from Cstadt at 08:00 on another route (a twin of t2 at the origin), a ride
+    # whose origin is missing, and one with no gtfs.de candidate
+    def row(sid: str, eva: str, pd_: str | None, pa_: str | None = None) -> dict[str, Any]:
+        ride, _, idx = sid.rpartition("-")
+        return {
+            "stop_id": sid, "ride_key": ride, "idx": int(idx), "eva": eva, "station_name": eva,
+            "category_label": "RE", "train_number": "2", "line": None,
+            "pa": datetime.fromisoformat(pa_) if pa_ else None,
+            "pd": datetime.fromisoformat(pd_) if pd_ else None,
+        }  # fmt: skip
+
+    plan_rows += [
+        row("t9-2612170600-2", "00000004", "2026-12-17 06:20", "2026-12-17 06:19"),
+        row("t8-2612171200-1", "00000003", "2026-12-17 12:00"),
+        row("t8-2612171200-2", "00000004", None, "2026-12-17 12:20"),
+    ]
+    plan = tmp_path / "plan.parquet"
+    pq.write_table(pa.Table.from_pylist(plan_rows, schema=raw.PLAN_SCHEMA), plan)
+    tt.db_calls(con, str(plan), date(2026, 12, 17))
+    tt.gtfs_calls(con, date(2026, 12, 17), sm.clusters(sm.Parents.load(con)))
+    con.execute(
+        "CREATE TABLE eva_cluster AS SELECT * FROM (VALUES ('00000001', 'P1', 'name+coord'), "
+        "('00000003', 'P3', 'name+coord'), ('00000004', 'P4', 'coord')) v(eva, cluster, method)"
+    )
+    rides.keys(con)
+    rides.match(con)
+    rides.check(con)
+    return con
+
+
+def test_ride_matching_and_check(tmp_path: Path) -> None:
+    from stellwerk.mapping import rides
+
+    con = _ride_fixture(tmp_path)
+    status = dict(con.execute("SELECT ride_key, status FROM ride_status").fetchall())
+    assert status["t2-2612170800"] == "matched"
+    assert status["t9-2612170600"] == "no key: origin not in plan"
+    assert status["t8-2612171200"] == "no candidate"
+    (verdict, comparable, agreeing) = con.execute(
+        "SELECT verdict, comparable, agreeing FROM ride_check WHERE ride_key = 't2-2612170800'"
+    ).fetchall()[0]
+    assert (verdict, comparable, agreeing) == ("confirmed", 2, 2)
+    assert rides.coupled(con) == 0
+    from stellwerk.experiments import exp006
+
+    a = exp006.part_a(con)
+    assert a["status"]["matched"] == 1 and a["precision"]["evidence"] == "insufficient evidence"
+    assert exp006.decide(a, {"precision": exp006.precision(0, 0)})["decision"] == (
+        "insufficient evidence"
+    )
+    good = {"precision": exp006.precision(40, 0), "matched_share_of_keyed": 0.9}
+    assert exp006.decide(good, {"precision": exp006.precision(1, 1)})["decision"] == "accepted"
+    bad = {"precision": exp006.precision(40, 0), "matched_share_of_keyed": 0.5}
+    assert exp006.decide(bad, {"precision": exp006.precision(40, 0)})["decision"] == "not accepted"
+
+
+def test_exp006_end_to_end(tmp_path: Path) -> None:
+    zips = synthetic_live.write_static(tmp_path / "static")
+    archive = synthetic_live.write_archive(tmp_path / "live")
+    processed = tmp_path / "processed.parquet"
+    pq.write_table(
+        pa.table({"eva": ["00000001", "00000003", "00000004"],
+                  "station_name": ["Aheim Hbf", "Cstadt", "Dburg"]}),
+        processed,
+    )  # fmt: skip
+    parsed = tmp_path / "parsed"
+    parsed.mkdir()
+    pq.write_table(pa.Table.from_pylist(_plan_rows(), schema=raw.PLAN_SCHEMA),
+                   parsed / "db-plan-2026-12-17.parquet")  # fmt: skip
+    pq.write_table(pa.Table.from_pylist([], schema=raw.CHANGES_SCHEMA),
+                   parsed / "db-changes-2026-12-17.parquet")  # fmt: skip
+    pq.write_table(pa.Table.from_pylist([], schema=raw.STATIONS_SCHEMA),
+                   parsed / "stada-2026-12-17.parquet")  # fmt: skip
+    rawdir = tmp_path / "raw"
+    rawdir.mkdir()
+    (rawdir / "raw_manifest.json").write_text(json.dumps({"files": []}))
+    results = tmp_path / "results"
+    args = ["exp006", "--processed", str(processed), "--raw", str(rawdir), "--parsed", str(parsed),
+            "--static", *map(str, zips), "--archive", str(archive), "--run", "run-1",
+            "--probe", str(tmp_path / "none.pb"), "--results", str(results),
+            "--work", str(tmp_path / "work")]  # fmt: skip
+    assert cli.main(args) == 0
+    out = json.loads((results / "EXP-006.json").read_text())
+    assert out["sources"]["trips_txt_columns"]["fv_free"] == ["route_id", "service_id", "trip_id"]
+    assert out["part_a_whole_day"]["status"]["matched"] == 1
+    assert out["part_b_live_overlap"]["live_trains"] == 4  # T1, T2, T3 and T9 (not static)
+    assert out["decision"]["decision"] == "insufficient evidence"

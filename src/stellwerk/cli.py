@@ -167,6 +167,26 @@ def _cmd_exp005(args: argparse.Namespace, run_id: str) -> int:
     return 0
 
 
+def _cmd_exp006(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp006
+
+    exp006.run(
+        [str(p) for p in args.processed],
+        args.raw,
+        args.parsed,
+        args.static,
+        args.archive,
+        args.run,
+        args.probe,
+        args.results,
+        args.work,
+        args.day,
+        _command_line(),
+    )
+    log.info("EXP-006 done", extra={"run_id": run_id})
+    return 0
+
+
 def _cmd_exp005_followup(args: argparse.Namespace, run_id: str) -> int:
     from stellwerk.experiments import exp005
 
@@ -304,6 +324,24 @@ def _add_mapping_commands(sub: argparse._SubParsersAction[argparse.ArgumentParse
         e.add_argument("--day", type=day, default=default_day)
         e.add_argument("--no-mlflow", action="store_true")
         e.set_defaults(handler=handler)
+
+    x = sub.add_parser("exp006", help="EXP-006: ride mapping DB to gtfs.de, day and live overlap")
+    x.add_argument(
+        "--processed",
+        type=Path,
+        nargs="+",
+        default=[Path("data/raw/piebro/monthly_processed_data/data-2026-11.parquet")],
+    )
+    x.add_argument("--raw", type=Path, default=Path("data/raw/piebro_raw"))
+    x.add_argument("--parsed", type=Path, default=Path("data/work/mapping"))
+    x.add_argument("--static", type=Path, nargs="+", default=static)
+    x.add_argument("--archive", type=Path, default=Path("data/live/stop_time_updates"))
+    x.add_argument("--run", default="20261217T215718Z-efc1113c", help="collector run id")
+    x.add_argument("--probe", type=Path, default=Path("data/live/probe/sample.pb"))
+    x.add_argument("--results", type=Path, default=Path("results"))
+    x.add_argument("--work", type=Path, default=Path("data/work/mapping"))
+    x.add_argument("--day", type=day, default=date(2026, 12, 17))
+    x.set_defaults(handler=_cmd_exp006)
 
 
 def build_parser() -> argparse.ArgumentParser:
