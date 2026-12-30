@@ -20,3 +20,5 @@ Every real failure met while building Stellwerk: bugs, wrong assumptions about t
 | [014](FAIL-014-operator-brand-as-train-type.md) | 43 % of examples fell into the train category "other" | wrong data assumption | **yes** (train-type slices) |
 | [015](FAIL-015-provenance-read-at-end-of-run.md) | Provenance read the git SHA at the end of a run | reproducibility bug | no (would have mislabelled results) |
 | [016](FAIL-016-stale-dataset-fingerprint.md) | Four documents quoted the fingerprint of a superseded dataset | documentation error | no (numbers unchanged) |
+| [017](FAIL-017-november-split-for-every-month.md) | `build-dataset` used November's split for every month | bug | no (caught before the run; would have given empty datasets) |
+| [018](FAIL-018-months-differ-in-snapshot-cadence.md) | The pre-registered cross-validation assumed months of similar size | wrong data assumption | **yes** (November folds; caught before any training) |
