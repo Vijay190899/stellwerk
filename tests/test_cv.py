@@ -17,6 +17,7 @@ from stellwerk.evaluation.report import EvalConfig
 from stellwerk.experiments import cv, exp003, exp004
 from stellwerk.experiments.common import DatasetHandle
 from stellwerk.models import gbm
+from stellwerk.reporting import tables
 
 MONTHS = ("2026-09", "2026-10", "2026-11")
 
@@ -230,6 +231,11 @@ def test_exp003_and_exp004_run_end_to_end(
     assert set(out4["share_of_gain_over_persistence_without_db"]["by_month"]) == set(MONTHS)
     pair = out4["other_pairs"]["lightgbm_no_db - lightgbm_full"]["by_month"]["2026-11"]
     assert "lightgbm_no_db - lightgbm_full" in pair["overall"]["metrics"]
+
+    # make tables renders both experiments from the results files.
+    rendered = tables.render(results)
+    assert "## EXP-003, decision" in rendered and "## EXP-004, decision" in rendered
+    assert "| Sep | Oct | Nov |" in rendered and "22–30 Nov" in rendered
 
     # A changed predictions file is refused.
     pl.read_parquet(preds).head(5).write_parquet(preds)
