@@ -111,7 +111,7 @@ def run(
         )
         fold_info.append(info)
         parts.append(
-            cv.with_slices(test).with_columns(
+            cv.narrow(test).with_columns(
                 pl.lit(fold.test.key).alias("week"), pl.Series(NO_DB, pred)
             )
         )

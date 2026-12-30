@@ -50,7 +50,9 @@ def month_baselines(
     handle: DatasetHandle, config: EvalConfig
 ) -> tuple[dict[str, Any], dict[str, Any], int]:
     """EXP-001's predictors on every row of one monthly dataset, plus the DST exposure count."""
-    frame = cv.scan([handle.path]).collect()
+    cols = ["ride_key", "t", "pa", "label_time", "label_delay_min", "db_pred_delay_min",
+            "last_obs_delay_min", *BASELINE_SLICES]  # fmt: skip
+    frame = cv.scan([handle.path]).select(cols).collect()
     preds = {name: fn(frame) for name, fn in BASELINES.items()}
     full = evaluate(frame, preds, config, slice_columns=BASELINE_SLICES)
     return cv.compact(full), full["overall"], cv.dst_exposure(frame)
@@ -325,7 +327,7 @@ def run(
         test, pred, info, last_model = fit_fold(lf, fold, max_rounds)
         fold_info.append(info)
         parts.append(
-            cv.with_slices(test).with_columns(
+            cv.narrow(test).with_columns(
                 pl.lit(fold.test.key).alias("week"), pl.Series(MODEL, pred)
             )
         )

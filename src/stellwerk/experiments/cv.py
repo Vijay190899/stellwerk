@@ -168,6 +168,32 @@ def with_slices(frame: pl.DataFrame) -> pl.DataFrame:
     )
 
 
+# What evaluation needs from a test row; model features are dropped once predictions exist so
+# that months of test rows fit the memory budget (FAIL-024).
+TEST_COLUMNS: Final = (
+    "id",
+    "t",
+    "ride_key",
+    "label_delay_min",
+    "horizon_bucket",
+    "category",
+    "station_name",
+    "is_hub",
+    "disrupted_day",
+    "ride_started",
+    "has_obs",
+    "db_pred_delay_min",
+    "last_obs_delay_min",
+    "month",
+    "obs_age_bucket",
+)
+
+
+def narrow(test: pl.DataFrame) -> pl.DataFrame:
+    """The evaluation columns of a fold's test rows, with the slices added."""
+    return with_slices(test).select(TEST_COLUMNS)
+
+
 def dst_exposure(frame: pl.DataFrame) -> int:
     """Rows touching the repeated local hour of a clock change back (last Sunday of October).
 
