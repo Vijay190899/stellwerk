@@ -1,0 +1,139 @@
+{
+ "question": "Does the source-neutral feature module rebuild every month bit for bit?",
+ "months": {
+  "2026-09": {
+   "reference": {
+    "record": "DATASET-2026-09.json",
+    "fingerprint": "sha256:4e17e8910b6c3f79ea613e4341d72b76c6c5de528582bc215cfcaa1bccff4d8d",
+    "git_sha": "77522911fbaae7a59b2f62204064c926da058127",
+    "rows": 5878617,
+    "file_fingerprint_checked": "sha256:4e17e8910b6c3f79ea613e4341d72b76c6c5de528582bc215cfcaa1bccff4d8d",
+    "content_digest": "sha256:54bb2541357ea8af3434ac724af2b5bf8e2f0f51c7a47ae5541a49aa3b23751a"
+   },
+   "candidate": {
+    "fingerprint": "sha256:4e17e8910b6c3f79ea613e4341d72b76c6c5de528582bc215cfcaa1bccff4d8d",
+    "content_digest": "sha256:54bb2541357ea8af3434ac724af2b5bf8e2f0f51c7a47ae5541a49aa3b23751a",
+    "rows": 5878617,
+    "counts": {
+     "stops_with_arrival_label": 12928431,
+     "candidates_pending_at_t": 7450631,
+     "excluded_implausible_db_time": 55,
+     "with_label_row": 7444906,
+     "label_observed": 5966224,
+     "after_embargo": 5878617,
+     "rows_train": 2811718,
+     "rides_train": 296201,
+     "rows_val": 1403582,
+     "rides_val": 146444,
+     "rows_test": 1663317,
+     "rides_test": 158143
+    }
+   },
+   "differing_columns": [],
+   "fingerprint_identical": true,
+   "content_identical": true
+  },
+  "2026-10": {
+   "reference": {
+    "record": "DATASET-2026-10.json",
+    "fingerprint": "sha256:d032fa1682739586052044ff8b16989a321b772a745e5a70716ca38ddd73011e",
+    "git_sha": "77522911fbaae7a59b2f62204064c926da058127",
+    "rows": 3953083,
+    "file_fingerprint_checked": "sha256:d032fa1682739586052044ff8b16989a321b772a745e5a70716ca38ddd73011e",
+    "content_digest": "sha256:7ef66908d49c56ea0a04ac78b4cf2f52f7f8175da62c930ba665449cc73e1e29"
+   },
+   "candidate": {
+    "fingerprint": "sha256:d032fa1682739586052044ff8b16989a321b772a745e5a70716ca38ddd73011e",
+    "content_digest": "sha256:7ef66908d49c56ea0a04ac78b4cf2f52f7f8175da62c930ba665449cc73e1e29",
+    "rows": 3953083,
+    "counts": {
+     "stops_with_arrival_label": 12977139,
+     "candidates_pending_at_t": 5880560,
+     "excluded_implausible_db_time": 103,
+     "with_label_row": 5876333,
+     "label_observed": 4033786,
+     "after_embargo": 3953083,
+     "rows_train": 1462059,
+     "rides_train": 130955,
+     "rows_val": 1310947,
+     "rides_val": 137276,
+     "rows_test": 1180077,
+     "rides_test": 132175
+    }
+   },
+   "differing_columns": [],
+   "fingerprint_identical": true,
+   "content_identical": true
+  },
+  "2026-11": {
+   "reference": {
+    "record": "DATASET-2026-11.json",
+    "fingerprint": "sha256:2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948",
+    "git_sha": "72c8ddb6e2b6bfbf1f4d22d08fde8e1bc90b3c94",
+    "rows": 923539,
+    "file_fingerprint_checked": "sha256:2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948",
+    "content_digest": "sha256:4d1dfb9d15ce31059816279d90428ea21f7caa953b305b5c03e24c30de0e20c7"
+   },
+   "candidate": {
+    "fingerprint": "sha256:2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948",
+    "content_digest": "sha256:4d1dfb9d15ce31059816279d90428ea21f7caa953b305b5c03e24c30de0e20c7",
+    "rows": 923539,
+    "counts": {
+     "stops_with_arrival_label": 11531733,
+     "candidates_pending_at_t": 3242541,
+     "excluded_implausible_db_time": 68,
+     "with_label_row": 3238090,
+     "label_observed": 1013879,
+     "after_embargo": 923539,
+     "rows_train": 544342,
+     "rides_train": 70144,
+     "rows_val": 176178,
+     "rides_val": 23544,
+     "rows_test": 203019,
+     "rides_test": 25573
+    }
+   },
+   "differing_columns": [],
+   "fingerprint_identical": true,
+   "content_identical": true
+  }
+ },
+ "identical": true,
+ "settings": {
+  "duckdb_memory_limit": "1500MB",
+  "duckdb_threads": 2
+ },
+ "peak_rss_mb": {
+  "coordinator": 75.7,
+  "largest_step": 2577.1
+ },
+ "provenance": {
+  "command": "stellwerk --log-level WARNING golden --months 2026-09 2026-10 2026-11 --reference data/work/golden-reference",
+  "git_sha": "b568e09e2be0b7f60970582d0a1f4334a049898d",
+  "created_at": "2026-12-30T20:07:32+00:00",
+  "seed": 0,
+  "data": {
+   "2026-09": "sha256:4e17e8910b6c3f79ea613e4341d72b76c6c5de528582bc215cfcaa1bccff4d8d",
+   "2026-10": "sha256:d032fa1682739586052044ff8b16989a321b772a745e5a70716ca38ddd73011e",
+   "2026-11": "sha256:2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948"
+  },
+  "hardware": {
+   "platform": "macOS-26.3.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "processor": "arm",
+   "cpu_count": 10,
+   "python": "3.12.16",
+   "cpu": "Apple M5",
+   "memory_gb": 16.0
+  },
+  "packages": {
+   "duckdb": "2.0.1",
+   "polars": "2.2.0",
+   "numpy": "2.5.5",
+   "lightgbm": "4.7.0",
+   "pyarrow": "26.0.1",
+   "mlflow-skinny": "3.18.2"
+  },
+  "wall_time_s": 295.3
+ }
+}

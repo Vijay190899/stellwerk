@@ -103,6 +103,32 @@ def _cmd_archive_stats(args: argparse.Namespace, run_id: str) -> int:
     return 0
 
 
+def _cmd_golden(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.features import golden
+
+    payload = golden.run(
+        args.months,
+        args.raw,
+        args.work,
+        args.results,
+        args.reference,
+        args.out,
+        _command_line(),
+        memory_limit=args.memory_limit,
+        threads=args.threads,
+    )
+    log.info("golden test done", extra={"identical": payload["identical"], "run_id": run_id})
+    return 0 if payload["identical"] else 1
+
+
+def _cmd_parity(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.features import parity
+
+    payload = parity.run(args.archive, args.static, args.work, args.out, _command_line())
+    log.info("parity test done", extra={"identical": payload["identical"], "run_id": run_id})
+    return 0 if payload["identical"] else 1
+
+
 def _cmd_inspect(args: argparse.Namespace, run_id: str) -> int:
     from stellwerk.dataset.pipeline import run_inspect
 
@@ -147,6 +173,37 @@ def _cmd_exp002(args: argparse.Namespace, run_id: str) -> int:
     return 0
 
 
+def _add_feature_commands(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    """``golden`` and ``parity``: the checks of the source-neutral feature module (ADR-0012)."""
+    g = sub.add_parser(
+        "golden", help="rebuild datasets and compare them bit for bit with main's builds"
+    )
+    g.add_argument("--months", nargs="+", required=True)
+    g.add_argument("--raw", type=Path, default=Path("data/raw/piebro"))
+    g.add_argument("--work", type=Path, default=Path("data/work/golden"))
+    g.add_argument("--results", type=Path, default=Path("results"))
+    g.add_argument("--reference", type=Path, default=None, help="dir with main's builds")
+    g.add_argument("--out", type=Path, default=Path("results/GOLDEN-FEATURES.json"))
+    g.add_argument("--memory-limit", default="1500MB")
+    g.add_argument("--threads", type=int, default=2)
+    g.set_defaults(handler=_cmd_golden)
+
+    q = sub.add_parser("parity", help="replay the live archive through both feature adapters")
+    q.add_argument("--archive", type=Path, default=Path("data/live/stop_time_updates"))
+    q.add_argument(
+        "--static",
+        type=Path,
+        nargs="+",
+        default=[
+            Path("data/raw/gtfs_static/fv_free.zip"),
+            Path("data/raw/gtfs_static/rv_free.zip"),
+        ],
+    )
+    q.add_argument("--work", type=Path, default=Path("data/work/parity"))
+    q.add_argument("--out", type=Path, default=Path("results/PARITY-2026-12-17.json"))
+    q.set_defaults(handler=_cmd_parity)
+
+
 def build_parser() -> argparse.ArgumentParser:
     from stellwerk.collector.feed import FEED_URL
     from stellwerk.history.backfill import DEFAULT_REVISION
@@ -175,6 +232,8 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--gap-threshold", type=float, default=300.0)
     a.add_argument("--out", type=Path, default=None, help="also write a results JSON here")
     a.set_defaults(handler=_cmd_archive_stats)
+
+    _add_feature_commands(sub)
 
     b = sub.add_parser("backfill", help="download monthly history from Hugging Face")
     b.add_argument("--months", nargs="+", required=True, help="YYYY-MM ...")
