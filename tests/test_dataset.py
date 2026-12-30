@@ -161,17 +161,45 @@ def test_inspect_reports_snapshot_semantics(raw: Path) -> None:
 
 
 def test_pipeline_writes_reports(raw: Path, tmp_path: Path) -> None:
+    files = [
+        {"path": "monthly_processed_data/data-2026-11.parquet", "sha256": "00"},
+        {"path": "monthly_processed_data/data-2026-10.parquet", "sha256": "11"},
+    ]
     (raw / "manifest.json").write_text(
-        json.dumps({"repo_id": "x", "revision": "r", "files": [{"path": "a", "sha256": "00"}]})
+        json.dumps({"repo_id": "x", "revision": "r", "files": files})
     )
     results = tmp_path / "results"
     path = pipeline.run_inspect(raw, ["2026-11"], tmp_path / "work", results, "test")
-    assert json.loads(path.read_text())["source"]["revision"] == "r"
-    # The default split covers November, so the synthetic rides land in it as well.
+    inspected = json.loads(path.read_text())
+    assert inspected["source"]["revision"] == "r"
+    # Only the months that were built are cited as their source.
+    assert inspected["source"]["files"] == {
+        "monthly_processed_data/data-2026-11.parquet": "sha256:00"
+    }
     out = pipeline.run_build(raw, ["2026-11"], tmp_path / "work", results, "test")
     report = json.loads((results / "DATASET-2026-11.json").read_text())
     assert report["output"]["fingerprint"].startswith("sha256:")
+    assert report["split"] == {
+        "start": "2026-11-01",
+        "val_start": "2026-11-15",
+        "test_start": "2026-11-22",
+        "end": "2026-12-01",
+    }
     assert out.exists() and out.with_suffix(".report.json").exists()
+
+
+def test_split_for_months_applies_the_november_rule() -> None:
+    # November reproduces the split of EXP-001/002 exactly.
+    assert pipeline.split_for(["2026-11"]) == SPLIT
+    assert pipeline.split_for(["2026-09"]) == SplitSpec(
+        date(2026, 9, 1), date(2026, 9, 15), date(2026, 9, 22), date(2026, 10, 1)
+    )
+    # December rolls over the year; several months train on everything before the last month.
+    assert pipeline.split_for(["2026-12", "2026-11"]) == SplitSpec(
+        date(2026, 11, 1), date(2026, 12, 15), date(2026, 12, 22), date(2027, 1, 1)
+    )
+    with pytest.raises(ConfigurationError):
+        pipeline.split_for(["2026-13"])
 
 
 def test_scalar_handles_null() -> None:
