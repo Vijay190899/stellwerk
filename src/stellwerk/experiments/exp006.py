@@ -121,7 +121,8 @@ def _ambiguity(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
             SELECT count(*) FROM gtfs_trips_day a JOIN gtfs_trips_day b
               ON a.origin_cluster = b.origin_cluster AND a.first_dep = b.first_dep
              AND a.category = b.category
-             AND (a.trip_id < b.trip_id OR (a.trip_id = b.trip_id AND a.service_date < b.service_date))
+             AND (a.trip_id < b.trip_id
+                  OR (a.trip_id = b.trip_id AND a.service_date < b.service_date))
             """
         ),
         "db_ride_pairs_with_the_same_key": one(
