@@ -129,6 +129,44 @@ def _cmd_parity(args: argparse.Namespace, run_id: str) -> int:
     return 0 if payload["identical"] else 1
 
 
+def _cmd_backfill_raw(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.history import raw
+
+    records = raw.backfill_days(args.days, args.out, revision=args.revision)
+    log.info("raw backfill done", extra={"files": len(records), "run_id": run_id})
+    return 0
+
+
+def _cmd_parse_raw(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.history import raw
+    from stellwerk.history.tables import connect
+
+    con = connect(memory_limit="1GB", threads=2)
+    parsed = raw.parse_day(con, args.raw, args.day, args.out)
+    log.info("raw day parsed", extra={"counts": parsed.counts, "run_id": run_id})
+    return 0
+
+
+def _cmd_exp005(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp005
+
+    exp005.run(
+        [str(p) for p in args.processed],
+        args.raw,
+        args.parsed,
+        args.static,
+        args.dataset,
+        args.dataset_record,
+        args.results,
+        args.work,
+        args.day,
+        _command_line(),
+        track=not args.no_mlflow,
+    )
+    log.info("EXP-005 done", extra={"run_id": run_id})
+    return 0
+
+
 def _cmd_inspect(args: argparse.Namespace, run_id: str) -> int:
     from stellwerk.dataset.pipeline import run_inspect
 
@@ -204,6 +242,45 @@ def _add_feature_commands(sub: argparse._SubParsersAction[argparse.ArgumentParse
     q.set_defaults(handler=_cmd_parity)
 
 
+def _add_mapping_commands(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    """Raw DB days and the station and ride mappings (ADR-0012, EXP-005, EXP-006)."""
+    from datetime import date
+
+    from stellwerk.history.raw import RAW_REVISION
+
+    day = date.fromisoformat
+    r = sub.add_parser("backfill-raw", help="download piebro's raw API archive for single days")
+    r.add_argument("--days", type=day, nargs="+", required=True, help="YYYY-MM-DD ...")
+    r.add_argument("--out", type=Path, default=Path("data/raw/piebro_raw"))
+    r.add_argument("--revision", default=RAW_REVISION)
+    r.set_defaults(handler=_cmd_backfill_raw)
+
+    p = sub.add_parser("parse-raw", help="parse one raw day: DB plan, changes, StaDa stations")
+    p.add_argument("--day", type=day, required=True)
+    p.add_argument("--raw", type=Path, default=Path("data/raw/piebro_raw"))
+    p.add_argument("--out", type=Path, default=Path("data/work/mapping"))
+    p.set_defaults(handler=_cmd_parse_raw)
+
+    static = [Path("data/raw/gtfs_static/fv_free.zip"), Path("data/raw/gtfs_static/rv_free.zip")]
+    e = sub.add_parser("exp005", help="EXP-005: station map EVA to GTFS, coverage and precision")
+    e.add_argument(
+        "--processed",
+        type=Path,
+        nargs="+",
+        default=[Path("data/raw/piebro/monthly_processed_data/data-2026-11.parquet")],
+    )
+    e.add_argument("--raw", type=Path, default=Path("data/raw/piebro_raw"))
+    e.add_argument("--parsed", type=Path, default=Path("data/work/mapping"))
+    e.add_argument("--static", type=Path, nargs="+", default=static)
+    e.add_argument("--dataset", type=Path, default=Path("data/work/snapshots-2026-11.parquet"))
+    e.add_argument("--dataset-record", type=Path, default=Path("results/DATASET-2026-11.json"))
+    e.add_argument("--results", type=Path, default=Path("results"))
+    e.add_argument("--work", type=Path, default=Path("data/work/mapping"))
+    e.add_argument("--day", type=day, default=date(2026, 12, 17))
+    e.add_argument("--no-mlflow", action="store_true")
+    e.set_defaults(handler=_cmd_exp005)
+
+
 def build_parser() -> argparse.ArgumentParser:
     from stellwerk.collector.feed import FEED_URL
     from stellwerk.history.backfill import DEFAULT_REVISION
@@ -234,6 +311,7 @@ def build_parser() -> argparse.ArgumentParser:
     a.set_defaults(handler=_cmd_archive_stats)
 
     _add_feature_commands(sub)
+    _add_mapping_commands(sub)
 
     b = sub.add_parser("backfill", help="download monthly history from Hugging Face")
     b.add_argument("--months", nargs="+", required=True, help="YYYY-MM ...")
