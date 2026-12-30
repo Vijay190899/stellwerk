@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import json
 import logging
+from collections import Counter
 from dataclasses import dataclass
 from datetime import date
 from pathlib import Path
@@ -60,13 +61,15 @@ def build_map(
     parents = sm.Parents.load(con)
     stations, volume = sm.load_db_stations(con, processed_files, str(stada_file))
     table = sm.build(stations, parents, sm.load_exceptions())
+    digest = sm.map_digest(table)  # over the rule output, as frozen for EXP-005
+    table = sm.with_served(table)
     station_of = sm.reverse(table, volume, parents)
     clusters = sm.clusters(parents)
     out_dir.mkdir(parents=True, exist_ok=True)
     pq.write_table(table, out_dir / "station_map.parquet")
     pq.write_table(station_of, out_dir / "station_of.parquet")
     pq.write_table(clusters, out_dir / "gtfs_clusters.parquet")
-    return MapBuild(table, station_of, clusters, volume, parents, sm.map_digest(table))
+    return MapBuild(table, station_of, clusters, volume, parents, digest)
 
 
 def tier_of(volume: dict[str, int], hubs: list[str]) -> dict[str, str]:
@@ -86,9 +89,15 @@ def tier_of(volume: dict[str, int], hubs: list[str]) -> dict[str, str]:
     return out
 
 
-def coverage(build: MapBuild, hubs: list[str], dataset_stations: pa.Array | None) -> dict[str, Any]:
-    """Share of stops, of EVA numbers and of dataset examples at mapped stations; by tier."""
-    mapped = {r["eva"] for r in build.table.to_pylist() if r["gtfs_parent_stop_id"] is not None}
+def coverage(
+    build: MapBuild, hubs: list[str], dataset_stations: pa.Array | None, served: bool = False
+) -> dict[str, Any]:
+    """Share of stops, of EVA numbers and of dataset examples at mapped (or served) stations."""
+    mapped = {
+        r["eva"]
+        for r in build.table.to_pylist()
+        if r["gtfs_parent_stop_id"] is not None and (r["served"] or not served)
+    }
     vol = build.volume
     tiers = tier_of(vol, hubs)
     total = sum(vol.values())
@@ -137,12 +146,20 @@ def _precision(rows: list[dict[str, Any]], volume: dict[str, int], at: float) ->
 
 
 def check(
-    con: duckdb.DuckDBPyConnection, build: MapBuild, plan_file: Path, day: date
+    con: duckdb.DuckDBPyConnection,
+    build: MapBuild,
+    plan_file: Path,
+    day: date,
+    methods: tuple[str, ...] = METHODS,
 ) -> dict[str, Any]:
     """The timetable check of every mapping, by method, plus diagnostics for unmapped EVAs."""
     n_db = tt.db_calls(con, str(plan_file), day)
     n_gtfs = tt.gtfs_calls(con, day, build.clusters)
-    mapped = [r for r in build.table.to_pylist() if r["gtfs_parent_stop_id"] is not None]
+    mapped = [
+        r
+        for r in build.table.to_pylist()
+        if r["gtfs_parent_stop_id"] is not None and r["method"] in methods
+    ]
     pairs = pa.table(
         {
             "eva": pa.array([r["eva"] for r in mapped], pa.string()),
@@ -159,12 +176,12 @@ def check(
         "overall": _precision(rows, build.volume, CONFIRM_AT),
         "by_method": {
             m: _precision([r for r in rows if r["method"] == m], build.volume, CONFIRM_AT)
-            for m in METHODS
+            for m in methods
         },
         "sensitivity": {
             str(at): {
                 m: _precision([r for r in rows if r["method"] == m], build.volume, at)
-                for m in METHODS
+                for m in methods
             }
             for at in SENSITIVITY
         },
@@ -180,12 +197,26 @@ def check(
             "stops_per_day_2026_11": round(build.volume[r["eva"]] / 30, 1),
             "db_calls": r["n_db"],
             "agreement": round(r["agreement"], 3),
+            "db_calls_by_label": _counts(
+                con,
+                "SELECT category_label, count(*) FROM db_calls WHERE eva = ? GROUP BY 1",
+                r["eva"],
+            ),
+            "gtfs_calls_by_category": _counts(
+                con,
+                "SELECT category, count(*) FROM gtfs_calls WHERE cluster = ? GROUP BY 1",
+                r["gtfs_parent_stop_id"],
+            ),
         }
         for r in sorted(refuted, key=lambda r: -build.volume[r["eva"]])[:25]
     ]
     out["agreement_of"] = {r["eva"]: r["agreement"] for r in rows}
     out["diagnostic_unmapped"] = _diagnostic(con, build)
     return out
+
+
+def _counts(con: duckdb.DuckDBPyConnection, sql: str, key: str) -> dict[str, int]:
+    return {str(k): int(n) for k, n in con.execute(sql, [key]).fetchall()}
 
 
 def _diagnostic(con: duckdb.DuckDBPyConnection, build: MapBuild) -> dict[str, Any]:
@@ -337,4 +368,78 @@ def run(
             artifacts=[out],
         )
         write_results(out, payload)
+    return payload
+
+
+def followup(
+    processed_files: list[str],
+    raw_dir: Path,
+    parsed_dir: Path,
+    zips: list[Path],
+    dataset: Path,
+    dataset_record: Path,
+    results_dir: Path,
+    work_dir: Path,
+    day: date,
+    command: str,
+) -> dict[str, Any]:
+    """EXP-005 amendment 1: the served map (no name-only mappings), its cost, a new check day.
+
+    Decided after EXP-005's result and reported next to it, not instead of it. The map is built
+    exactly as for EXP-005 (same StaDa archive of 2026-12-17, same rules); only the check day
+    changes, and the check rule is EXP-005's, unchanged, for the served methods.
+    """
+    run_start = RunStart.now()
+    con = connect(memory_limit="1500MB", threads=2)
+    stada_file = parsed_dir / "stada-2026-12-17.parquet"
+    con.execute(f"CREATE TABLE db_stada AS SELECT * FROM read_parquet('{stada_file}')")
+    build = build_map(con, processed_files, stada_file, zips, work_dir)
+    hubs = json.loads(dataset_record.read_text())["hubs"]
+    stations = pq.read_table(dataset, columns=["station"]).column("station").combine_chunks()
+    all_mapped = coverage(build, hubs, stations)
+    served = coverage(build, hubs, stations, served=True)
+    withheld = [r for r in build.table.to_pylist() if r["gtfs_parent_stop_id"] and not r["served"]]
+    withheld.sort(key=lambda r: (-build.volume[r["eva"]], r["eva"]))
+    chk = check(con, build, parsed_dir / f"db-plan-{day}.parquet", day, sm.SERVED_METHODS)
+    decision = decide(served, chk, hubs)
+    chk.pop("agreement_of")
+    raw_manifest = json.loads((raw_dir / "raw_manifest.json").read_text())
+    data = {
+        **{Path(f).name: file_fingerprint(Path(f)) for f in processed_files},
+        **{p.name: file_fingerprint(p) for p in zips},
+        **{Path(f["path"]).name: f"sha256:{f['sha256']}" for f in raw_manifest["files"]},
+        "dataset": file_fingerprint(dataset),
+        "station_exceptions.csv": sm.exceptions_digest(),
+        "station_map": build.digest,
+    }
+    payload = {
+        "question": "EXP-005 amendment 1: the served map without name-only mappings, checked "
+        f"again on {day} with the unchanged rule",
+        "map": {"digest": build.digest, "served_methods": list(sm.SERVED_METHODS)},
+        "withheld": {
+            "stations": len(withheld),
+            "stop_share_lost": all_mapped["stop_share"] - served["stop_share"],
+            "dataset_example_share_lost": (
+                all_mapped["dataset_example_share"] - served["dataset_example_share"]
+            ),
+            "list": [
+                {
+                    "eva": r["eva"],
+                    "db_name": r["db_name"],
+                    "gtfs_name": r["gtfs_name"],
+                    "distance_m": r["distance_m"],
+                    "stops_per_day_2026_11": round(build.volume[r["eva"]] / 30, 1),
+                }
+                for r in withheld
+            ],
+        },
+        "coverage_served": served,
+        "unmapped_reasons": dict(
+            Counter(r["reason"] for r in build.table.to_pylist() if not r["gtfs_parent_stop_id"])
+        ),
+        "check": chk,
+        "decision": decision,
+        "provenance": provenance(command, 0, data, run_start),
+    }
+    write_results(results_dir / f"EXP-005-FOLLOWUP-{day}.json", payload)
     return payload

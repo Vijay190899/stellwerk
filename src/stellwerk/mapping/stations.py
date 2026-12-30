@@ -38,6 +38,9 @@ import pyarrow as pa
 
 from stellwerk.errors import DataContractError
 
+# EXP-005 amendment 1 (2026-12-30, decided after EXP-005's result): live serving uses only the
+# methods whose precision condition was met; name-only mappings stay in the map, not served.
+SERVED_METHODS: Final = ("name+coord", "coord", "reviewed")
 COORD_MAX_M: Final = 300.0
 NAME_MAX_M: Final = 2000.0
 EXCEPTION_MATCH_M: Final = 500.0
@@ -436,18 +439,28 @@ def load_db_stations(
     return stations, {r[0]: int(r[5]) for r in rows}
 
 
+def with_served(table: pa.Table) -> pa.Table:
+    """The map plus a ``served`` flag: mapped by a method in ``SERVED_METHODS``."""
+    served = [
+        r["gtfs_parent_stop_id"] is not None and r["method"] in SERVED_METHODS
+        for r in table.select(["gtfs_parent_stop_id", "method"]).to_pylist()
+    ]
+    return table.append_column("served", pa.array(served, pa.bool_()))
+
+
 def reverse(table: pa.Table, volume: dict[str, int], parents: Parents) -> pa.Table:
     """``(gtfs_parent_stop_id, station)`` for every GTFS stop of a mapped station.
 
     Several EVA numbers can share one GTFS station (Berlin Hbf has a main-level and an
     underground EVA but one GTFS station); the EVA with most 2026-11 stops is used, then the
     lowest number. Every stop of the station's cluster gets it, so the GTFS-RT adapter, which
-    looks up a stop's ``parent_id``, finds it whichever member stop a train uses.
+    looks up a stop's ``parent_id``, finds it whichever member stop a train uses. Rows with
+    ``served = false`` are left out.
     """
     best: dict[str, str] = {}
     for r in table.to_pylist():
         cluster = r["gtfs_parent_stop_id"]
-        if cluster is None:
+        if cluster is None or not r.get("served", True):
             continue
         current = best.get(cluster)
         rank = (-volume.get(r["eva"], 0), r["eva"])

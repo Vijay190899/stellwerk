@@ -1,8 +1,8 @@
 # EXP-005: Can every DB station be mapped to a gtfs.de station, and are the mappings right?
 
-- **Date:** 2026-12-30 (pre-registered) · **Stage:** 2 · **Status:** pre-registered, not yet run
-- **Results:** `results/EXP-005.json` once run
-- **Reproduce:** the exact commands are added here after the run
+- **Date:** 2026-12-30 (pre-registered and run) · **Stage:** 2 · **Status:** done: **not accepted** under the pre-registered rule; follow-up per amendment 1 below
+- **Results:** [`results/EXP-005.json`](../../results/EXP-005.json) (git `9bdc674`, map `sha256:fd072250…`); follow-up: [`results/EXP-005-FOLLOWUP-2026-12-18.json`](../../results/EXP-005-FOLLOWUP-2026-12-18.json) · **MLflow:** experiment `stellwerk-EXP-005`
+- **Reproduce:** `uv run stellwerk backfill-raw --days 2026-12-17 2026-12-18`, `uv run stellwerk parse-raw --day 2026-12-17` (and `2026-12-18`), then `uv run stellwerk exp005` and `uv run stellwerk exp005-followup`; inputs are the 2026-11 history (`make data`), the dataset `data/work/snapshots-2026-11.parquet` (`make dataset`) and the static feeds in `data/raw/gtfs_static`
 
 > **Pre-registration.** Everything above "Results" was committed and pushed before the precision check of EXP-005 was run. After the run only the sections from "Results" on are filled in; any later change above them is marked as an amendment with its date.
 
@@ -77,12 +77,74 @@ the share of DB's train calls at *e* that the timetable also has at *p* at the s
 
 ## Results
 
-Not yet run.
+The map was frozen and pushed (commit `9bdc674`, content digest `sha256:fd072250…`) before the check ran. Run on an Apple M5 in 3.7 s.
+
+**Methods.** 5,271 EVA numbers: 4,994 mapped by name and coordinates, 157 by coordinates only, 32 by name only, 9 by reviewed entries; 79 unmapped.
+
+**Coverage (2026-11, whole month, no sampling):**
+
+| | Stations | Mapped | Share of stops at mapped stations |
+|---|---|---|---|
+| Hubs (tier 1) | 20 | 20 | 100 % |
+| Other top-200 stations (tier 2) | 184 | 184 | 100 % |
+| Ranks 201–1,000 (tier 3) | 796 | 792 | 99.66 % |
+| The rest (tier 4) | 4,271 | 4,196 | 98.64 % |
+| **All** | **5,271** | **5,192** | **99.30 %** (14,322,009 of 14,423,067 stops) |
+
+Examples of the 2026-11 dataset at mapped stations: 99.17 % of 923,539.
+
+**Precision against the timetable check** (2026-12-17; 511,773 DB calls, 616,506 gtfs.de calls; a mapping is checked with at least 10 DB calls and confirmed at an agreement of at least 0.5; 95 % Wilson intervals):
+
+| Method | Mapped | Checked | Confirmed | Refuted | Precision | 95 % CI | Weighted by stops |
+|---|---|---|---|---|---|---|---|
+| name+coord | 4,994 | 4,951 | 4,927 | 24 | 99.52 % | [99.28, 99.67] | 99.66 % |
+| coord | 157 | 156 | 154 | 2 | 98.72 % | [95.45, 99.65] | 98.28 % |
+| name | 32 | 32 | 32 | 0 | 100 % | [89.28, 100] | 100 % |
+| reviewed | 9 | 9 | 9 | 0 | 100 % | [70.09, 100] | 100 % |
+| **All** | **5,192** | **5,148** | **5,122** | **26** | **99.49 %** | **[99.26, 99.66]** | **99.62 %** |
+
+Sensitivity to the agreement threshold: at 0.3, name+coord 99.62 %, coord 98.72 %; at 0.7, 99.33 % and 98.08 %; name and reviewed stay at 100 %. All 20 hubs are mapped and confirmed.
+
+**Decision rule, condition by condition:**
+
+1. Methods with at least 30 checked stations: name+coord passes, coord passes, **name fails**: 32 of 32 confirmed, but the Wilson lower bound of 32/32 is 89.28 %, under the required 90 %.
+2. Stops at mapped stations: 99.30 % ≥ 95 %: passes.
+3. All 20 hubs mapped and confirmed: passes.
+
+**Verdict: not accepted under the pre-registered rule.** The failing condition cannot be met by any method with 30 to 34 checked stations, even when all are right: the rule set the bar on the interval without a feasible minimum *n* ([FAIL-023](../failures/FAIL-023-wilson-bound-without-minimum-n.md)). The verdict stands as registered.
+
+**Unmapped stations, worst first** (stops per day in 2026-11): Kassel-Harleshausen 124.7, Vellmar-Osterberg/EKZ 124.0, Kassel-Jungfernkopf 123.9, Kassel-Kirchditmold 123.9 (no candidate); Kirchen 100.1 (name match more than 2 km away); Brachbach 100.0, Lutherstadt Eisleben 87.0, Röblingen am See 86.9, Wissen (Sieg) 84.1, Hennef Im Siegbogen 78.6, Blankenberg (Sieg) 78.4, Eitorf 77.3, Herchen 75.7, Schladern (Sieg) 75.7, Niederschelden 66.6, Siegen-Eiserfeld 66.6, Friedberg (b Augsburg) 65.7, Immenhausen (Hess) 64.8, Espenau-Mönchehof 64.4, Grebenstein 64.3, Hofgeismar-Hümme 64.0, Sieg-Niederschelden Nord 62.9, Freusburg Siedlung 62.8, Mudersbach 62.8, Wolferode 51.0. All but Kirchen have no gtfs.de rail station within 300 m and no matching name.
 
 ## Analysis
 
+1. **Where names and coordinates agree (4,994 of 5,192 mapped stations), the mapping is right 99.5 % of the time by the check.** Where only one rule fires, precision is no worse within what the check can resolve: 98.7 % for coordinates (156 checked), 100 % for names (32 checked).
+2. **The refutations are timetable disagreements, not wrong stations.** The 25 refuted mappings listed in the results file (of 26) all join stations of the same place name, 15 of them within 1 m and all within 60 m. They cluster on four lines: the RegioTram around Kassel (Vellmar-Obervellmar, Baunatal, Guxhagen, Hofgeismar, Körle, Melsungen), the Murrbahn (Murrhardt, Gaildorf West, Oppenweiler, Sulzbach, Fichtenberg, Fornsbach), the Uelzen–Stendal line (Salzwedel, Hohenwulsch, Fleetmark, Schnega and others) and Nürnberg-Frankenstadion. Read after the check, the two timetables there describe different trains: tram-trains and some operators that DB's plan lists are not in the gtfs.de rail feeds, and some lines run at other minutes. The follow-up results file records, for every refuted mapping, the calls per train category on both sides. The check therefore gives a **lower bound** on precision.
+3. **The unmapped traffic is mostly traffic gtfs.de does not have.** The Sieg line around Wissen, Eitorf and Herchen, the RegioTram stops in Kassel and the line through Lutherstadt Eisleben have no rail station within 300 m in the gtfs.de timetable of 14 December; "Kirchen" matches only a station of that name more than 2 km away. The diagnostic found no unmapped station whose best gtfs.de station within 5 km agrees on at least half of its calls (6 evaluated, 0 found).
+
 ## Failure slices
+
+The worst slices are lines, not methods: the 26 refuted mappings cluster on four lines (RegioTram Kassel, Murrbahn, Uelzen–Stendal, Nürnberg S-Bahn), and the unmapped stations on three (Sieg line, RegioTram Kassel, Halle–Eisleben). For stage 2 these are the places where live data and the training data describe different trains.
 
 ## What this does not show
 
+- That a refuted mapping is wrong: the check cannot tell a wrong station from a correct station whose two timetables disagree.
+- That the timetables agree on other days: one check day (amendment 1 adds a second).
+- Mappings for stations outside 2026-11's history, or for gtfs.de stations that no EVA maps to: live trains there keep `gtfs:<id>` station identities.
+- Anything about stations served only by modes outside the gtfs.de rail feeds (trams, buses); they are not in the GTFS side at all.
+
 ## Decision
+
+- The pre-registered verdict is **not accepted**, and it stands.
+- The rule's flaw is recorded as FAIL-023, and EXP-006 was amended before it measured anything: a minimum *n* of 35 and an "insufficient evidence" outcome.
+- Amendment 1 below decides what is served.
+
+> **Amendment 1 (2026-12-30, decided after EXP-005's result; a forward-looking decision, not a regrade of EXP-005).**
+>
+> - **Served map.** Live serving uses only the methods whose precision condition was met: name+coord, coord and reviewed. The 32 name-only mappings stay in the map table with `served = false` and are listed in the follow-up results file.
+> - **Its cost is measured, not estimated:** the share of 2026-11 stops and dataset examples at stations that are mapped but not served.
+> - **A new check day.** As the negative-result clause requires, the check is repeated on 2026-12-18 with the rule unchanged (at least 10 DB calls, agreement at least 0.5, conditions 1–3 for the served methods) and reported next to EXP-005 as a follow-up, not as a replacement.
+> - **Name-only mappings** return only under a new pre-registered rule with a feasible *n*, for example a per-station confirmation on several independent check days.
+
+## Follow-up (amendment 1)
+
+Not yet run.

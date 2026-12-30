@@ -139,6 +139,11 @@ def test_build_reverse_and_digest() -> None:
         "G": "00000002", "G8": "00000002", "Gc": "00000002"
     }  # fmt: skip
     assert sm.clusters(p).num_rows == len(STOPS)
+    served = sm.with_served(table.set_column(2, "method", pa.array(["name", "coord", None])))
+    assert served.column("served").to_pylist() == [False, True, False]
+    rev = sm.reverse(served, {"00000001": 5, "00000002": 9}, p)
+    assert set(rev.column("station").to_pylist()) == {"00000002"}
+    assert sm.reverse(served.filter(pa.array([True, False, True])), {}, p).num_rows == 0
     assert sm.map_digest(table) == sm.map_digest(table.take([2, 0, 1]))
 
 
@@ -344,3 +349,12 @@ def test_exp005_end_to_end(tmp_path: Path) -> None:
     assert out["check"]["overall"]["checked"] == 0  # too few calls in the fixture to check
     assert out["map"]["digest"].startswith("sha256:")
     assert (tmp_path / "work" / "station_of.parquet").exists()
+    args = ["exp005-followup", "--processed", str(processed), "--raw", str(rawdir), "--parsed",
+            str(parsed), "--static", *map(str, zips), "--dataset", str(dataset),
+            "--dataset-record", str(record), "--results", str(results), "--work",
+            str(tmp_path / "work"), "--day", "2026-12-17"]  # fmt: skip
+    assert cli.main(args) == 0
+    follow = json.loads((results / "EXP-005-FOLLOWUP-2026-12-17.json").read_text())
+    assert follow["map"]["digest"] == out["map"]["digest"]
+    assert set(follow["check"]["by_method"]) == set(sm.SERVED_METHODS)
+    assert follow["withheld"]["stop_share_lost"] >= 0

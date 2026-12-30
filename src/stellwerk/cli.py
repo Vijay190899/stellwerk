@@ -167,6 +167,25 @@ def _cmd_exp005(args: argparse.Namespace, run_id: str) -> int:
     return 0
 
 
+def _cmd_exp005_followup(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp005
+
+    exp005.followup(
+        [str(p) for p in args.processed],
+        args.raw,
+        args.parsed,
+        args.static,
+        args.dataset,
+        args.dataset_record,
+        args.results,
+        args.work,
+        args.day,
+        _command_line(),
+    )
+    log.info("EXP-005 follow-up done", extra={"run_id": run_id})
+    return 0
+
+
 def _cmd_inspect(args: argparse.Namespace, run_id: str) -> int:
     from stellwerk.dataset.pipeline import run_inspect
 
@@ -262,23 +281,29 @@ def _add_mapping_commands(sub: argparse._SubParsersAction[argparse.ArgumentParse
     p.set_defaults(handler=_cmd_parse_raw)
 
     static = [Path("data/raw/gtfs_static/fv_free.zip"), Path("data/raw/gtfs_static/rv_free.zip")]
-    e = sub.add_parser("exp005", help="EXP-005: station map EVA to GTFS, coverage and precision")
-    e.add_argument(
-        "--processed",
-        type=Path,
-        nargs="+",
-        default=[Path("data/raw/piebro/monthly_processed_data/data-2026-11.parquet")],
-    )
-    e.add_argument("--raw", type=Path, default=Path("data/raw/piebro_raw"))
-    e.add_argument("--parsed", type=Path, default=Path("data/work/mapping"))
-    e.add_argument("--static", type=Path, nargs="+", default=static)
-    e.add_argument("--dataset", type=Path, default=Path("data/work/snapshots-2026-11.parquet"))
-    e.add_argument("--dataset-record", type=Path, default=Path("results/DATASET-2026-11.json"))
-    e.add_argument("--results", type=Path, default=Path("results"))
-    e.add_argument("--work", type=Path, default=Path("data/work/mapping"))
-    e.add_argument("--day", type=day, default=date(2026, 12, 17))
-    e.add_argument("--no-mlflow", action="store_true")
-    e.set_defaults(handler=_cmd_exp005)
+    for name, handler, text, default_day in (
+        ("exp005", _cmd_exp005, "EXP-005: station map EVA to GTFS, coverage and precision",
+         date(2026, 12, 17)),
+        ("exp005-followup", _cmd_exp005_followup,
+         "EXP-005 amendment 1: the served map, checked again on another day", date(2026, 12, 18)),
+    ):  # fmt: skip
+        e = sub.add_parser(name, help=text)
+        e.add_argument(
+            "--processed",
+            type=Path,
+            nargs="+",
+            default=[Path("data/raw/piebro/monthly_processed_data/data-2026-11.parquet")],
+        )
+        e.add_argument("--raw", type=Path, default=Path("data/raw/piebro_raw"))
+        e.add_argument("--parsed", type=Path, default=Path("data/work/mapping"))
+        e.add_argument("--static", type=Path, nargs="+", default=static)
+        e.add_argument("--dataset", type=Path, default=Path("data/work/snapshots-2026-11.parquet"))
+        e.add_argument("--dataset-record", type=Path, default=Path("results/DATASET-2026-11.json"))
+        e.add_argument("--results", type=Path, default=Path("results"))
+        e.add_argument("--work", type=Path, default=Path("data/work/mapping"))
+        e.add_argument("--day", type=day, default=default_day)
+        e.add_argument("--no-mlflow", action="store_true")
+        e.set_defaults(handler=handler)
 
 
 def build_parser() -> argparse.ArgumentParser:
