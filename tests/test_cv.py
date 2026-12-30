@@ -264,3 +264,29 @@ def test_exp003_checks_against_exp001_and_exp002(
                      max_rounds=10)  # fmt: skip
     assert out["exp001_check"] == {"reproduces_exp001_all_weeks_mae": True}
     assert out["exp002_check"]["pass"] is False  # a different best iteration fails the check
+
+
+def test_reproduce_exp002_passes_only_on_identical_model(
+    months: list[Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(gbm, "BASE_PARAMS", {**gbm.BASE_PARAMS, "min_data_in_leaf": 20})
+    results = tmp_path / "results"
+    results.mkdir()
+    reference = {
+        "dataset": {"rows": {"train": 0, "val": 0, "test": 0}},
+        "selection_on_val": {"chosen": {"best_iteration": 0}},
+        "lightgbm_test_mae_by_seed": {"seed0": 0.0},
+    }
+    (results / "EXP-002.json").write_text(json.dumps(reference))
+    first = exp003.reproduce_exp002(months[2], results, max_rounds=30)
+    assert first["pass"] is False and first["fold"]["test_week"] == "2026-11-22"
+    observed = {k: v[0] for k, v in first["checks_observed_vs_expected"].items()}
+    reference = {
+        "dataset": {"rows": {k: observed[f"{k}_rows"] for k in ("train", "val", "test")}},
+        "selection_on_val": {"chosen": {"best_iteration": observed["best_iteration"]}},
+        "lightgbm_test_mae_by_seed": {"seed0": first["test_mae"]},
+    }
+    (results / "EXP-002.json").write_text(json.dumps(reference))
+    # Training is deterministic, so a second run reproduces the first exactly.
+    assert exp003.reproduce_exp002(months[2], results, max_rounds=30)["pass"] is True
+    assert (results / "EXP-003-REPRO.json").exists()

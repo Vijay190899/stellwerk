@@ -19,6 +19,7 @@ from __future__ import annotations
 import json
 import logging
 import time
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Final
 
@@ -64,19 +65,28 @@ def reproduces(overall: dict[str, Any], reference: dict[str, Any]) -> bool:
     return bool(overall["n_rows"] == reference["n_rows"])
 
 
-def fit_fold(
+@dataclass(frozen=True)
+class FoldModel:
+    """A trained fold: its encoder, booster and the sizes of its training and validation sets."""
+
+    encoder: gbm.FeatureEncoder
+    model: gbm.TrainedModel
+    train_rows: int
+    val_rows: int
+    train_rides: int
+    val_rides: int
+
+
+def train_fold(
     lf: pl.LazyFrame,
     fold: cv.Fold,
     max_rounds: int,
     features: tuple[str, ...] = FEATURES,
     target: gbm.Target = TARGET,
-) -> tuple[pl.DataFrame, FloatArray, dict[str, Any], gbm.TrainedModel]:
-    """Train the frozen configuration (L1, seed 0) on one fold and predict its test week."""
-    t0 = time.perf_counter()
+) -> FoldModel:
+    """Train the frozen configuration (L1, seed 0) on a fold's training and validation weeks."""
     train = lf.filter(cv.train_filter(fold)).collect()
     val = lf.filter(cv.val_filter(fold)).collect()
-    in_week = lf.filter(cv.between("t", fold.test.start, fold.test.end)).collect()
-    test = in_week.filter(cv.test_filter(fold))
     enc = gbm.FeatureEncoder(features=features).fit(train)
     model = gbm.train(
         enc.transform(train),
@@ -90,21 +100,95 @@ def fit_fold(
         seed=SEED,
         max_rounds=max_rounds,
     )
-    pred = gbm.to_delay(test, gbm.predict(model, enc.transform(test)), target)
+    return FoldModel(
+        enc,
+        model,
+        train.height,
+        val.height,
+        int(train["ride_key"].n_unique()),
+        int(val["ride_key"].n_unique()),
+    )
+
+
+def predict(fm: FoldModel, frame: pl.DataFrame) -> FloatArray:
+    raw = gbm.predict(fm.model, fm.encoder.transform(frame))
+    return gbm.to_delay(frame, raw, fm.model.target)
+
+
+def fit_fold(
+    lf: pl.LazyFrame,
+    fold: cv.Fold,
+    max_rounds: int,
+    features: tuple[str, ...] = FEATURES,
+    target: gbm.Target = TARGET,
+) -> tuple[pl.DataFrame, FloatArray, dict[str, Any], gbm.TrainedModel]:
+    """Train on one fold and predict its test week (rows labelled before the week ends)."""
+    t0 = time.perf_counter()
+    fm = train_fold(lf, fold, max_rounds, features, target)
+    in_week = lf.filter(cv.between("t", fold.test.start, fold.test.end)).collect()
+    test = in_week.filter(cv.test_filter(fold))
+    pred = predict(fm, test)
     info = {
         **fold.to_json(),
-        "rows": {"train": train.height, "val": val.height, "test": test.height},
+        "rows": {"train": fm.train_rows, "val": fm.val_rows, "test": test.height},
         "rides": {
-            "train": int(train["ride_key"].n_unique()),
-            "val": int(val["ride_key"].n_unique()),
+            "train": fm.train_rides,
+            "val": fm.val_rides,
             "test": int(test["ride_key"].n_unique()),
         },
         "test_rows_label_after_week": in_week.height - test.height,
-        "best_iteration": model.best_iteration,
+        "best_iteration": fm.model.best_iteration,
         "seconds": time.perf_counter() - t0,
     }
     log.info("fold done", extra=info)
-    return test, pred, info, model
+    return test, pred, info, fm.model
+
+
+def reproduce_exp002(
+    dataset: Path, results_dir: Path, command: str = "", max_rounds: int = 3000
+) -> dict[str, Any]:
+    """Pass/fail check: the last fold's model is EXP-002's seed-0 model.
+
+    EXP-003's last fold trains on 1-14 Nov and validates on 15-21 Nov, EXP-002's own rows. Its
+    test rule drops rows whose label arrives after 30 Nov, which EXP-002 kept, so the model is
+    retrained here (deterministic) and scored on exactly EXP-002's test rows (every snapshot
+    from 22 Nov to the end of the month).
+    """
+    run_start = RunStart.now()
+    handle = DatasetHandle.open(dataset)
+    month = str(handle.build_report["months"][0])
+    fold = cv.sliding_folds(cv.month_weeks(month))[-1]
+    lf = cv.scan([handle.path])
+    exp2_test = lf.filter(cv.between("t", fold.test.start, fold.test.end)).collect()
+    fm = train_fold(lf, fold, max_rounds)
+    pred = predict(fm, exp2_test)
+    mae = float(np.abs(pred - exp2_test["label_delay_min"].to_numpy()).mean())
+    exp002 = json.loads((results_dir / "EXP-002.json").read_text())
+    rows = exp002["dataset"]["rows"]
+    checks: dict[str, list[float]] = {
+        "train_rows": [fm.train_rows, int(rows["train"])],
+        "val_rows": [fm.val_rows, int(rows["val"])],
+        "test_rows": [exp2_test.height, int(rows["test"])],
+        "best_iteration": [
+            fm.model.best_iteration,
+            int(exp002["selection_on_val"]["chosen"]["best_iteration"]),
+        ],
+        "test_mae_4dp": [
+            round(mae, 4),
+            round(float(exp002["lightgbm_test_mae_by_seed"]["seed0"]), 4),
+        ],
+    }
+    payload: dict[str, Any] = {
+        "check": "EXP-003's last fold reproduces EXP-002's seed-0 model",
+        "fold": fold.to_json(),
+        "checks_observed_vs_expected": checks,
+        "pass": all(a == b for a, b in checks.values()),
+        "test_mae": mae,
+        "dataset": {"path": str(dataset), "fingerprint": handle.fingerprint},
+    }
+    payload["provenance"] = provenance(command, SEED, {"dataset": handle.fingerprint}, run_start)
+    write_results(results_dir / "EXP-003-REPRO.json", payload)
+    return payload
 
 
 def evaluate_levels(
