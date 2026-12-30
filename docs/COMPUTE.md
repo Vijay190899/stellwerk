@@ -12,6 +12,8 @@
 | EXP-002 | Laptop | LightGBM single-threaded (built without OpenMP, [ADR-0007](adr/0007-tooling.md)) | 11 LightGBM fits; wall time in `results/EXP-002.json` |
 | EXP-003 | Laptop | LightGBM single-threaded | 9 folds on 0.5–3.0 million training rows, 77–512 s per fold; wall time 3,076 s. Peak RSS 6.84 GB, over the 6 GB budget ([FAIL-024](failures/FAIL-024-exp003-over-memory-budget.md)); evaluation frames narrowed afterwards |
 | EXP-003 reproduction check | Laptop | LightGBM single-threaded | 76 s, peak RSS 0.89 GB |
+| EXP-004 | Laptop | LightGBM single-threaded | 9 folds, 55–485 s per fold; wall time 1,995 s. Training stayed at about 3.4 GB, but evaluation peaked at 6.82 GB, again over budget ([FAIL-024](failures/FAIL-024-exp003-over-memory-budget.md)); a streamed bootstrap is proposed, not measured |
+| DB-exactness check | Laptop | Polars | 0.5 s, peak RSS 1.06 GB |
 | CI | GitHub Actions `ubuntu-latest` | 4 vCPU | About 4.5 min including the LightGBM source build |
 | GNN training (stage 3) | Planned: local GPU, sweeps on AWS spot | — | Not yet run |
 
