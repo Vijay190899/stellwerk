@@ -72,6 +72,8 @@ def part_a(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             con.execute("SELECT count(*) FROM gtfs_trips_day").fetchall()[0][0]
         ),
         "coupled_blind_spot": rides.coupled(con),
+        # Descriptive, added after the first run: where the ambiguity comes from.
+        "ambiguity": _ambiguity(con),
         "by_category": {},
     }
     by_cat = _rows(
@@ -97,6 +99,39 @@ def part_a(con: duckdb.DuckDBPyConnection) -> dict[str, Any]:
             "precision": precision(vd.get("confirmed", 0), vd.get("refuted", 0)),
         }
     return out
+
+
+def _ambiguity(con: duckdb.DuckDBPyConnection) -> dict[str, int]:
+    def one(sql: str) -> int:
+        return int(con.execute(sql).fetchall()[0][0])
+
+    return {
+        "ambiguous_with_tied_gtfs_trips": one(
+            """
+            WITH c AS (
+                SELECT c.ride_key, c.gap_min = min(c.gap_min) OVER (PARTITION BY c.ride_key) AS best
+                FROM ride_candidates c JOIN ride_status s USING (ride_key)
+                WHERE s.status = 'ambiguous'
+            )
+            SELECT count(*) FROM (SELECT ride_key FROM c WHERE best GROUP BY 1 HAVING count(*) > 1)
+            """
+        ),
+        "gtfs_trip_pairs_with_the_same_key": one(
+            """
+            SELECT count(*) FROM gtfs_trips_day a JOIN gtfs_trips_day b
+              ON a.origin_cluster = b.origin_cluster AND a.first_dep = b.first_dep
+             AND a.category = b.category
+             AND (a.trip_id < b.trip_id OR (a.trip_id = b.trip_id AND a.service_date < b.service_date))
+            """
+        ),
+        "db_ride_pairs_with_the_same_key": one(
+            """
+            SELECT count(*) FROM db_rides a JOIN db_rides b
+              ON a.origin_cluster = b.origin_cluster AND a.first_dep = b.first_dep
+             AND a.category = b.category AND a.ride_key < b.ride_key
+            """
+        ),
+    }
 
 
 def part_b(con: duckdb.DuckDBPyConnection, archive_files: list[str], run_id: str) -> dict[str, Any]:

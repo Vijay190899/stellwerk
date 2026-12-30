@@ -414,6 +414,7 @@ def test_ride_matching_and_check(tmp_path: Path) -> None:
 
     a = exp006.part_a(con)
     assert a["status"]["matched"] == 1 and a["precision"]["evidence"] == "insufficient evidence"
+    assert a["ambiguity"]["gtfs_trip_pairs_with_the_same_key"] == 0
     assert exp006.decide(a, {"precision": exp006.precision(0, 0)})["decision"] == (
         "insufficient evidence"
     )
