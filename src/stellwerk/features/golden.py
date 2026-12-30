@@ -16,6 +16,7 @@ import json
 import multiprocessing
 import resource
 import sys
+from collections.abc import Callable
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from typing import Any
@@ -54,6 +55,16 @@ def build_month(
     return out, report.counts
 
 
+def _digest(path: Path) -> dict[str, Any]:
+    return {"fingerprint": file_fingerprint(path), "digest": parquet_digest(path)}
+
+
+def _isolated[T](fn: Callable[..., T], *args: Any) -> T:
+    """Run ``fn(*args)`` in a fresh process and return its result."""
+    with ProcessPoolExecutor(max_workers=1, mp_context=multiprocessing.get_context("spawn")) as p:
+        return p.submit(fn, *args).result()
+
+
 def _reference(results_dir: Path, month: str) -> dict[str, Any]:
     path = results_dir / f"DATASET-{month}.json"
     if not path.exists():
@@ -84,32 +95,31 @@ def run(
     entries: dict[str, Any] = {}
     for month in months:
         ref = _reference(results_dir, month)
-        # Each build runs in its own process, so DuckDB's memory is returned before the digest
-        # reads the result (FAIL-022).
-        spawn = multiprocessing.get_context("spawn")
-        with ProcessPoolExecutor(max_workers=1, mp_context=spawn) as pool:
-            job = pool.submit(build_month, raw_dir, month, work_dir, memory_limit, threads)
-            path, counts = job.result()
-        cand = parquet_digest(path)
+        # Builds and digests each run in a process of their own, so the memory one step holds
+        # is returned before the next starts (FAIL-022).
+        path, counts = _isolated(build_month, raw_dir, month, work_dir, memory_limit, threads)
+        cand = _isolated(_digest, path)
         entry: dict[str, Any] = {
             "reference": ref,
             "candidate": {
-                "fingerprint": file_fingerprint(path),
-                "content_digest": cand.digest,
-                "rows": cand.rows,
+                "fingerprint": cand["fingerprint"],
+                "content_digest": cand["digest"].digest,
+                "rows": cand["digest"].rows,
                 "counts": counts,
             },
         }
         ref_file = reference_dir / f"snapshots-{month}.parquet" if reference_dir else None
         if ref_file is not None and ref_file.exists():
-            ref_digest = parquet_digest(ref_file)
-            entry["reference"]["file_fingerprint_checked"] = file_fingerprint(ref_file)
-            entry["reference"]["content_digest"] = ref_digest.digest
-            entry["differing_columns"] = ref_digest.differing_columns(cand)
+            ref_digest = _isolated(_digest, ref_file)
+            entry["reference"]["file_fingerprint_checked"] = ref_digest["fingerprint"]
+            entry["reference"]["content_digest"] = ref_digest["digest"].digest
+            entry["differing_columns"] = ref_digest["digest"].differing_columns(cand["digest"])
         entry["fingerprint_identical"] = entry["candidate"]["fingerprint"] == ref["fingerprint"]
         ref_content = entry["reference"].get("content_digest")
         # Without a reference file only the recorded fingerprint can be compared.
-        entry["content_identical"] = None if ref_content is None else ref_content == cand.digest
+        entry["content_identical"] = (
+            None if ref_content is None else ref_content == cand["digest"].digest
+        )
         entries[month] = entry
     payload = {
         "question": "Does the source-neutral feature module rebuild every month bit for bit?",
@@ -120,8 +130,8 @@ def run(
         ),
         "settings": {"duckdb_memory_limit": memory_limit, "duckdb_threads": threads},
         "peak_rss_mb": {
-            "digests": peak_rss_mb(),
-            "largest_build": peak_rss_mb(resource.RUSAGE_CHILDREN),
+            "coordinator": peak_rss_mb(),
+            "largest_step": peak_rss_mb(resource.RUSAGE_CHILDREN),
         },
         "provenance": provenance(
             command, 0, {m: e["candidate"]["fingerprint"] for m, e in entries.items()}, run_start
