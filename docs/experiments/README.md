@@ -6,5 +6,7 @@ One record per experiment that was actually run. Each states the question, hypot
 |---|---|---|---|---|
 | [001](EXP-001-how-good-is-db-forecast.md) | How good is Deutsche Bahn's own forecast? | 2026-11, all weeks and test weeks | [EXP-001.json](../../results/EXP-001.json) | done |
 | [002](EXP-002-can-a-tabular-model-beat-db.md) | Can a tabular model beat it? | 2026-11, test weeks 22–30 Nov | [EXP-002.json](../../results/EXP-002.json) | done |
+| [005](EXP-005-station-mapping.md) | Can every DB station be mapped to a gtfs.de station, and are the mappings right? | 2026-11 stations; timetables of 2026-12-17 | `EXP-005.json` once run | pre-registered |
+| [006](EXP-006-ride-mapping.md) | Can DB's trains be matched to gtfs.de trips, without train numbers? | 2026-12-17; live overlap 22:57–23:27 | `EXP-006.json` once run | pre-registered |
 
 Supporting runs that are not experiments but feed them: [INSPECT-2026-11](../../results/INSPECT-2026-11.json) (snapshot semantics), [DATASET-2026-11](../../results/DATASET-2026-11.json) (dataset build), [COLLECTOR-2026-12-17](../../results/COLLECTOR-2026-12-17.json) (first collector run).
