@@ -59,6 +59,18 @@ Rides whose origin stop is not in the data (trains starting abroad, before 02:00
 
 **Negative result.** If a condition fails, the matching is not used for stage 2; the misses and refuted pairs are analysed by category and origin, and a revised key is a new pre-registered experiment.
 
+> **Amendment 1 (2026-12-30, before any ride was matched): the replacement key, how it can fail, and how the criterion treats the change.**
+>
+> - **The key.** (train category, origin station, first planned departure ± 2 min), with the origin station taken through the EXP-005 station map and the pair kept only if each side is the other's nearest candidate. The origin station replaces ADR-0012's train number, which gtfs.de does not publish ([FAIL-020](../failures/FAIL-020-gtfs-has-no-train-numbers.md)). `route_short_name` cannot stand in for it: it is the line (`RE1`, `ICE 23`), shared by every train on the line. No train numbers are assumed anywhere in this design; the stop sequence and planned times at the later stops are the check, not the key.
+> - **Expected failure modes, each reported as a count:**
+>   1. *No key on DB's side:* the train starts abroad, before 02:00 or at a station whose plan request failed, so its origin stop is not in the data.
+>   2. *Station map errors:* an unmapped origin gives no candidate; a wrongly mapped one can give a wrong candidate, which the later-stop check should refute.
+>   3. *Category labels that differ between the sources,* mostly private operators (DB's `HLB` with line `RB90` against gtfs.de's `RB90`) and products outside the six categories: no candidate.
+>   4. *Two trains of the same category leaving the same station within 2 min,* such as coupled trains that split later or S-Bahn lines that share a trunk: ambiguous, or a wrong pair that the check refutes once the routes part. Coupled portions that stay together over every compared stop cannot be told apart by either key or check; this blind spot is counted as matched pairs that have a second DB ride with the same origin, category, departure (± 2 min) and later stops.
+>   5. *Timetables that differ:* DB's plan carries short-term construction timetables that the static feed of 14 December may not, so a train can be missing on one side or leave more than 2 min apart: no candidate.
+>   6. *Trains split differently:* one gtfs.de trip for two DB rides (or the reverse) changes the origin of one side: no candidate.
+> - **How the pre-registered criterion handles the change.** The change was made before the design was fixed and is part of the pre-registration published on 2026-12-30 (pull request #3); the decision rule above is unchanged and applies to this key as written. Because the key no longer carries a train-level identifier, precision is judged only by the later stops, which is why pairs with fewer than 2 comparable stops are left unchecked rather than counted as confirmed. Failure modes 1, 3, 5 and 6 lower the match rate, not the precision; modes 2 and 4 can lower the precision. A train number from another source (for example a timetable export that fills `trip_short_name`) would be a new key and a new experiment.
+
 ## Results
 
 Not yet run.
