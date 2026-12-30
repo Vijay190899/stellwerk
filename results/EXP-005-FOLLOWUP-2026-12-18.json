@@ -1,0 +1,975 @@
+{
+ "question": "EXP-005 amendment 1: the served map without name-only mappings, checked again on 2026-12-18 with the unchanged rule",
+ "map": {
+  "digest": "sha256:fd0722508ad9efb0e60cddf0e097571cac3646ceeb99bbface26309d00b0aa7a",
+  "served_methods": [
+   "name+coord",
+   "coord",
+   "reviewed"
+  ]
+ },
+ "withheld": {
+  "stations": 32,
+  "stop_share_lost": 0.0034,
+  "dataset_example_share_lost": 0.0047,
+  "list": [
+   {
+    "eva": "08000252",
+    "db_name": "Minden (Westf)",
+    "gtfs_name": "Minden, Kaiserstra\u00dfe",
+    "distance_m": 474.9,
+    "stops_per_day_2026_11": 179.8
+   },
+   {
+    "eva": "08006131",
+    "db_name": "W\u00e4chterhof",
+    "gtfs_name": "W\u00e4chterhof",
+    "distance_m": 396.4,
+    "stops_per_day_2026_11": 117.0
+   },
+   {
+    "eva": "08000781",
+    "db_name": "Baierbrunn",
+    "gtfs_name": "Baierbrunn",
+    "distance_m": 443.8,
+    "stops_per_day_2026_11": 112.4
+   },
+   {
+    "eva": "08011502",
+    "db_name": "Erfurt-Bischleben",
+    "gtfs_name": "Erfurt, Bischleben",
+    "distance_m": 399.2,
+    "stops_per_day_2026_11": 112.2
+   },
+   {
+    "eva": "08010142",
+    "db_name": "Grimmenthal",
+    "gtfs_name": "Grimmenthal (Bushaltestelle)",
+    "distance_m": 445.8,
+    "stops_per_day_2026_11": 90.6
+   },
+   {
+    "eva": "08010274",
+    "db_name": "Plaue (Th\u00fcr)",
+    "gtfs_name": "Plaue, Postplatz",
+    "distance_m": 429.1,
+    "stops_per_day_2026_11": 83.4
+   },
+   {
+    "eva": "08098262",
+    "db_name": "M\u00fcnchen Hbf",
+    "gtfs_name": "M\u00fcnchen Hbf",
+    "distance_m": 357.5,
+    "stops_per_day_2026_11": 80.0
+   },
+   {
+    "eva": "08012811",
+    "db_name": "Rothenstein (Saale)",
+    "gtfs_name": "Rothenstein",
+    "distance_m": 433.2,
+    "stops_per_day_2026_11": 60.2
+   },
+   {
+    "eva": "08004662",
+    "db_name": "Ohlstadt",
+    "gtfs_name": "Ohlstadt",
+    "distance_m": 435.2,
+    "stops_per_day_2026_11": 50.6
+   },
+   {
+    "eva": "08011503",
+    "db_name": "Erfurt-Gispersleben",
+    "gtfs_name": "Erfurt, Gispersleben",
+    "distance_m": 486.4,
+    "stops_per_day_2026_11": 49.4
+   },
+   {
+    "eva": "08004449",
+    "db_name": "Norddeich",
+    "gtfs_name": "Norddeich(Norden) Mole",
+    "distance_m": 334.4,
+    "stops_per_day_2026_11": 44.9
+   },
+   {
+    "eva": "08011958",
+    "db_name": "Jena-Zw\u00e4tzen",
+    "gtfs_name": "Jena, Zw\u00e4tzen",
+    "distance_m": 328.5,
+    "stops_per_day_2026_11": 41.3
+   },
+   {
+    "eva": "08013398",
+    "db_name": "Zeutsch",
+    "gtfs_name": "Zeutsch (Bushaltestelle)",
+    "distance_m": 377.3,
+    "stops_per_day_2026_11": 39.7
+   },
+   {
+    "eva": "08011993",
+    "db_name": "Karsdorf",
+    "gtfs_name": "Karsdorf, Bahnhof (Bus)",
+    "distance_m": 375.5,
+    "stops_per_day_2026_11": 38.6
+   },
+   {
+    "eva": "08011438",
+    "db_name": "Ducherow",
+    "gtfs_name": "Ducherow Bahnhof",
+    "distance_m": 372.5,
+    "stops_per_day_2026_11": 37.7
+   },
+   {
+    "eva": "08005901",
+    "db_name": "Triangel",
+    "gtfs_name": "Triangel, Bahnhof",
+    "distance_m": 337.2,
+    "stops_per_day_2026_11": 37.7
+   },
+   {
+    "eva": "08010383",
+    "db_name": "Wittgensdorf ob Bf",
+    "gtfs_name": "Wittgensdorf, Ob Bf",
+    "distance_m": 335.1,
+    "stops_per_day_2026_11": 37.4
+   },
+   {
+    "eva": "08017050",
+    "db_name": "Chemnitz K\u00fcchwald",
+    "gtfs_name": "Chemnitz, K\u00fcchwald",
+    "distance_m": 389.2,
+    "stops_per_day_2026_11": 37.4
+   },
+   {
+    "eva": "08011138",
+    "db_name": "Bennungen",
+    "gtfs_name": "Bennungen (S\u00fcdharz) (Bus)",
+    "distance_m": 413.3,
+    "stops_per_day_2026_11": 37.0
+   },
+   {
+    "eva": "08012314",
+    "db_name": "Marlishausen",
+    "gtfs_name": "Marlishausen (Bushaltestelle)",
+    "distance_m": 479.0,
+    "stops_per_day_2026_11": 36.1
+   },
+   {
+    "eva": "08013069",
+    "db_name": "Strohkirchen",
+    "gtfs_name": "Strohkirchen",
+    "distance_m": 553.7,
+    "stops_per_day_2026_11": 36.1
+   },
+   {
+    "eva": "08012504",
+    "db_name": "Niederwillingen",
+    "gtfs_name": "Niederwillingen (Bushaltestelle)",
+    "distance_m": 498.1,
+    "stops_per_day_2026_11": 35.9
+   },
+   {
+    "eva": "08011822",
+    "db_name": "Harras (Th\u00fcr)",
+    "gtfs_name": "Harras",
+    "distance_m": 321.7,
+    "stops_per_day_2026_11": 34.1
+   },
+   {
+    "eva": "08012524",
+    "db_name": "Obergrunstedt",
+    "gtfs_name": "Obergrunstedt (Bushaltestelle)",
+    "distance_m": 430.3,
+    "stops_per_day_2026_11": 34.1
+   },
+   {
+    "eva": "08013179",
+    "db_name": "Vachdorf",
+    "gtfs_name": "Vachdorf (Bushaltestelle)",
+    "distance_m": 434.7,
+    "stops_per_day_2026_11": 34.0
+   },
+   {
+    "eva": "08012946",
+    "db_name": "Schweikershain",
+    "gtfs_name": "Schweikershain, Bahnhof",
+    "distance_m": 498.5,
+    "stops_per_day_2026_11": 32.5
+   },
+   {
+    "eva": "08000618",
+    "db_name": "Aschaffenburg Hochschule",
+    "gtfs_name": "Aschaffenburg, Hochschule",
+    "distance_m": 343.1,
+    "stops_per_day_2026_11": 30.3
+   },
+   {
+    "eva": "08012750",
+    "db_name": "Rentwertshausen",
+    "gtfs_name": "Rentwertshausen (Bushaltestelle)",
+    "distance_m": 369.4,
+    "stops_per_day_2026_11": 22.3
+   },
+   {
+    "eva": "08012391",
+    "db_name": "M\u00fccka",
+    "gtfs_name": "M\u00fccka Bahnhof",
+    "distance_m": 371.5,
+    "stops_per_day_2026_11": 21.1
+   },
+   {
+    "eva": "08011183",
+    "db_name": "Bibra",
+    "gtfs_name": "Bibra (Bushaltestelle)",
+    "distance_m": 382.9,
+    "stops_per_day_2026_11": 19.9
+   },
+   {
+    "eva": "08011065",
+    "db_name": "Bachfeld",
+    "gtfs_name": "Bachfeld",
+    "distance_m": 433.5,
+    "stops_per_day_2026_11": 17.1
+   },
+   {
+    "eva": "08012984",
+    "db_name": "Seltendorf",
+    "gtfs_name": "Seltendorf (Bushaltestelle)",
+    "distance_m": 398.0,
+    "stops_per_day_2026_11": 17.1
+   }
+  ]
+ },
+ "coverage_served": {
+  "stations": 5271,
+  "stations_mapped": 5160,
+  "station_share": 0.9789,
+  "stops": 14423067,
+  "stops_at_mapped": 14272269,
+  "stop_share": 0.9895,
+  "by_tier": {
+   "hub": {
+    "stations": 20,
+    "stations_mapped": 20,
+    "stop_share": 1.0
+   },
+   "top 200": {
+    "stations": 184,
+    "stations_mapped": 184,
+    "stop_share": 1.0
+   },
+   "201-1000": {
+    "stations": 796,
+    "stations_mapped": 790,
+    "stop_share": 0.9945
+   },
+   "rest": {
+    "stations": 4271,
+    "stations_mapped": 4166,
+    "stop_share": 0.98
+   }
+  },
+  "dataset_examples": 923539,
+  "dataset_example_share": 0.987
+ },
+ "unmapped_reasons": {
+  "name match too far away": 1,
+  "no candidate": 77,
+  "no candidate, no coordinates": 1
+ },
+ "check": {
+  "day": "2026-12-18",
+  "db_calls": 513598,
+  "gtfs_calls": 618228,
+  "rule": "checked if at least 10 DB calls; confirmed if agreement >= 0.5",
+  "overall": {
+   "mapped": 5160,
+   "checked": 5114,
+   "unchecked": 46,
+   "confirmed": 5088,
+   "refuted": 26,
+   "precision": 0.9949,
+   "wilson_95": [
+    0.9926,
+    0.9965
+   ],
+   "precision_stop_weighted": 0.9962
+  },
+  "by_method": {
+   "name+coord": {
+    "mapped": 4994,
+    "checked": 4949,
+    "unchecked": 45,
+    "confirmed": 4925,
+    "refuted": 24,
+    "precision": 0.9952,
+    "wilson_95": [
+     0.9928,
+     0.9967
+    ],
+    "precision_stop_weighted": 0.9966
+   },
+   "coord": {
+    "mapped": 157,
+    "checked": 156,
+    "unchecked": 1,
+    "confirmed": 154,
+    "refuted": 2,
+    "precision": 0.9872,
+    "wilson_95": [
+     0.9545,
+     0.9965
+    ],
+    "precision_stop_weighted": 0.9828
+   },
+   "reviewed": {
+    "mapped": 9,
+    "checked": 9,
+    "unchecked": 0,
+    "confirmed": 9,
+    "refuted": 0,
+    "precision": 1.0,
+    "wilson_95": [
+     0.7009,
+     1.0
+    ],
+    "precision_stop_weighted": 1.0
+   }
+  },
+  "sensitivity": {
+   "0.3": {
+    "name+coord": {
+     "mapped": 4994,
+     "checked": 4949,
+     "unchecked": 45,
+     "confirmed": 4930,
+     "refuted": 19,
+     "precision": 0.9962,
+     "wilson_95": [
+      0.994,
+      0.9975
+     ],
+     "precision_stop_weighted": 0.9975
+    },
+    "coord": {
+     "mapped": 157,
+     "checked": 156,
+     "unchecked": 1,
+     "confirmed": 154,
+     "refuted": 2,
+     "precision": 0.9872,
+     "wilson_95": [
+      0.9545,
+      0.9965
+     ],
+     "precision_stop_weighted": 0.9828
+    },
+    "reviewed": {
+     "mapped": 9,
+     "checked": 9,
+     "unchecked": 0,
+     "confirmed": 9,
+     "refuted": 0,
+     "precision": 1.0,
+     "wilson_95": [
+      0.7009,
+      1.0
+     ],
+     "precision_stop_weighted": 1.0
+    }
+   },
+   "0.7": {
+    "name+coord": {
+     "mapped": 4994,
+     "checked": 4949,
+     "unchecked": 45,
+     "confirmed": 4915,
+     "refuted": 34,
+     "precision": 0.9931,
+     "wilson_95": [
+      0.9904,
+      0.9951
+     ],
+     "precision_stop_weighted": 0.9933
+    },
+    "coord": {
+     "mapped": 157,
+     "checked": 156,
+     "unchecked": 1,
+     "confirmed": 153,
+     "refuted": 3,
+     "precision": 0.9808,
+     "wilson_95": [
+      0.945,
+      0.9934
+     ],
+     "precision_stop_weighted": 0.9762
+    },
+    "reviewed": {
+     "mapped": 9,
+     "checked": 9,
+     "unchecked": 0,
+     "confirmed": 9,
+     "refuted": 0,
+     "precision": 1.0,
+     "wilson_95": [
+      0.7009,
+      1.0
+     ],
+     "precision_stop_weighted": 1.0
+    }
+   }
+  },
+  "refuted_worst_first": [
+   {
+    "eva": "08004493",
+    "db_name": "N\u00fcrnberg-Frankenstadion",
+    "gtfs_name": "N\u00fcrnberg-Frankenstadion",
+    "method": "coord",
+    "distance_m": 0.2,
+    "stops_per_day_2026_11": 175.5,
+    "db_calls": "190",
+    "agreement": 0.026,
+    "db_calls_by_label": {
+     "S": 190
+    },
+    "gtfs_calls_by_category": {
+     "S": 13
+    }
+   },
+   {
+    "eva": "08004597",
+    "db_name": "Vellmar-Obervellmar",
+    "gtfs_name": "Vellmar-Obervellmar",
+    "method": "name+coord",
+    "distance_m": 0.1,
+    "stops_per_day_2026_11": 157.6,
+    "db_calls": "174",
+    "agreement": 0.195,
+    "db_calls_by_label": {
+     "RB": 34,
+     "RT": 140
+    },
+    "gtfs_calls_by_category": {
+     "RB": 34
+    }
+   },
+   {
+    "eva": "08000140",
+    "db_name": "Baunatal-Guntershausen",
+    "gtfs_name": "Baunatal-Guntershausen",
+    "method": "name+coord",
+    "distance_m": 0.1,
+    "stops_per_day_2026_11": 107.2,
+    "db_calls": "116",
+    "agreement": 0.422,
+    "db_calls_by_label": {
+     "RT": 67,
+     "HLB": 16,
+     "RB": 23,
+     "RE": 6,
+     "CAN": 4
+    },
+    "gtfs_calls_by_category": {
+     "RB": 33,
+     "RE": 16
+    }
+   },
+   {
+    "eva": "08002933",
+    "db_name": "Hofgeismar",
+    "gtfs_name": "Hofgeismar",
+    "method": "name+coord",
+    "distance_m": 0.1,
+    "stops_per_day_2026_11": 94.9,
+    "db_calls": "103",
+    "agreement": 0.301,
+    "db_calls_by_label": {
+     "NX": 31,
+     "RT": 72
+    },
+    "gtfs_calls_by_category": {
+     "RE": 31
+    }
+   },
+   {
+    "eva": "08002484",
+    "db_name": "Guxhagen",
+    "gtfs_name": "Guxhagen",
+    "method": "name+coord",
+    "distance_m": 0.1,
+    "stops_per_day_2026_11": 92.2,
+    "db_calls": "107",
+    "agreement": 0.374,
+    "db_calls_by_label": {
+     "CAN": 40,
+     "RT": 67
+    },
+    "gtfs_calls_by_category": {
+     "RB": 40
+    }
+   },
+   {
+    "eva": "08003388",
+    "db_name": "K\u00f6rle",
+    "gtfs_name": "K\u00f6rle",
+    "method": "name+coord",
+    "distance_m": 0.2,
+    "stops_per_day_2026_11": 90.6,
+    "db_calls": "71",
+    "agreement": 0.056,
+    "db_calls_by_label": {
+     "RT": 67,
+     "CAN": 4
+    },
+    "gtfs_calls_by_category": {
+     "RB": 4
+    }
+   },
+   {
+    "eva": "08005125",
+    "db_name": "Melsungen-R\u00f6hrenfurth",
+    "gtfs_name": "Melsungen-R\u00f6hrenfurth",
+    "method": "name+coord",
+    "distance_m": 0.0,
+    "stops_per_day_2026_11": 90.6,
+    "db_calls": "71",
+    "agreement": 0.056,
+    "db_calls_by_label": {
+     "RT": 67,
+     "CAN": 4
+    },
+    "gtfs_calls_by_category": {
+     "RB": 4
+    }
+   },
+   {
+    "eva": "08003042",
+    "db_name": "Igel",
+    "gtfs_name": "Igel, Bahnhof",
+    "method": "name+coord",
+    "distance_m": 51.0,
+    "stops_per_day_2026_11": 83.2,
+    "db_calls": "88",
+    "agreement": 0.432,
+    "db_calls_by_label": {
+     "RE": 19,
+     "DB": 35,
+     "RB": 34
+    },
+    "gtfs_calls_by_category": {
+     "RB": 34,
+     "RE": 37
+    }
+   },
+   {
+    "eva": "08003199",
+    "db_name": "Kassel-Oberzwehren",
+    "gtfs_name": "Kassel-Oberzwehren",
+    "method": "name+coord",
+    "distance_m": 0.2,
+    "stops_per_day_2026_11": 77.0,
+    "db_calls": "100",
+    "agreement": 0.33,
+    "db_calls_by_label": {
+     "CAN": 4,
+     "HLB": 7,
+     "RT": 67,
+     "RB": 21,
+     "RE": 1
+    },
+    "gtfs_calls_by_category": {
+     "RB": 31,
+     "RE": 2
+    }
+   },
+   {
+    "eva": "08005039",
+    "db_name": "Baunatal-Rengershausen",
+    "gtfs_name": "Baunatal-Rengershausen",
+    "method": "name+coord",
+    "distance_m": 0.2,
+    "stops_per_day_2026_11": 76.9,
+    "db_calls": "90",
+    "agreement": 0.256,
+    "db_calls_by_label": {
+     "CAN": 4,
+     "HLB": 7,
+     "RT": 67,
+     "RB": 11,
+     "RE": 1
+    },
+    "gtfs_calls_by_category": {
+     "RB": 21,
+     "RE": 2
+    }
+   },
+   {
+    "eva": "08002168",
+    "db_name": "Gaildorf West",
+    "gtfs_name": "Gaildorf West",
+    "method": "name+coord",
+    "distance_m": 27.1,
+    "stops_per_day_2026_11": 73.7,
+    "db_calls": "75",
+    "agreement": 0.267,
+    "db_calls_by_label": {
+     "ARV": 14,
+     "TRI": 55,
+     "RE": 6
+    },
+    "gtfs_calls_by_category": {
+     "RE": 20
+    }
+   },
+   {
+    "eva": "08004188",
+    "db_name": "Murrhardt",
+    "gtfs_name": "Murrhardt",
+    "method": "name+coord",
+    "distance_m": 4.7,
+    "stops_per_day_2026_11": 73.7,
+    "db_calls": "75",
+    "agreement": 0.267,
+    "db_calls_by_label": {
+     "ARV": 14,
+     "TRI": 55,
+     "RE": 6
+    },
+    "gtfs_calls_by_category": {
+     "RE": 20
+    }
+   },
+   {
+    "eva": "08004681",
+    "db_name": "Oppenweiler (W\u00fcrtt)",
+    "gtfs_name": "Oppenweiler",
+    "method": "name+coord",
+    "distance_m": 8.6,
+    "stops_per_day_2026_11": 73.2,
+    "db_calls": "75",
+    "agreement": 0.267,
+    "db_calls_by_label": {
+     "ARV": 14,
+     "TRI": 55,
+     "RE": 6
+    },
+    "gtfs_calls_by_category": {
+     "RE": 20
+    }
+   },
+   {
+    "eva": "08005795",
+    "db_name": "Sulzbach (Murr)",
+    "gtfs_name": "Sulzbach (M)",
+    "method": "name+coord",
+    "distance_m": 4.7,
+    "stops_per_day_2026_11": 73.0,
+    "db_calls": "75",
+    "agreement": 0.267,
+    "db_calls_by_label": {
+     "ARV": 14,
+     "TRI": 55,
+     "RE": 6
+    },
+    "gtfs_calls_by_category": {
+     "RE": 20
+    }
+   },
+   {
+    "eva": "08003962",
+    "db_name": "Melsungen-Schwarzenberg",
+    "gtfs_name": "Melsungen-Schwarzenberg",
+    "method": "name+coord",
+    "distance_m": 1.0,
+    "stops_per_day_2026_11": 54.9,
+    "db_calls": "71",
+    "agreement": 0.056,
+    "db_calls_by_label": {
+     "RT": 67,
+     "CAN": 4
+    },
+    "gtfs_calls_by_category": {
+     "RB": 4
+    }
+   },
+   {
+    "eva": "08003971",
+    "db_name": "Melsungen Bartenwetzerbr\u00fccke",
+    "gtfs_name": "Melsungen Bartenwetzerbr\u00fccke",
+    "method": "name+coord",
+    "distance_m": 59.6,
+    "stops_per_day_2026_11": 54.9,
+    "db_calls": "71",
+    "agreement": 0.056,
+    "db_calls_by_label": {
+     "RT": 67,
+     "CAN": 4
+    },
+    "gtfs_calls_by_category": {
+     "RB": 4
+    }
+   },
+   {
+    "eva": "08001982",
+    "db_name": "Fichtenberg",
+    "gtfs_name": "Fichtenberg Bahnhof",
+    "method": "name+coord",
+    "distance_m": 39.2,
+    "stops_per_day_2026_11": 45.2,
+    "db_calls": "44",
+    "agreement": 0.091,
+    "db_calls_by_label": {
+     "TRI": 40,
+     "ARV": 2,
+     "RE": 2
+    },
+    "gtfs_calls_by_category": {
+     "RE": 4
+    }
+   },
+   {
+    "eva": "08002026",
+    "db_name": "Fornsbach",
+    "gtfs_name": "Fornsbach",
+    "method": "name+coord",
+    "distance_m": 1.4,
+    "stops_per_day_2026_11": 43.4,
+    "db_calls": "42",
+    "agreement": 0.048,
+    "db_calls_by_label": {
+     "TRI": 40,
+     "ARV": 2
+    },
+    "gtfs_calls_by_category": {
+     "RE": 2
+    }
+   },
+   {
+    "eva": "08010310",
+    "db_name": "Salzwedel",
+    "gtfs_name": "Salzwedel",
+    "method": "name+coord",
+    "distance_m": 0.1,
+    "stops_per_day_2026_11": 35.2,
+    "db_calls": "40",
+    "agreement": 0.1,
+    "db_calls_by_label": {
+     "RE": 38,
+     "IC": 2
+    },
+    "gtfs_calls_by_category": {
+     "IC": 2,
+     "RE": 38
+    }
+   },
+   {
+    "eva": "08010172",
+    "db_name": "Hohenwulsch",
+    "gtfs_name": "Hohenwulsch",
+    "method": "name+coord",
+    "distance_m": 0.1,
+    "stops_per_day_2026_11": 34.5,
+    "db_calls": "37",
+    "agreement": 0.054,
+    "db_calls_by_label": {
+     "RE": 37
+    },
+    "gtfs_calls_by_category": {
+     "RE": 37
+    }
+   },
+   {
+    "eva": "08011277",
+    "db_name": "Brunau-Packebusch",
+    "gtfs_name": "Brunau-Packebusch",
+    "method": "name+coord",
+    "distance_m": 0.0,
+    "stops_per_day_2026_11": 33.8,
+    "db_calls": "37",
+    "agreement": 0.054,
+    "db_calls_by_label": {
+     "RE": 37
+    },
+    "gtfs_calls_by_category": {
+     "RE": 37
+    }
+   },
+   {
+    "eva": "08012014",
+    "db_name": "Kl\u00e4den (Kr Stendal)",
+    "gtfs_name": "Kl\u00e4den (Stendal)",
+    "method": "coord",
+    "distance_m": 0.2,
+    "stops_per_day_2026_11": 33.4,
+    "db_calls": "37",
+    "agreement": 0.054,
+    "db_calls_by_label": {
+     "RE": 37
+    },
+    "gtfs_calls_by_category": {
+     "RE": 37
+    }
+   },
+   {
+    "eva": "08011545",
+    "db_name": "Fleetmark",
+    "gtfs_name": "Fleetmark",
+    "method": "name+coord",
+    "distance_m": 0.0,
+    "stops_per_day_2026_11": 32.6,
+    "db_calls": "37",
+    "agreement": 0.027,
+    "db_calls_by_label": {
+     "RE": 37
+    },
+    "gtfs_calls_by_category": {
+     "RE": 37
+    }
+   },
+   {
+    "eva": "08012673",
+    "db_name": "Pretzier (Altm)",
+    "gtfs_name": "Pretzier (Altmark)",
+    "method": "name+coord",
+    "distance_m": 0.1,
+    "stops_per_day_2026_11": 32.6,
+    "db_calls": "38",
+    "agreement": 0.053,
+    "db_calls_by_label": {
+     "RE": 38
+    },
+    "gtfs_calls_by_category": {
+     "RE": 38
+    }
+   },
+   {
+    "eva": "08000440",
+    "db_name": "Schnega",
+    "gtfs_name": "Schnega",
+    "method": "name+coord",
+    "distance_m": 5.6,
+    "stops_per_day_2026_11": 23.9,
+    "db_calls": "18",
+    "agreement": 0.056,
+    "db_calls_by_label": {
+     "RE": 18
+    },
+    "gtfs_calls_by_category": {
+     "RE": 34
+    }
+   }
+  ],
+  "diagnostic_unmapped": {
+   "evaluated": 6,
+   "best_at_least_0_5": 0,
+   "stations": [
+    {
+     "eva": "08003196",
+     "best_gtfs_station": "Kassel Bahnhof Wilhelmsh\u00f6he",
+     "agreement": 0.25,
+     "db_calls": "140"
+    },
+    {
+     "eva": "08006068",
+     "best_gtfs_station": "Kassel Bahnhof Wilhelmsh\u00f6he",
+     "agreement": 0.179,
+     "db_calls": "140"
+    },
+    {
+     "eva": "08003197",
+     "best_gtfs_station": "Kassel Bahnhof Wilhelmsh\u00f6he",
+     "agreement": 0.25,
+     "db_calls": "140"
+    },
+    {
+     "eva": "08003198",
+     "best_gtfs_station": "Kassel Bahnhof Wilhelmsh\u00f6he",
+     "agreement": 0.243,
+     "db_calls": "140"
+    },
+    {
+     "eva": "08004060",
+     "best_gtfs_station": "Vellmar-Obervellmar",
+     "agreement": 0.0,
+     "db_calls": "72"
+    },
+    {
+     "eva": "08003015",
+     "best_gtfs_station": "Hofgeismar",
+     "agreement": 0.083,
+     "db_calls": "72"
+    }
+   ]
+  }
+ },
+ "decision": {
+  "methods_with_30_checked_precise": {
+   "name+coord": true,
+   "coord": true
+  },
+  "stop_share_at_least_95pct": true,
+  "all_hubs_mapped_and_confirmed": true,
+  "hubs": {
+   "08000152": true,
+   "08070003": true,
+   "08000244": true,
+   "08098160": true,
+   "08002549": true,
+   "08000105": true,
+   "08000207": true,
+   "08000085": true,
+   "08000096": true,
+   "08010101": true,
+   "08000013": true,
+   "08000115": true,
+   "08011113": true,
+   "08000080": true,
+   "08000086": true,
+   "08000147": true,
+   "08000128": true,
+   "08000284": true,
+   "08003200": true,
+   "08010205": true
+  },
+  "accepted": true
+ },
+ "provenance": {
+  "command": "stellwerk --log-level WARNING exp005-followup",
+  "git_sha": "4e20537e62765c8085a61de24e1981fa1b3f4ed3",
+  "created_at": "2026-12-30T20:21:45+00:00",
+  "seed": 0,
+  "data": {
+   "data-2026-11.parquet": "sha256:d53abf769fa7e7f53a7bf639e3b5bbfc06441fc3a958a87509bc9cef26737d93",
+   "fv_free.zip": "sha256:23cc700958b7ae2e00a6943c2496f71a3b30ccfba02daec91c52a3e65779bfbe",
+   "rv_free.zip": "sha256:5569d76da16c48475228505f7a58023e9607ee59d7dc07dd4db1ff357a5e7338",
+   "date_2026-12-17_hour_02_03_04_05_06_07_08_09_10_11_12.parquet": "sha256:a001ee2f3df46137edfcb8bd893ff5ccf2bb665877a86adff200d94c1d0f183b",
+   "date_2026-12-17_hour_13_14_15_16_17_18_19_20_21_22.parquet": "sha256:d93ad1cf06109ae67af8295be22ae720bbb8c8720f4f8564166526957965464c",
+   "date_2026-12-17_hour_23.parquet": "sha256:50a87c566a9b20e3a8de4a5cb6c59c333966daf56b010952d998355c5f2af54e",
+   "date_2026-12-18_hour_00_01_02_03.parquet": "sha256:a1f6d48adf1b32e011de7892bb6ef7ff104561f64491eeb6f7fdc1cf543dd259",
+   "date_2026-12-18_hour_04_05_06_07_08_09_10_11_12.parquet": "sha256:c8cec73bc7898bb08a27dddc9f4a3cb6e253d5360b5f95b316452d978749dd33",
+   "date_2026-12-18_hour_13_14_15_16_17_18_19_20_21_22.parquet": "sha256:7a726a663071a463587f038021b77717e119a2ee3bfbf317699bb9b27b9c3d9d",
+   "date_2026-12-18_hour_23.parquet": "sha256:effa9d6932c0f0de888dc6c5dcb6caf8452f60d2e2106f25889476a263d9d252",
+   "dataset": "sha256:2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948",
+   "station_exceptions.csv": "sha256:23e482e4013d72e7c568b04401a2bacb7b40edb61685ec4742ff39b66b159d6e",
+   "station_map": "sha256:fd0722508ad9efb0e60cddf0e097571cac3646ceeb99bbface26309d00b0aa7a"
+  },
+  "hardware": {
+   "platform": "macOS-26.3.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "processor": "arm",
+   "cpu_count": 10,
+   "python": "3.12.16",
+   "cpu": "Apple M5",
+   "memory_gb": 16.0
+  },
+  "packages": {
+   "duckdb": "2.0.1",
+   "polars": "2.2.0",
+   "numpy": "2.5.5",
+   "lightgbm": "4.7.0",
+   "pyarrow": "26.0.1",
+   "mlflow-skinny": "3.18.2"
+  },
+  "wall_time_s": 3.5
+ }
+}
