@@ -481,13 +481,20 @@ def forest(
     zero: bool = False,
     reference: tuple[float, str] | None = None,
     sign: bool = False,
+    include: Sequence[float] = (),
+    tick_target: int = 5,
 ) -> float:
-    """Dot-and-whisker table: labels | plot | value column | rides. Returns the bottom y."""
+    """Dot-and-whisker table: labels | plot | value column | rides. Returns the bottom y.
+
+    ``include`` lists values the axis must cover even if no row reaches them, e.g. a little of
+    the positive side of a zero line so that "DB better" has room on the plot.
+    """
     lab_r, x0, x1, val_x, rides_r, pitch = 262.0, 280.0, 640.0, 664.0, float(RIGHT), 28.0
     rows = [r for _, rs in groups for r in rs] + ([pooled] if pooled else [])
-    lo = min([r.m["lo"] for r in rows] + ([0.0] if zero or reference else []))
-    hi = max([r.m["hi"] for r in rows] + ([0.0] if zero or reference else []))
-    ticks = nice_ticks(lo, hi)
+    extra = [*([0.0] if zero or reference else []), *include]
+    lo = min([r.m["lo"] for r in rows] + extra)
+    hi = max([r.m["hi"] for r in rows] + extra)
+    ticks = nice_ticks(lo, hi, tick_target)
     a, b = ticks[0], ticks[-1]
 
     def sx(v: float) -> float:
@@ -1108,6 +1115,80 @@ def importance_chart(exp2: Mapping[str, Any], top_n: int = 12) -> str:
     return c.render()
 
 
+CV_TITLE: Final = "LightGBM beats DB's forecast in all nine test weeks, September to November"
+MONTH_LONG: Final = {"2026-09": "September", "2026-10": "October", "2026-11": "November"}
+
+
+def cv_chart(exp3: Mapping[str, Any]) -> str:
+    """EXP-003: paired MAE difference LightGBM − DB per month and per test week, with 95 % CIs."""
+    key = "lightgbm - db_forecast"
+    by_month, by_week, labels = exp3["by_month"], exp3["by_week"], exp3["weeks"]
+    pooled_rows = exp3["pooled_row_weighted"]["result"]["overall"]
+    weeks_per_month = {m: sum(1 for w in by_week if w.startswith(m)) for m in by_month}
+
+    def plural(n: int) -> str:
+        return f"{n} test week" + ("" if n == 1 else "s")
+
+    month_rows = [
+        Row(
+            f"{MONTH_LONG.get(m, m)} ({plural(weeks_per_month[m])})",
+            by_month[m]["overall"]["metrics"][key]["mae"],
+            by_month[m]["overall"]["n_rides"],
+            quoted=True,
+        )
+        for m in sorted(by_month)
+    ]
+    week_rows = [
+        Row(labels.get(w, w), by_week[w]["overall"]["metrics"][key]["mae"],
+            by_week[w]["overall"]["n_rides"])
+        for w in sorted(by_week)
+    ]  # fmt: skip
+    pooled = Row(
+        "All, months weighted equally",
+        exp3["pooled_equal_weight"]["overall"]["mae_difference"][key],
+        pooled_rows["n_rides"],
+        pooled=True,
+    )
+    first, last = sorted(by_month)[0], sorted(by_month)[-1]
+    c = Canvas(
+        title=CV_TITLE,
+        subtitle=[
+            "Paired MAE difference, LightGBM minus DB's forecast, on identical forecasts; "
+            f"n = {pooled_rows['n_rows']:,} forecasts.",
+            "Each week is scored by a model trained only on earlier weeks. 95 % cluster-bootstrap "
+            "CIs over rides.",
+        ],
+        desc="Forest plot of the paired MAE difference in minutes between LightGBM and DB's "
+        "forecast with 95 % confidence intervals, for each month (its test weeks pooled) and "
+        "each of the nine test weeks, with a zero line and the mean of the three months last. "
+        "Negative values favour LightGBM.",
+        source=source_line(("EXP-003", exp3), month=f"{first} to {last}"),
+        notes=[
+            "In September and October DB's forecast often equals the later reported delay "
+            "(FAIL-025); both models inherit this,",
+            "so sizes are not comparable between months. All: the mean of the three monthly "
+            "differences.",
+            "Intervals narrower than the marker are hidden.",
+        ],
+    )
+    y = c.header() + 18
+    y = forest(
+        c,
+        [("By month", month_rows), ("By test week", week_rows)],
+        pooled,
+        Series("lightgbm", "LightGBM", LIGHTGBM.color, LIGHTGBM.shape),
+        y,
+        "Δ MAE, LightGBM − DB (minutes)",
+        "Δ MAE [95 % CI]",
+        zero=True,
+        sign=True,
+        include=(0.05,),
+        tick_target=6,
+    )
+    c.height = y + 60
+    return c.render()
+
+
 # --------------------------------------------------------------------------- entry point
 
 FIGURES: Final[dict[str, tuple[tuple[str, ...], Callable[..., str]]]] = {
@@ -1117,6 +1198,7 @@ FIGURES: Final[dict[str, tuple[tuple[str, ...], Callable[..., str]]]] = {
     "data-label-funnel.svg": (("DATASET-2026-11", "INSPECT-2026-11"), funnel_chart),
     "results-exp001-slices.svg": (("EXP-001",), slices_chart),
     "model-feature-importance.svg": (("EXP-002",), importance_chart),
+    "results-exp003-weeks.svg": (("EXP-003",), cv_chart),
 }
 
 
