@@ -49,7 +49,15 @@ Seeds 1 and 2: MAE 1.77 each; spread across seeds 1.7657–1.7686.
 
 80 % intervals from the quantile models cover 79.8 % of test arrivals overall, but 82–84 % in the first hour and 74.9 % at 120–240 min: not calibrated per horizon.
 
-**Where it should not be used:** below 60 minutes ahead the model is slightly worse than DB's own forecast; a horizon gate is planned, not yet tested.
+**Across months** ([EXP-003](experiments/EXP-003-does-the-gain-hold.md)). The same configuration was retrained week by week from September to November. Its paired difference to DB is −0.14 [−0.15, −0.14] (Sep), −0.14 [−0.14, −0.13] (Oct) and −0.15 [−0.16, −0.14] (Nov), and it is better in all nine test weeks.
+
+- The gain comes from horizons of two hours and more (−0.39 to −0.59 min).
+- At one to two hours it helps only in November.
+- Below one hour it is worse than DB in every month.
+
+**Without DB's forecast** ([EXP-004](experiments/EXP-004-without-db-forecast.md)), the model is 1.46–2.00 min worse than DB in every month. It is a correction layer on DB's forecast, not a replacement.
+
+**Where it should not be used:** below 60 minutes ahead the model is slightly worse than DB's own forecast in every month, and between 60 and 120 minutes it helps only in November. A horizon gate (DB below 120 minutes) is planned, not yet tested.
 
 ## Feature importance
 
