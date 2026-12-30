@@ -1,0 +1,618 @@
+{
+ "check": "share of forecasts where DB's forecast at t equals the delay DB reported later",
+ "exact_tolerance_min": 0.01,
+ "delayed_threshold_min": 3.0,
+ "by_month": {
+  "2026-09": [
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": false,
+    "delayed": false,
+    "n": 43783,
+    "db_equals_reported_share": 0.9999,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": false,
+    "delayed": true,
+    "n": 10946,
+    "db_equals_reported_share": 0.9991,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": true,
+    "delayed": false,
+    "n": 250241,
+    "db_equals_reported_share": 1.0,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": true,
+    "delayed": true,
+    "n": 129191,
+    "db_equals_reported_share": 0.9992,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": false,
+    "delayed": false,
+    "n": 1392064,
+    "db_equals_reported_share": 0.5334,
+    "origin_departure_over_1h_after_t": 0.9502
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": false,
+    "delayed": true,
+    "n": 784905,
+    "db_equals_reported_share": 0.0564,
+    "origin_departure_over_1h_after_t": 0.8991
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": true,
+    "delayed": false,
+    "n": 19534,
+    "db_equals_reported_share": 0.4513,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": true,
+    "delayed": true,
+    "n": 43885,
+    "db_equals_reported_share": 0.0854,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": false,
+    "delayed": false,
+    "n": 120790,
+    "db_equals_reported_share": 0.9999,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": false,
+    "delayed": true,
+    "n": 38062,
+    "db_equals_reported_share": 0.9987,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": true,
+    "delayed": false,
+    "n": 159612,
+    "db_equals_reported_share": 1.0,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": true,
+    "delayed": true,
+    "n": 103586,
+    "db_equals_reported_share": 0.9984,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": false,
+    "delayed": false,
+    "n": 431735,
+    "db_equals_reported_share": 0.9999,
+    "origin_departure_over_1h_after_t": 0.0005
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": false,
+    "delayed": true,
+    "n": 160298,
+    "db_equals_reported_share": 0.9977,
+    "origin_departure_over_1h_after_t": 0.0005
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": true,
+    "delayed": false,
+    "n": 164673,
+    "db_equals_reported_share": 1.0,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": true,
+    "delayed": true,
+    "n": 130798,
+    "db_equals_reported_share": 0.9942,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": false,
+    "delayed": false,
+    "n": 1125770,
+    "db_equals_reported_share": 0.9908,
+    "origin_departure_over_1h_after_t": 0.5346
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": false,
+    "delayed": true,
+    "n": 496417,
+    "db_equals_reported_share": 0.9014,
+    "origin_departure_over_1h_after_t": 0.428
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": true,
+    "delayed": false,
+    "n": 77545,
+    "db_equals_reported_share": 0.9977,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": true,
+    "delayed": true,
+    "n": 92986,
+    "db_equals_reported_share": 0.8706,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": false,
+    "delayed": false,
+    "n": 48,
+    "db_equals_reported_share": 1.0,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": false,
+    "delayed": true,
+    "n": 93,
+    "db_equals_reported_share": 0.9785,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": true,
+    "delayed": false,
+    "n": 11693,
+    "db_equals_reported_share": 1.0,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": true,
+    "delayed": true,
+    "n": 89962,
+    "db_equals_reported_share": 0.9973,
+    "origin_departure_over_1h_after_t": 0.0
+   }
+  ],
+  "2026-10": [
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": false,
+    "delayed": false,
+    "n": 30250,
+    "db_equals_reported_share": 0.9999,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": false,
+    "delayed": true,
+    "n": 8231,
+    "db_equals_reported_share": 0.9983,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": true,
+    "delayed": false,
+    "n": 177745,
+    "db_equals_reported_share": 0.9999,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": true,
+    "delayed": true,
+    "n": 98469,
+    "db_equals_reported_share": 0.997,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": false,
+    "delayed": false,
+    "n": 890655,
+    "db_equals_reported_share": 0.5381,
+    "origin_departure_over_1h_after_t": 0.9457
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": false,
+    "delayed": true,
+    "n": 495203,
+    "db_equals_reported_share": 0.0494,
+    "origin_departure_over_1h_after_t": 0.8963
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": true,
+    "delayed": false,
+    "n": 13707,
+    "db_equals_reported_share": 0.4332,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": true,
+    "delayed": true,
+    "n": 28686,
+    "db_equals_reported_share": 0.0699,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": false,
+    "delayed": false,
+    "n": 86164,
+    "db_equals_reported_share": 0.9998,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": false,
+    "delayed": true,
+    "n": 28598,
+    "db_equals_reported_share": 0.9977,
+    "origin_departure_over_1h_after_t": 0.0001
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": true,
+    "delayed": false,
+    "n": 114231,
+    "db_equals_reported_share": 0.9999,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": true,
+    "delayed": true,
+    "n": 77061,
+    "db_equals_reported_share": 0.9933,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": false,
+    "delayed": false,
+    "n": 290664,
+    "db_equals_reported_share": 0.9968,
+    "origin_departure_over_1h_after_t": 0.0005
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": false,
+    "delayed": true,
+    "n": 118267,
+    "db_equals_reported_share": 0.9679,
+    "origin_departure_over_1h_after_t": 0.0008
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": true,
+    "delayed": false,
+    "n": 112976,
+    "db_equals_reported_share": 0.9986,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": true,
+    "delayed": true,
+    "n": 93919,
+    "db_equals_reported_share": 0.9616,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": false,
+    "delayed": false,
+    "n": 743239,
+    "db_equals_reported_share": 0.9297,
+    "origin_departure_over_1h_after_t": 0.5252
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": false,
+    "delayed": true,
+    "n": 351956,
+    "db_equals_reported_share": 0.7818,
+    "origin_departure_over_1h_after_t": 0.4172
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": true,
+    "delayed": false,
+    "n": 52799,
+    "db_equals_reported_share": 0.9259,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": true,
+    "delayed": true,
+    "n": 63857,
+    "db_equals_reported_share": 0.7521,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": false,
+    "delayed": false,
+    "n": 25,
+    "db_equals_reported_share": 1.0,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": false,
+    "delayed": true,
+    "n": 69,
+    "db_equals_reported_share": 1.0,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": true,
+    "delayed": false,
+    "n": 8597,
+    "db_equals_reported_share": 0.999,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": true,
+    "delayed": true,
+    "n": 67715,
+    "db_equals_reported_share": 0.9935,
+    "origin_departure_over_1h_after_t": 0.0
+   }
+  ],
+  "2026-11": [
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": false,
+    "delayed": false,
+    "n": 12879,
+    "db_equals_reported_share": 0.9997,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": false,
+    "delayed": true,
+    "n": 3043,
+    "db_equals_reported_share": 0.9961,
+    "origin_departure_over_1h_after_t": 0.0003
+   },
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": true,
+    "delayed": false,
+    "n": 77100,
+    "db_equals_reported_share": 0.9997,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "0-15",
+    "ride_started": true,
+    "delayed": true,
+    "n": 38586,
+    "db_equals_reported_share": 0.9914,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": false,
+    "delayed": false,
+    "n": 146636,
+    "db_equals_reported_share": 0.5522,
+    "origin_departure_over_1h_after_t": 0.9283
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": false,
+    "delayed": true,
+    "n": 85091,
+    "db_equals_reported_share": 0.0051,
+    "origin_departure_over_1h_after_t": 0.8673
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": true,
+    "delayed": false,
+    "n": 4258,
+    "db_equals_reported_share": 0.3974,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "120-240",
+    "ride_started": true,
+    "delayed": true,
+    "n": 9765,
+    "db_equals_reported_share": 0.0236,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": false,
+    "delayed": false,
+    "n": 36038,
+    "db_equals_reported_share": 0.9997,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": false,
+    "delayed": true,
+    "n": 10293,
+    "db_equals_reported_share": 0.9904,
+    "origin_departure_over_1h_after_t": 0.0003
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": true,
+    "delayed": false,
+    "n": 47791,
+    "db_equals_reported_share": 0.9996,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "15-30",
+    "ride_started": true,
+    "delayed": true,
+    "n": 28177,
+    "db_equals_reported_share": 0.9798,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": false,
+    "delayed": false,
+    "n": 90592,
+    "db_equals_reported_share": 0.9902,
+    "origin_departure_over_1h_after_t": 0.0004
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": false,
+    "delayed": true,
+    "n": 26826,
+    "db_equals_reported_share": 0.8485,
+    "origin_departure_over_1h_after_t": 0.001
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": true,
+    "delayed": false,
+    "n": 38789,
+    "db_equals_reported_share": 0.9957,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "30-60",
+    "ride_started": true,
+    "delayed": true,
+    "n": 24127,
+    "db_equals_reported_share": 0.8324,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": false,
+    "delayed": false,
+    "n": 130661,
+    "db_equals_reported_share": 0.568,
+    "origin_departure_over_1h_after_t": 0.4581
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": false,
+    "delayed": true,
+    "n": 52848,
+    "db_equals_reported_share": 0.0729,
+    "origin_departure_over_1h_after_t": 0.3825
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": true,
+    "delayed": false,
+    "n": 11601,
+    "db_equals_reported_share": 0.5283,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "60-120",
+    "ride_started": true,
+    "delayed": true,
+    "n": 13262,
+    "db_equals_reported_share": 0.1063,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": false,
+    "delayed": false,
+    "n": 12,
+    "db_equals_reported_share": 1.0,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": false,
+    "delayed": true,
+    "n": 26,
+    "db_equals_reported_share": 1.0,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": true,
+    "delayed": false,
+    "n": 3861,
+    "db_equals_reported_share": 0.9977,
+    "origin_departure_over_1h_after_t": 0.0
+   },
+   {
+    "horizon_bucket": "overdue",
+    "ride_started": true,
+    "delayed": true,
+    "n": 31277,
+    "db_equals_reported_share": 0.9843,
+    "origin_departure_over_1h_after_t": 0.0
+   }
+  ]
+ },
+ "provenance": {
+  "command": "stellwerk check-db-exact",
+  "git_sha": "786c57b4f0fe62d2a1891fcb214a1e3e10e70e7e",
+  "created_at": "2026-12-30T20:30:01+00:00",
+  "seed": 0,
+  "data": {
+   "dataset 2026-09": "sha256:4e17e8910b6c3f79ea613e4341d72b76c6c5de528582bc215cfcaa1bccff4d8d",
+   "dataset 2026-10": "sha256:d032fa1682739586052044ff8b16989a321b772a745e5a70716ca38ddd73011e",
+   "dataset 2026-11": "sha256:2bdc751e9333eeeadca2f4660610870e5ef0a5d337559118ace38d51068cf948"
+  },
+  "hardware": {
+   "platform": "macOS-26.3.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "processor": "arm",
+   "cpu_count": 10,
+   "python": "3.12.16",
+   "cpu": "Apple M5",
+   "memory_gb": 16.0
+  },
+  "packages": {
+   "duckdb": "2.0.1",
+   "polars": "2.2.0",
+   "numpy": "2.5.5",
+   "lightgbm": "4.7.0",
+   "pyarrow": "26.0.1",
+   "mlflow-skinny": "3.18.2"
+  },
+  "wall_time_s": 0.3
+ }
+}
