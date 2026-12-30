@@ -35,6 +35,13 @@ What would change our mind: a month in which the interval of the overall paired 
 
 A model is never trained or validated on its test week or on any later week.
 
+> **Amendment 1 (2026-12-30, before any model was trained): a sliding window of two training weeks.**
+>
+> - **What the backfill showed.** The archive was snapshotted more often in September (3.9 runs a day, median gap 5.3 h) and October (3.6, 5.9 h) than in November (3.0, 10.1 h). Far more pending forecasts therefore have an observed label: 5,878,617 examples in September and 3,953,083 in October, against 923,539 in November ([DATASET-2026-09](../../results/DATASET-2026-09.json), [DATASET-2026-10](../../results/DATASET-2026-10.json), [DATASET-2026-11](../../results/DATASET-2026-11.json)).
+> - **Why the expanding window was dropped.** Its last fold would train on about 10 million rows, 19 times EXP-002's training set, on single-threaded LightGBM. Its November folds would also learn mostly from September and October rows, whose features, such as the age of the last observed delay, follow a different snapshot cadence.
+> - **The new training set.** Each fold now trains on the two weeks before its validation week, exactly the shape of EXP-002. Everything else stays as registered.
+> - **A built-in check.** The last fold trains on 1–14 Nov, validates on 15–21 Nov and tests on 22–30 Nov. Those are EXP-002's training and validation rows, so its model must be EXP-002's seed-0 model: best iteration 1,709. On identical test rows it must give EXP-002's test MAE of 1.7686.
+
 **Predictors.**
 
 - Timetable (delay 0), persistence and DB's forecast, as in EVAL_PROTOCOL section 6.

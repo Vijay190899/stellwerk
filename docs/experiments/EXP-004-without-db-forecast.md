@@ -21,6 +21,8 @@ The LightGBM of [EXP-002](EXP-002-can-a-tabular-model-beat-db.md) takes DB's own
 
 **Shared with EXP-003.** The same datasets, weeks, folds, embargo, test rows, seed, hyperparameters and early stopping.
 
+> **Amendment 1 (2026-12-30, before any model was trained).** The folds are those of EXP-003 as amended there: a sliding window of two training weeks.
+
 **Features.** The 23 features of EXP-002 minus the three computed from DB's predicted times: `db_pred_delay_min`, `db_pred_dep_delay_min` and `station_mean_db_delay_min`. That leaves 20 features.
 
 **Target and objective.** The model predicts the arrival delay itself with an L1 objective.
