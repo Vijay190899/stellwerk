@@ -61,3 +61,33 @@ Design consequences: examples are selected by DB's predicted time after *t* (kee
 | November | 2.97 | 10.1 h | 923,539 |
 
 More forecasts are therefore followed by a snapshot after the arrival: 86.0 % and 73.0 % of forecast stops, against 41.1 %. Peak RSS was 5.0–5.98 GB with DuckDB capped at 4 GB, and nothing spilled to disk. Consequences for the next experiments: month differences mix season with cadence, and a pooled number is dominated by September ([DATA_CARD](DATA_CARD.md)).
+
+**19:23–19:25 · EXP-003 and EXP-004 pre-registered** (draft PR #1). Two dated amendments followed before any model was trained.
+- **Amendment 1: a sliding window of two training weeks.** September and October hold 6.4 and 4.3 times November's examples, so an expanding window would have trained on about 10 million rows, mostly at another snapshot cadence ([FAIL-018](failures/FAIL-018-months-differ-in-snapshot-cadence.md)).
+- **Amendment 2: the cadence confound.** A secondary slice by observation age, and equal-weight pooling.
+
+**19:33–20:24 · EXP-003 run** (git `2029928`, 3,076 s, [EXP-003](experiments/EXP-003-does-the-gain-hold.md)).
+- LightGBM − DB: −0.14 (Sep), −0.14 (Oct) and −0.15 (Nov) min, all intervals below zero; 9 of 9 test weeks better.
+- By horizon:
+  - 2–4 h better in every month;
+  - every bucket below one hour worse in every month;
+  - 1–2 h mixed, a pre-registered negative result.
+- November reproduces EXP-001 exactly.
+- The last fold reproduces EXP-002's seed-0 model: same rows, iteration 1,709, test MAE 1.7686 ([EXP-003-REPRO](../results/EXP-003-REPRO.json)).
+- Peak RSS 6.84 GB, over the 6 GB budget ([FAIL-024](failures/FAIL-024-exp003-over-memory-budget.md)).
+
+**20:30 · Why DB looks better in September and October** ([FAIL-025](failures/FAIL-025-db-forecast-equals-reported-delay.md)). Take delayed trains that had not yet left their origin, one to two hours ahead. DB's forecast equals the delay it reported later for 90.1 % of them in September, 78.2 % in October and 7.3 % in November ([CHECK-DB-EXACT](../results/CHECK-DB-EXACT.json)). In those months the "actual" arrival is mostly DB's forecast carried forward. The label rule can be fooled by a stale forecast once its time is past; the cause is not established. Month comparisons of DB's accuracy are therefore descriptive only.
+
+**20:29–21:01 · EXP-004 run** (git `f7d0219`, 1,995 s, [EXP-004](experiments/EXP-004-without-db-forecast.md)).
+- Without DB's forecast LightGBM scores 3.18, 3.15 and 3.38 min.
+- Against DB that is +2.00, +1.81 and +1.46; against persistence −0.52, −0.54 and −0.51.
+- It reaches 21.6 % [21.4, 21.9] of the full model's gain over persistence.
+- 2–4 h ahead it beats DB in November only (−0.24).
+- Peak RSS 6.82 GB, a second breach of the budget: the narrowed frames did not cover the bootstrap step. A streamed bootstrap is proposed, not measured.
+
+**21:06 · Stage-1 write-up published in the repository.** [How good is Deutsche Bahn's own forecast?](writeups/how-good-is-db-forecast.md) and [Wie gut ist die Prognose der DB?](writeups/wie-gut-ist-die-db-prognose.md) are merged (PR #5). It builds on November and shows September and October with the FAIL-025 caveat. Stage 1's gate is met. Posting the write-up elsewhere is the owner's decision.
+
+**Same day · Stage 2 without containers** (PRs #3 and #4; records [EXP-005](experiments/EXP-005-station-mapping.md), [EXP-006](experiments/EXP-006-ride-mapping.md), [ADR-0012](adr/0012-train-serve-skew-and-station-mapping.md)).
+- **Feature module.** A source-neutral feature module rebuilds September to November bit for bit and gives identical features from both adapters on the live archive.
+- **Station map.** It covers 99.30 % of November's stops, and 99.49 % of checked mappings are confirmed. It was not accepted under the pre-registered rule ([FAIL-023](failures/FAIL-023-wilson-bound-without-minimum-n.md)); the served map without name-only mappings passed a second day.
+- **Ride map.** Accepted: 99.96 % of checked matches are right.
