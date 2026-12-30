@@ -103,7 +103,7 @@ What does hold in all three months:
 
 - DB is near-exact in the first hour and weakest two to four hours ahead (3.02, 3.14 and 4.76 minutes);
 - long-distance trains are hardest;
-- DB's bias is negative in all 54 month-level slices.
+- DB's bias is negative in all 51 month-level slices and in every month overall.
 
 ### 7. The error is partly systematic: can it be corrected?
 
