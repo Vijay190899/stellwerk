@@ -145,6 +145,21 @@ The worst slices are lines, not methods: the 26 refuted mappings cluster on four
 > - **A new check day.** As the negative-result clause requires, the check is repeated on 2026-12-18 with the rule unchanged (at least 10 DB calls, agreement at least 0.5, conditions 1–3 for the served methods) and reported next to EXP-005 as a follow-up, not as a replacement.
 > - **Name-only mappings** return only under a new pre-registered rule with a feasible *n*, for example a per-station confirmation on several independent check days.
 
-## Follow-up (amendment 1)
+## Follow-up (amendment 1): the served map, checked again on 2026-12-18
 
-Not yet run.
+[EXP-005-FOLLOWUP-2026-12-18.json](../../results/EXP-005-FOLLOWUP-2026-12-18.json), git `4e20537`, the same map (`sha256:fd072250…`), the rule unchanged; 513,598 DB calls and 618,228 gtfs.de calls on 18 December.
+
+**What withholding the name-only mappings costs** (measured on 2026-11): 32 stations, **0.34 percentage points of planned stops** (served: 98.95 %) and **0.47 points of dataset examples** (served: 98.70 %). All 20 hubs and all other top-200 stations stay served; tier 3 loses 2 stations, tier 4 30.
+
+| Method | Checked | Confirmed | Precision | 95 % CI |
+|---|---|---|---|---|
+| name+coord | 4,949 | 4,925 | 99.52 % | [99.28, 99.67] |
+| coord | 156 | 154 | 98.72 % | [95.45, 99.65] |
+| reviewed | 9 | 9 | 100 % | [70.09, 100] |
+| **Served, all** | **5,114** | **5,088** | **99.49 %** | **[99.26, 99.65]** |
+
+All 20 hubs are confirmed again. Under the unchanged rule the served map meets all three conditions on the second day. The reviewed entries (9 checked) are below the minimum *n* that FAIL-023 introduces for new rules; by that standard their precision is "insufficient evidence", and they are served on the strength of their written reasons.
+
+The same 26 mappings are refuted on both days. The results file now records their calls by train category on both sides, which shows the disagreement directly: at Vellmar-Obervellmar DB's plan has 34 RB and 140 RegioTram (`RT`) calls, the gtfs.de timetable the 34 RB calls only; at Murrhardt DB's plan has 55 + 14 calls by two operators (`TRI`, `ARV`) and 6 RE, the gtfs.de timetable 20 RE; at Salzwedel both have 38 RE and 2 IC calls, but at different minutes (agreement 0.10); at Nürnberg-Frankenstadion DB's plan has 190 S-Bahn calls, the gtfs.de timetable 13.
+
+This follow-up stands next to EXP-005; it does not change EXP-005's verdict.
