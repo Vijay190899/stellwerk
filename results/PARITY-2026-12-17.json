@@ -1,0 +1,95 @@
+{
+ "question": "Do equivalent events give identical features through both adapters?",
+ "archive": {
+  "files": 6,
+  "first_feed_ts_local": "2026-12-17 22:57:14",
+  "last": "2026-12-17 23:26:44"
+ },
+ "static_feeds": {
+  "fv_free.zip": "sha256:23cc700958b7ae2e00a6943c2496f71a3b30ccfba02daec91c52a3e65779bfbe",
+  "rv_free.zip": "sha256:5569d76da16c48475228505f7a58023e9607ee59d7dc07dd4db1ff357a5e7338"
+ },
+ "static_id_overlap": {
+  "stops": {
+   "ids": 25476,
+   "shared": 1284,
+   "shared_and_different": 0
+  },
+  "routes": {
+   "ids": 920,
+   "shared": 128,
+   "shared_and_different": 128
+  },
+  "calendar": {
+   "ids": 3835,
+   "shared": 1177,
+   "shared_and_different": 1170
+  },
+  "trips": {
+   "ids": 94088,
+   "shared": 0,
+   "shared_and_different": 0
+  }
+ },
+ "modes": {
+  "archived_changes": {
+   "identical": true,
+   "feature_rows": 33302,
+   "gtfs_rt_digest": "sha256:f410a125b0babfc14f6cba419ec11a49156aa21ae984467499081cb3b0ca164a",
+   "piebro_digest": "sha256:f410a125b0babfc14f6cba419ec11a49156aa21ae984467499081cb3b0ca164a",
+   "differing_columns": [],
+   "adapter": {
+    "archive_rows": 87512,
+    "rows_without_static_trip": 0,
+    "rows_without_static_stop": 0,
+    "rides": 6091,
+    "planned_stops": 91038,
+    "events": 87512
+   }
+  },
+  "state_every_300s": {
+   "identical": true,
+   "feature_rows": 63157,
+   "gtfs_rt_digest": "sha256:24053b257fa8d7c49c24e21541433e9b4e42ad05ba9100bdf5c1e8d04aab9d73",
+   "piebro_digest": "sha256:24053b257fa8d7c49c24e21541433e9b4e42ad05ba9100bdf5c1e8d04aab9d73",
+   "differing_columns": [],
+   "adapter": {
+    "archive_rows": 87512,
+    "rows_without_static_trip": 0,
+    "rows_without_static_stop": 0,
+    "rides": 6091,
+    "planned_stops": 91038,
+    "events": 313477
+   }
+  }
+ },
+ "identical": true,
+ "provenance": {
+  "command": "stellwerk --log-level WARNING parity",
+  "git_sha": "b568e09e2be0b7f60970582d0a1f4334a049898d",
+  "created_at": "2026-12-30T20:07:41+00:00",
+  "seed": 0,
+  "data": {
+   "fv_free.zip": "sha256:23cc700958b7ae2e00a6943c2496f71a3b30ccfba02daec91c52a3e65779bfbe",
+   "rv_free.zip": "sha256:5569d76da16c48475228505f7a58023e9607ee59d7dc07dd4db1ff357a5e7338"
+  },
+  "hardware": {
+   "platform": "macOS-26.3.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "processor": "arm",
+   "cpu_count": 10,
+   "python": "3.12.16",
+   "cpu": "Apple M5",
+   "memory_gb": 16.0
+  },
+  "packages": {
+   "duckdb": "2.0.1",
+   "polars": "2.2.0",
+   "numpy": "2.5.5",
+   "lightgbm": "4.7.0",
+   "pyarrow": "26.0.1",
+   "mlflow-skinny": "3.18.2"
+  },
+  "wall_time_s": 8.1
+ }
+}

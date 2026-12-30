@@ -1,0 +1,300 @@
+{
+ "question": "Can DB's trains be matched to gtfs.de trips, without train numbers?",
+ "key": {
+  "fields": [
+   "category",
+   "origin station (EXP-005 map)",
+   "first planned departure"
+  ],
+  "max_departure_gap_min": 2,
+  "check": {
+   "stop_tolerance_min": 1,
+   "confirmed_at": 0.8,
+   "refuted_below": 0.5,
+   "min_comparable_stops": 2
+  },
+  "min_checked_for_a_bound": 35
+ },
+ "sources": {
+  "trips_txt_columns": {
+   "fv_free": [
+    "route_id",
+    "service_id",
+    "trip_id"
+   ],
+   "rv_free": [
+    "route_id",
+    "service_id",
+    "trip_id"
+   ]
+  },
+  "gtfs_rt_trip_descriptor_fields": [
+   "schedule_relationship",
+   "start_date",
+   "trip_id"
+  ]
+ },
+ "part_a_whole_day": {
+  "db_rides": 40204,
+  "status": {
+   "ambiguous": 3365,
+   "no key: origin unmapped": 217,
+   "no candidate": 715,
+   "no key: origin not in plan": 3891,
+   "matched": 32016
+  },
+  "keyed": 36096,
+  "matched_share_of_keyed": 0.887,
+  "verdicts": {
+   "confirmed": 29950,
+   "unclear": 34,
+   "unchecked": 2021,
+   "refuted": 11
+  },
+  "precision": {
+   "checked": 29961,
+   "confirmed": 29950,
+   "refuted": 11,
+   "precision": 0.9996,
+   "wilson_95": [
+    0.9993,
+    0.9998
+   ],
+   "evidence": "sufficient"
+  },
+  "gtfs_trips_with_first_departure_in_window": 42884,
+  "coupled_blind_spot": 0,
+  "ambiguity": {
+   "ambiguous_with_tied_gtfs_trips": 3305,
+   "gtfs_trip_pairs_with_the_same_key": 2131,
+   "db_ride_pairs_with_the_same_key": 1680
+  },
+  "by_category": {
+   "EC": {
+    "status": {
+     "matched": 48,
+     "no candidate": 7,
+     "no key: origin not in plan": 42
+    },
+    "matched_share_of_keyed": 0.8727,
+    "precision": {
+     "checked": 35,
+     "confirmed": 35,
+     "refuted": 0,
+     "precision": 1.0,
+     "wilson_95": [
+      0.9011,
+      1.0
+     ],
+     "evidence": "sufficient"
+    }
+   },
+   "IC": {
+    "status": {
+     "ambiguous": 19,
+     "matched": 117,
+     "no candidate": 5,
+     "no key: origin not in plan": 30
+    },
+    "matched_share_of_keyed": 0.8298,
+    "precision": {
+     "checked": 110,
+     "confirmed": 110,
+     "refuted": 0,
+     "precision": 1.0,
+     "wilson_95": [
+      0.9663,
+      1.0
+     ],
+     "evidence": "sufficient"
+    }
+   },
+   "ICE": {
+    "status": {
+     "ambiguous": 20,
+     "matched": 542,
+     "no candidate": 1,
+     "no key: origin not in plan": 79
+    },
+    "matched_share_of_keyed": 0.9627,
+    "precision": {
+     "checked": 521,
+     "confirmed": 515,
+     "refuted": 6,
+     "precision": 0.9885,
+     "wilson_95": [
+      0.9751,
+      0.9947
+     ],
+     "evidence": "sufficient"
+    }
+   },
+   "RB": {
+    "status": {
+     "ambiguous": 1176,
+     "matched": 12209,
+     "no candidate": 295,
+     "no key: origin not in plan": 1679,
+     "no key: origin unmapped": 72
+    },
+    "matched_share_of_keyed": 0.8925,
+    "precision": {
+     "checked": 11197,
+     "confirmed": 11197,
+     "refuted": 0,
+     "precision": 1.0,
+     "wilson_95": [
+      0.9997,
+      1.0
+     ],
+     "evidence": "sufficient"
+    }
+   },
+   "RE": {
+    "status": {
+     "ambiguous": 992,
+     "matched": 5789,
+     "no candidate": 253,
+     "no key: origin not in plan": 272,
+     "no key: origin unmapped": 38
+    },
+    "matched_share_of_keyed": 0.823,
+    "precision": {
+     "checked": 5594,
+     "confirmed": 5589,
+     "refuted": 5,
+     "precision": 0.9991,
+     "wilson_95": [
+      0.9979,
+      0.9996
+     ],
+     "evidence": "sufficient"
+    }
+   },
+   "S": {
+    "status": {
+     "ambiguous": 1142,
+     "matched": 12914,
+     "no candidate": 42,
+     "no key: origin not in plan": 1182,
+     "no key: origin unmapped": 70
+    },
+    "matched_share_of_keyed": 0.916,
+    "precision": {
+     "checked": 12405,
+     "confirmed": 12405,
+     "refuted": 0,
+     "precision": 1.0,
+     "wilson_95": [
+      0.9997,
+      1.0
+     ],
+     "evidence": "sufficient"
+    }
+   },
+   "other": {
+    "status": {
+     "ambiguous": 16,
+     "matched": 397,
+     "no candidate": 112,
+     "no key: origin not in plan": 607,
+     "no key: origin unmapped": 37
+    },
+    "matched_share_of_keyed": 0.7562,
+    "precision": {
+     "checked": 99,
+     "confirmed": 99,
+     "refuted": 0,
+     "precision": 1.0,
+     "wilson_95": [
+      0.9626,
+      1.0
+     ],
+     "evidence": "sufficient"
+    }
+   }
+  },
+  "keyed_rides_starting_at_withheld_station": 94
+ },
+ "part_b_live_overlap": {
+  "run_id": "20261217T215718Z-efc1113c",
+  "live_trains": 6091,
+  "not_evaluable": 1532,
+  "evaluable": 4559,
+  "matched": 3778,
+  "matched_share": 0.8287,
+  "matched_share_rows": 0.8028,
+  "db_trains_running": 1842,
+  "db_trains_running_matched_in_archive": 1497,
+  "db_trains_running_matched_share": 0.8127,
+  "verdicts": {
+   "confirmed": 3545,
+   "unchecked": 233
+  },
+  "precision": {
+   "checked": 3545,
+   "confirmed": 3545,
+   "refuted": 0,
+   "precision": 1.0,
+   "wilson_95": [
+    0.9989,
+    1.0
+   ],
+   "evidence": "sufficient"
+  },
+  "reported_times": {
+   "calls": 6287,
+   "times_compared": 11204,
+   "median_abs_diff_min": 0.0,
+   "share_within_1_min": 0.8908
+  }
+ },
+ "decision": {
+  "part_a": "pass",
+  "part_b": "pass",
+  "decision": "accepted"
+ },
+ "provenance": {
+  "command": "stellwerk --log-level WARNING exp006",
+  "git_sha": "71c68a58728e28cf9c4e16d65a5a4dc2084c69c5",
+  "created_at": "2026-12-30T20:25:18+00:00",
+  "seed": 0,
+  "data": {
+   "data-2026-11.parquet": "sha256:d53abf769fa7e7f53a7bf639e3b5bbfc06441fc3a958a87509bc9cef26737d93",
+   "fv_free.zip": "sha256:23cc700958b7ae2e00a6943c2496f71a3b30ccfba02daec91c52a3e65779bfbe",
+   "rv_free.zip": "sha256:5569d76da16c48475228505f7a58023e9607ee59d7dc07dd4db1ff357a5e7338",
+   "date_2026-12-17_hour_02_03_04_05_06_07_08_09_10_11_12.parquet": "sha256:a001ee2f3df46137edfcb8bd893ff5ccf2bb665877a86adff200d94c1d0f183b",
+   "date_2026-12-17_hour_13_14_15_16_17_18_19_20_21_22.parquet": "sha256:d93ad1cf06109ae67af8295be22ae720bbb8c8720f4f8564166526957965464c",
+   "date_2026-12-17_hour_23.parquet": "sha256:50a87c566a9b20e3a8de4a5cb6c59c333966daf56b010952d998355c5f2af54e",
+   "date_2026-12-18_hour_00_01_02_03.parquet": "sha256:a1f6d48adf1b32e011de7892bb6ef7ff104561f64491eeb6f7fdc1cf543dd259",
+   "date_2026-12-18_hour_04_05_06_07_08_09_10_11_12.parquet": "sha256:c8cec73bc7898bb08a27dddc9f4a3cb6e253d5360b5f95b316452d978749dd33",
+   "date_2026-12-18_hour_13_14_15_16_17_18_19_20_21_22.parquet": "sha256:7a726a663071a463587f038021b77717e119a2ee3bfbf317699bb9b27b9c3d9d",
+   "date_2026-12-18_hour_23.parquet": "sha256:effa9d6932c0f0de888dc6c5dcb6caf8452f60d2e2106f25889476a263d9d252",
+   "part-20261217T215718Z-efc1113c-00001.parquet": "sha256:01535dfe39456670e95d088335b7ff76584cdc47566a6699bf7e172448b9835e",
+   "part-20261217T215718Z-efc1113c-00002.parquet": "sha256:a1868c6e7dd18fc04007126a84861324cd96e9bcfd51e7cdfecf9ace2864a8e6",
+   "part-20261217T215718Z-efc1113c-00003.parquet": "sha256:e9605cb0fa48b6cefbd39d3123165679235a2d4a3bcca614879dfecbc9ce4019",
+   "part-20261217T215718Z-efc1113c-00004.parquet": "sha256:e3d63f7ae296ea7b80220b19ec46a960f57be8674bf1e4066b8f8788785fa2e3",
+   "part-20261217T215718Z-efc1113c-00005.parquet": "sha256:db5497fc1e1a47863c03d7e324a1e801354df1050c6447d761b15acce88215a2",
+   "part-20261217T215718Z-efc1113c-00006.parquet": "sha256:e0ed47b182d11936ec9d43f13ebd0ba5706ab2a2494136092658b32cb24e524a",
+   "station_map": "sha256:fd0722508ad9efb0e60cddf0e097571cac3646ceeb99bbface26309d00b0aa7a"
+  },
+  "hardware": {
+   "platform": "macOS-26.3.1-arm64-arm-64bit",
+   "machine": "arm64",
+   "processor": "arm",
+   "cpu_count": 10,
+   "python": "3.12.16",
+   "cpu": "Apple M5",
+   "memory_gb": 16.0
+  },
+  "packages": {
+   "duckdb": "2.0.1",
+   "polars": "2.2.0",
+   "numpy": "2.5.5",
+   "lightgbm": "4.7.0",
+   "pyarrow": "26.0.1",
+   "mlflow-skinny": "3.18.2"
+  },
+  "wall_time_s": 3.6
+ }
+}

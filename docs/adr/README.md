@@ -15,7 +15,7 @@ Each record states the context, the decision, the alternatives that were rejecte
 | [0009](0009-cluster-bootstrap.md) | Confidence intervals by cluster bootstrap over train rides | Accepted | 1 |
 | [0010](0010-collector-design.md) | Collector design | Accepted | 0 |
 | [0011](0011-baselines-and-model-selection.md) | Baselines first, model selection on validation only | Accepted | 1 |
-| [0012](0012-train-serve-skew-and-station-mapping.md) | Train/serve skew and EVA ↔ GTFS station mapping | Proposed | 2 |
+| [0012](0012-train-serve-skew-and-station-mapping.md) | Train/serve skew and EVA ↔ GTFS station mapping | Accepted (decisions 1–3; 4–5 proposed) | 2 |
 | [0013](0013-streaming-feature-pipeline.md) | Streaming feature pipeline: Redpanda, Quix Streams, Feast | Proposed | 2 |
 | [0014](0014-dagster-registry-and-promotion.md) | Dagster, MLflow registry and the promotion gate | Proposed | 4 |
 | [0015](0015-hetzner-k3s-and-aws-spot.md) | k3s at Hetzner with Terraform; AWS spot training | Proposed | 0, 4 |

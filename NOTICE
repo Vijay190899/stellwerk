@@ -11,13 +11,17 @@ No raw or archived data is committed. The data the code downloads is licensed by
    Licence:  Creative Commons Attribution 4.0 International (CC BY 4.0)
              https://creativecommons.org/licenses/by/4.0/
    Used for: training and evaluation data; results/*.json and assets/*.svg are derived from it.
-   Revision: c1d8050dfc36a6ab6651de4a9704f193134f4328 (pinned in stellwerk.history.backfill)
+   Revision: c1d8050dfc36a6ab6651de4a9704f193134f4328 (pinned in stellwerk.history.backfill);
+             raw API archive for single days (station data, plan, changes) at revision
+             c974f36764d2fd2c65b40c1e3778355278b9a122 (pinned in stellwerk.history.raw).
+             Used also for the EVA to GTFS station and ride mapping (EXP-005, EXP-006).
 
 2. gtfs.de static GTFS feeds (fv_free, rv_free)
    Source:   https://gtfs.de/en/feeds/  (data provided by DELFI e.V., NeTEx dataset)
    Licence:  Creative Commons Attribution 4.0 International (CC BY 4.0), as linked on the feed pages
              (checked 2026-12-17)
-   Used for: the rail trip index that filters the realtime feed.
+   Used for: the rail trip index that filters the realtime feed, the GTFS-RT feature adapter and
+             the station and ride mapping. The station map itself is not published here.
 
 3. gtfs.de GTFS-RT realtime feed
    Source:   https://realtime.gtfs.de/realtime-free.pb  (see https://gtfs.de/en/realtime/)

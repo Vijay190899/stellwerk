@@ -104,6 +104,109 @@ def _cmd_archive_stats(args: argparse.Namespace, run_id: str) -> int:
     return 0
 
 
+def _cmd_golden(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.features import golden
+
+    payload = golden.run(
+        args.months,
+        args.raw,
+        args.work,
+        args.results,
+        args.reference,
+        args.out,
+        _command_line(),
+        memory_limit=args.memory_limit,
+        threads=args.threads,
+    )
+    log.info("golden test done", extra={"identical": payload["identical"], "run_id": run_id})
+    return 0 if payload["identical"] else 1
+
+
+def _cmd_parity(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.features import parity
+
+    payload = parity.run(args.archive, args.static, args.work, args.out, _command_line())
+    log.info("parity test done", extra={"identical": payload["identical"], "run_id": run_id})
+    return 0 if payload["identical"] else 1
+
+
+def _cmd_backfill_raw(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.history import raw
+
+    records = raw.backfill_days(args.days, args.out, revision=args.revision)
+    log.info("raw backfill done", extra={"files": len(records), "run_id": run_id})
+    return 0
+
+
+def _cmd_parse_raw(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.history import raw
+    from stellwerk.history.tables import connect
+
+    con = connect(memory_limit="1GB", threads=2)
+    parsed = raw.parse_day(con, args.raw, args.day, args.out)
+    log.info("raw day parsed", extra={"counts": parsed.counts, "run_id": run_id})
+    return 0
+
+
+def _cmd_exp005(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp005
+
+    exp005.run(
+        [str(p) for p in args.processed],
+        args.raw,
+        args.parsed,
+        args.static,
+        args.dataset,
+        args.dataset_record,
+        args.results,
+        args.work,
+        args.day,
+        _command_line(),
+        track=not args.no_mlflow,
+    )
+    log.info("EXP-005 done", extra={"run_id": run_id})
+    return 0
+
+
+def _cmd_exp006(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp006
+
+    exp006.run(
+        [str(p) for p in args.processed],
+        args.raw,
+        args.parsed,
+        args.static,
+        args.archive,
+        args.run,
+        args.probe,
+        args.results,
+        args.work,
+        args.day,
+        _command_line(),
+    )
+    log.info("EXP-006 done", extra={"run_id": run_id})
+    return 0
+
+
+def _cmd_exp005_followup(args: argparse.Namespace, run_id: str) -> int:
+    from stellwerk.experiments import exp005
+
+    exp005.followup(
+        [str(p) for p in args.processed],
+        args.raw,
+        args.parsed,
+        args.static,
+        args.dataset,
+        args.dataset_record,
+        args.results,
+        args.work,
+        args.day,
+        _command_line(),
+    )
+    log.info("EXP-005 follow-up done", extra={"run_id": run_id})
+    return 0
+
+
 def _cmd_inspect(args: argparse.Namespace, run_id: str) -> int:
     from stellwerk.dataset.pipeline import run_inspect
 
@@ -194,7 +297,30 @@ def _cmd_check_db_exact(args: argparse.Namespace, run_id: str) -> int:
     return 0
 
 
-def _add_repro(sub: Any) -> None:
+def _add_cv_commands(sub: Any) -> None:
+    """EXP-003, EXP-004, the EXP-002 reproduction check and the DB-exactness check."""
+    cv_months = [f"data/work/snapshots-2026-{m}.parquet" for m in ("09", "10", "11")]
+    for name, handler, text in (
+        (
+            "exp003",
+            _cmd_exp003,
+            "EXP-003: does the gain over DB hold from Sep to Nov? (blocked CV)",
+        ),
+        ("exp004", _cmd_exp004, "EXP-004: LightGBM without DB's forecast, on EXP-003's folds"),
+    ):
+        p = sub.add_parser(name, help=text)
+        p.add_argument("--datasets", type=Path, nargs="+", default=[Path(x) for x in cv_months])
+        p.add_argument(
+            "--predictions",
+            type=Path,
+            default=Path("data/work/exp003-predictions.parquet"),
+            help="EXP-003 writes its per-row test predictions here; EXP-004 reads them",
+        )
+        p.add_argument("--results", type=Path, default=Path("results"))
+        p.add_argument("--n-boot", type=int, default=1000)
+        p.add_argument("--no-mlflow", action="store_true")
+        p.set_defaults(handler=handler)
+
     r = sub.add_parser(
         "exp003-repro", help="check that EXP-003's last fold reproduces EXP-002's seed-0 model"
     )
@@ -209,6 +335,100 @@ def _add_repro(sub: Any) -> None:
     c.add_argument("--datasets", type=Path, nargs="+", default=[Path(x) for x in months])
     c.add_argument("--results", type=Path, default=Path("results"))
     c.set_defaults(handler=_cmd_check_db_exact)
+
+
+def _add_feature_commands(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    """``golden`` and ``parity``: the checks of the source-neutral feature module (ADR-0012)."""
+    g = sub.add_parser(
+        "golden", help="rebuild datasets and compare them bit for bit with main's builds"
+    )
+    g.add_argument("--months", nargs="+", required=True)
+    g.add_argument("--raw", type=Path, default=Path("data/raw/piebro"))
+    g.add_argument("--work", type=Path, default=Path("data/work/golden"))
+    g.add_argument("--results", type=Path, default=Path("results"))
+    g.add_argument("--reference", type=Path, default=None, help="dir with main's builds")
+    g.add_argument("--out", type=Path, default=Path("results/GOLDEN-FEATURES.json"))
+    g.add_argument("--memory-limit", default="1500MB")
+    g.add_argument("--threads", type=int, default=2)
+    g.set_defaults(handler=_cmd_golden)
+
+    q = sub.add_parser("parity", help="replay the live archive through both feature adapters")
+    q.add_argument("--archive", type=Path, default=Path("data/live/stop_time_updates"))
+    q.add_argument(
+        "--static",
+        type=Path,
+        nargs="+",
+        default=[
+            Path("data/raw/gtfs_static/fv_free.zip"),
+            Path("data/raw/gtfs_static/rv_free.zip"),
+        ],
+    )
+    q.add_argument("--work", type=Path, default=Path("data/work/parity"))
+    q.add_argument("--out", type=Path, default=Path("results/PARITY-2026-12-17.json"))
+    q.set_defaults(handler=_cmd_parity)
+
+
+def _add_mapping_commands(sub: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    """Raw DB days and the station and ride mappings (ADR-0012, EXP-005, EXP-006)."""
+    from datetime import date
+
+    from stellwerk.history.raw import RAW_REVISION
+
+    day = date.fromisoformat
+    r = sub.add_parser("backfill-raw", help="download piebro's raw API archive for single days")
+    r.add_argument("--days", type=day, nargs="+", required=True, help="YYYY-MM-DD ...")
+    r.add_argument("--out", type=Path, default=Path("data/raw/piebro_raw"))
+    r.add_argument("--revision", default=RAW_REVISION)
+    r.set_defaults(handler=_cmd_backfill_raw)
+
+    p = sub.add_parser("parse-raw", help="parse one raw day: DB plan, changes, StaDa stations")
+    p.add_argument("--day", type=day, required=True)
+    p.add_argument("--raw", type=Path, default=Path("data/raw/piebro_raw"))
+    p.add_argument("--out", type=Path, default=Path("data/work/mapping"))
+    p.set_defaults(handler=_cmd_parse_raw)
+
+    static = [Path("data/raw/gtfs_static/fv_free.zip"), Path("data/raw/gtfs_static/rv_free.zip")]
+    for name, handler, text, default_day in (
+        ("exp005", _cmd_exp005, "EXP-005: station map EVA to GTFS, coverage and precision",
+         date(2026, 12, 17)),
+        ("exp005-followup", _cmd_exp005_followup,
+         "EXP-005 amendment 1: the served map, checked again on another day", date(2026, 12, 18)),
+    ):  # fmt: skip
+        e = sub.add_parser(name, help=text)
+        e.add_argument(
+            "--processed",
+            type=Path,
+            nargs="+",
+            default=[Path("data/raw/piebro/monthly_processed_data/data-2026-11.parquet")],
+        )
+        e.add_argument("--raw", type=Path, default=Path("data/raw/piebro_raw"))
+        e.add_argument("--parsed", type=Path, default=Path("data/work/mapping"))
+        e.add_argument("--static", type=Path, nargs="+", default=static)
+        e.add_argument("--dataset", type=Path, default=Path("data/work/snapshots-2026-11.parquet"))
+        e.add_argument("--dataset-record", type=Path, default=Path("results/DATASET-2026-11.json"))
+        e.add_argument("--results", type=Path, default=Path("results"))
+        e.add_argument("--work", type=Path, default=Path("data/work/mapping"))
+        e.add_argument("--day", type=day, default=default_day)
+        e.add_argument("--no-mlflow", action="store_true")
+        e.set_defaults(handler=handler)
+
+    x = sub.add_parser("exp006", help="EXP-006: ride mapping DB to gtfs.de, day and live overlap")
+    x.add_argument(
+        "--processed",
+        type=Path,
+        nargs="+",
+        default=[Path("data/raw/piebro/monthly_processed_data/data-2026-11.parquet")],
+    )
+    x.add_argument("--raw", type=Path, default=Path("data/raw/piebro_raw"))
+    x.add_argument("--parsed", type=Path, default=Path("data/work/mapping"))
+    x.add_argument("--static", type=Path, nargs="+", default=static)
+    x.add_argument("--archive", type=Path, default=Path("data/live/stop_time_updates"))
+    x.add_argument("--run", default="20261217T215718Z-efc1113c", help="collector run id")
+    x.add_argument("--probe", type=Path, default=Path("data/live/probe/sample.pb"))
+    x.add_argument("--results", type=Path, default=Path("results"))
+    x.add_argument("--work", type=Path, default=Path("data/work/mapping"))
+    x.add_argument("--day", type=day, default=date(2026, 12, 17))
+    x.set_defaults(handler=_cmd_exp006)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -240,6 +460,9 @@ def build_parser() -> argparse.ArgumentParser:
     a.add_argument("--out", type=Path, default=None, help="also write a results JSON here")
     a.set_defaults(handler=_cmd_archive_stats)
 
+    _add_feature_commands(sub)
+    _add_mapping_commands(sub)
+
     b = sub.add_parser("backfill", help="download monthly history from Hugging Face")
     b.add_argument("--months", nargs="+", required=True, help="YYYY-MM ...")
     b.add_argument("--out", type=Path, default=Path("data/raw/piebro"))
@@ -268,29 +491,7 @@ def build_parser() -> argparse.ArgumentParser:
         p.add_argument("--no-mlflow", action="store_true")
         p.set_defaults(handler=handler)
 
-    _add_repro(sub)
-
-    cv_months = [f"data/work/snapshots-2026-{m}.parquet" for m in ("09", "10", "11")]
-    for name, handler, text in (
-        (
-            "exp003",
-            _cmd_exp003,
-            "EXP-003: does the gain over DB hold from Sep to Nov? (blocked CV)",
-        ),
-        ("exp004", _cmd_exp004, "EXP-004: LightGBM without DB's forecast, on EXP-003's folds"),
-    ):
-        p = sub.add_parser(name, help=text)
-        p.add_argument("--datasets", type=Path, nargs="+", default=[Path(x) for x in cv_months])
-        p.add_argument(
-            "--predictions",
-            type=Path,
-            default=Path("data/work/exp003-predictions.parquet"),
-            help="EXP-003 writes its per-row test predictions here; EXP-004 reads them",
-        )
-        p.add_argument("--results", type=Path, default=Path("results"))
-        p.add_argument("--n-boot", type=int, default=1000)
-        p.add_argument("--no-mlflow", action="store_true")
-        p.set_defaults(handler=handler)
+    _add_cv_commands(sub)
     return parser
 
 

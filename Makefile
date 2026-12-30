@@ -7,7 +7,7 @@ CV_MONTHS ?= 2026-09 2026-10 2026-11
 DURATION ?= 1800
 RUN := uv run
 
-.PHONY: help setup lint format test data dataset cv-data eval cv figures tables collect all clean-work
+.PHONY: help setup lint format test data dataset cv-data golden parity eval cv figures tables collect all clean-work
 
 help:  ## list targets
 	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | awk -F':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
@@ -40,6 +40,12 @@ cv-data:  ## download, inspect and build each month of CV_MONTHS on its own (~1.
 	for m in $(CV_MONTHS); do \
 		$(RUN) stellwerk inspect --months $$m && $(RUN) stellwerk build-dataset --months $$m || exit 1; \
 	done
+
+golden:  ## rebuild CV_MONTHS with the feature module, compare bit for bit with main's builds
+	$(RUN) stellwerk golden --months $(CV_MONTHS) --reference data/work/golden-reference
+
+parity:  ## replay the live archive through both feature adapters (piebro, GTFS-RT)
+	$(RUN) stellwerk parity
 
 eval:  ## EXP-001 (DB forecast) and EXP-002 (LightGBM), results/*.json + MLflow
 	$(RUN) stellwerk exp001 --dataset data/work/snapshots-$(MONTHS).parquet

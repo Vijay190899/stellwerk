@@ -22,5 +22,10 @@ Every real failure met while building Stellwerk: bugs, wrong assumptions about t
 | [016](FAIL-016-stale-dataset-fingerprint.md) | Four documents quoted the fingerprint of a superseded dataset | documentation error | no (numbers unchanged) |
 | [017](FAIL-017-november-split-for-every-month.md) | `build-dataset` used November's split for every month | bug | no (caught before the run; would have given empty datasets) |
 | [018](FAIL-018-months-differ-in-snapshot-cadence.md) | The pre-registered cross-validation assumed months of similar size | wrong data assumption | **yes** (November folds; caught before any training) |
+| [019](FAIL-019-station-mean-depended-on-row-order.md) | The station mean of predicted delay depended on row order (floating-point sum) | bug (determinism, train/serve skew) | no (caught by the parity test; the datasets are unchanged) |
+| [020](FAIL-020-gtfs-has-no-train-numbers.md) | The free gtfs.de feeds have no train numbers, so ADR-0012's ride key cannot be formed | wrong source assumption | no (found while designing EXP-006) |
+| [021](FAIL-021-gtfs-feeds-reuse-route-ids.md) | The two rail feeds reuse route and service ids for different routes and calendars | wrong data assumption | no (caught before first use) |
+| [022](FAIL-022-digest-held-whole-table.md) | The content digest of one month held 7.8 GB of memory | performance (memory) | no (run stopped by hand) |
+| [023](FAIL-023-wilson-bound-without-minimum-n.md) | EXP-005's rule demanded a confidence bound a small method could never reach | experiment design | **yes** (EXP-005 decision) |
 | [024](FAIL-024-exp003-over-memory-budget.md) | EXP-003 and EXP-004 peaked at about 6.8 GB, over the 6 GB memory budget | performance | no |
 | [025](FAIL-025-db-forecast-equals-reported-delay.md) | In September and October, DB's forecast 1–2 h ahead equals its later reported delay | wrong data assumption (label circularity) | **yes** (month comparisons; caught before publishing) |

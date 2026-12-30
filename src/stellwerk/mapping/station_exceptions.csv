@@ -1,0 +1,10 @@
+eva,decision,gtfs_name,lat,lon,reason
+08000105,map,Frankfurt (Main) Hauptbahnhof,50.10716,8.663763,"Main-level EVA of Frankfurt (Main) Hbf. Name and coordinates disagree because the underground S-Bahn station 'Hauptbahnhof tief' (59 m) is a GTFS station of its own; StaDa gives it a second EVA, 8098105."
+08098105,map,Frankfurt (Main) Hauptbahnhof tief,50.107166,8.662505,"Second StaDa EVA of Frankfurt (Main) Hbf, 7 m from the underground S-Bahn station 'Hauptbahnhof tief' (the main-level EVA is 8000105)."
+08098096,map,Hauptbahnhof (tief),48.783386,9.180225,"Second StaDa EVA of Stuttgart Hbf, 53 m from the underground S-Bahn station 'Hauptbahnhof (tief)'; the main-level EVA 8000096 maps to 'Hauptbahnhof' by name and coordinates."
+08010205,map,Leipzig Hbf,51.345135,12.381729,"Main-level EVA of Leipzig Hbf. The nearest GTFS stop (0 m) is the FlixTrain stop 'Leipzig Central Station (FlixTrain)'; the station itself is 'Leipzig Hbf', 44 m."
+08098205,map,Leipzig Hbf (tief),51.345695,12.380428,"Second StaDa EVA of Leipzig Hbf, 0 m from the City-Tunnel station 'Leipzig Hbf (tief)' (the main-level EVA is 8010205)."
+08002116,map,Friedrichstal (Baden),49.100628,8.474096,"Exact name match, 38 m. The nearer stop 'Friedrichstal St-Riquier-Platz' (21 m) carries another name."
+08030918,map,Westerland(Sylt) Autoverladung,54.90474,8.313635,"StaDa lists two EVAs for Westerland (Sylt): 8006369 at the passenger station and 8030918 at 0 m from the car-shuttle terminal 'Westerland(Sylt) Autoverladung'."
+08085311,map,Niebüll Autoverladung,54.78456,8.835786,"StaDa lists three EVAs for Niebüll: 8004343 at the station, 8074343 at the NEG platforms and 8085311 at 0 m from the car-shuttle terminal 'Niebüll Autoverladung'."
+08074343,map,Niebüll neg,54.78955,8.832959,"StaDa lists three EVAs for Niebüll: 8004343 at the station, 8085311 at the car-shuttle terminal and 8074343 at 0 m from the NEG platforms 'Niebüll neg'."

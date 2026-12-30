@@ -121,7 +121,7 @@ C4Component
   Rel(records, static, "lookup trip_id")
 ```
 
-### Batch pipeline (`stellwerk.history`, `stellwerk.dataset`, `stellwerk.evaluation`, `stellwerk.models`, `stellwerk.experiments`)
+### Batch pipeline (`stellwerk.history`, `stellwerk.features`, `stellwerk.dataset`, `stellwerk.evaluation`, `stellwerk.models`, `stellwerk.experiments`)
 
 ```mermaid
 C4Component
@@ -135,7 +135,12 @@ C4Component
     Component(backfill, "history.backfill", "huggingface_hub", "Pinned revision, SHA-256 manifest")
     Component(tables, "history.tables", "DuckDB", "Stage stops and changes, column contract")
     Component(inspect, "history.inspect", "DuckDB SQL", "Snapshot-semantics checks")
-    Component(build, "dataset.snapshots", "DuckDB SQL", "Pending examples, as-of observations, observed labels, embargo, check_leakage, check_contract")
+    Component(piebroad, "features.piebro", "DuckDB views", "History to the event schema (plan, events, outcomes)")
+    Component(rtad, "features.gtfs_rt", "DuckDB SQL", "Live archive and static GTFS to the event schema")
+    Component(feats, "features.compute", "DuckDB SQL", "Every feature, from the event schema only")
+    Component(build, "dataset.snapshots", "DuckDB SQL", "Observed labels, slices, embargo, check_leakage, check_contract")
+    Component(rawdays, "history.raw", "huggingface_hub, XML", "piebro raw API days: StaDa stations, plan, changes")
+    Component(mapping, "mapping", "Python, DuckDB SQL", "Station map EVA to GTFS, ride map, timetable checks (EXP-005, EXP-006)")
     Component(baselines, "models.baselines", "NumPy", "Schedule, persistence, DB forecast")
     Component(gbm, "models.gbm", "LightGBM", "Encoder, point and quantile models")
     Component(evalr, "evaluation", "NumPy, Polars", "Metrics, cluster bootstrap, slices worst-first")
@@ -146,8 +151,14 @@ C4Component
   Rel(backfill, raw, "write")
   Rel(tables, raw, "read")
   Rel(inspect, tables, "uses")
-  Rel(build, tables, "uses")
+  Rel(piebroad, tables, "views over")
+  Rel(build, piebroad, "uses")
+  Rel(build, feats, "features")
+  Rel(feats, rtad, "same code, live input")
   Rel(build, work, "write dataset")
+  Rel(rawdays, hf, "download")
+  Rel(mapping, rawdays, "uses")
+  Rel(rtad, mapping, "EVA numbers via station map")
   Rel(exps, work, "read dataset")
   Rel(exps, baselines, "predict")
   Rel(exps, gbm, "train, predict")
@@ -363,6 +374,7 @@ C4Deployment
 |---|---|---|
 | Data contracts | Column checks at staging; row contract in the collector; dataset `check_contract` | Pandera at topic boundaries |
 | Leakage | `check_leakage` on every build; synthetic rides for each rule | Online/offline parity test (Feast) |
+| Train/serve skew | One feature module over a source-neutral event schema with a piebro and a GTFS-RT adapter ([ADR-0012](adr/0012-train-serve-skew-and-station-mapping.md)); golden test (`stellwerk golden`, every month rebuilt bit for bit) and adapter parity test (`stellwerk parity`, synthetic and live-archive replay); station map EVA to GTFS and ride map without train numbers, each checked against timetables ([EXP-005](experiments/EXP-005-station-mapping.md), [EXP-006](experiments/EXP-006-ride-mapping.md)) | Online/offline parity of the stream processor against the same module; PSI skew monitor |
 | Observability | JSON logs with `run_id`; collector metrics on :9108; run summaries | Prometheus, Grafana, alert rules from the runbook, public status page |
 | Error taxonomy | `stellwerk.errors`: upstream unavailable/rejected, schema drift, contract violation, stale feed, leakage, configuration | Same kinds as alert labels |
 | Reproducibility | Pinned data revision, SHA-256 fingerprints, git SHA, seeds, hardware in every results JSON; deterministic LightGBM | Dagster asset lineage, MLflow registry |

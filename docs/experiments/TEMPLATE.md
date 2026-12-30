@@ -10,6 +10,10 @@
 
 What we expect and what would change our mind.
 
+## Decision rule
+
+Fixed before the run. Every condition on a confidence interval states its minimum *n*, chosen so that a perfect result can pass (a Wilson lower bound of 90 % needs at least 35 cases), and has an "insufficient evidence" outcome below it ([FAIL-023](../failures/FAIL-023-wilson-bound-without-minimum-n.md)).
+
 ## Setup
 
 - Data: source, revision, months, dataset fingerprint, rows and rides per split
